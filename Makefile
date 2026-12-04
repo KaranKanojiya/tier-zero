@@ -6,7 +6,10 @@ PY       := $(VENV)/bin/python
 TZ       := $(VENV)/bin/tierzero
 COMPOSE  := docker compose -f infra/docker-compose.yml
 
-.PHONY: help setup test up down ingest search rag-eval
+MVN      ?= mvn
+MVN_FLAGS ?= -B -q
+
+.PHONY: help setup test test-backend build-backend backend up down ingest search rag-eval
 
 help:  ## show this help
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-9s %s\n", $$1, $$2}'
@@ -18,6 +21,19 @@ setup:  ## create agent/.venv and install the agent with dev dependencies
 
 test:  ## unit tests (no Docker, no model needed)
 	$(PY) -m pytest -q agent/tests
+
+test-backend:  ## Java backend tests
+	$(MVN) $(MVN_FLAGS) -f backend/pom.xml test
+
+build-backend:  ## build backend/target/backend.jar (runs its tests)
+	$(MVN) $(MVN_FLAGS) -f backend/pom.xml package
+
+.env:
+	@umask 077 && echo "TZ_JWT_SECRET=$$(openssl rand -hex 32)" > .env && echo "created .env with a random token signing key (not committed)"
+
+backend: .env  ## run the Java backend + MCP server (foreground, port 8091)
+	@test -f backend/target/backend.jar || $(MAKE) build-backend
+	set -a && . ./.env && set +a && java -jar backend/target/backend.jar
 
 up:  ## start Postgres with pgvector (port 5434)
 	$(COMPOSE) up -d --wait

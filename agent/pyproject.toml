@@ -15,6 +15,13 @@ dependencies = [
     "fastembed>=0.5",
     "pyyaml>=6",
     "pydantic>=2.8",
+    "langgraph>=1.0",
+    "langgraph-checkpoint-postgres>=3.0",
+    "langchain-ollama>=1.0",
+    "langchain-mcp-adapters>=0.2",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "sse-starlette>=2.1",
 ]
 
 [project.optional-dependencies]

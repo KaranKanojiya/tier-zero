@@ -1,0 +1,30 @@
+server:
+  port: 8091
+  address: 127.0.0.1
+
+spring:
+  application:
+    name: tier-zero-backend
+  ai:
+    mcp:
+      server:
+        name: brightvault
+        version: 0.1.0
+        protocol: streamable
+        type: sync
+        instructions: >-
+          Brightvault account and billing tools. Every tool acts as the signed-in user from the bearer token;
+          customer tools never take a customer id.
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+tierzero:
+  # HS256 signing key for access tokens, at least 32 bytes. `make backend` creates a random one in .env.
+  jwt-secret: ${TZ_JWT_SECRET:}
+  token-ttl-minutes: 60
+  # Issues tokens for the synthetic demo users without a password. Local development only.
+  demo-login: ${TZ_DEMO_LOGIN:true}
