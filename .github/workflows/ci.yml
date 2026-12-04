@@ -36,7 +36,8 @@ jobs:
         run: python -m pytest -q agent/tests
 
       - name: Java backend tests (incl. HTTP-level 401/403 checks)
-        run: mvn -B -f backend/pom.xml test
+        # retries: a transient Maven Central failure once reported the Spring Boot parent POM as absent
+        run: mvn -B -ntp -Daether.connector.http.retryHandler.count=5 -f backend/pom.xml test
 
       - name: Eval gate, golden conversations replayed offline (no model, database or backend)
         id: gate
