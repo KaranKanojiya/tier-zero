@@ -20,8 +20,8 @@ public final class Models {
             boolean chargebackOpen) {
     }
 
-    public record Refund(String id, String invoiceId, String customerId, BigDecimal amount, String status, String policyNote, String reason,
-            String requestedBy, Instant requestedAt, String decidedBy, Instant decidedAt) {
+    public record Refund(String id, String invoiceId, String customerId, BigDecimal amount, String status, String policyNote,
+            String customerNote, String reason, String requestedBy, Instant requestedAt, String decidedBy, Instant decidedAt) {
 
         public static final String APPROVED = "approved";
         public static final String PENDING = "pending_approval";
@@ -29,8 +29,17 @@ public final class Models {
         public static final String REJECTED = "rejected";
 
         public Refund decided(String newStatus, String by, Instant at) {
-            return new Refund(id, invoiceId, customerId, amount, newStatus, policyNote, reason, requestedBy, requestedAt, by, at);
+            return new Refund(id, invoiceId, customerId, amount, newStatus, policyNote, customerNote, reason, requestedBy, requestedAt, by, at);
         }
+
+        /** What the customer sees: no internal reasoning, no staff ids. */
+        public CustomerRefund forCustomer() {
+            return new CustomerRefund(id, invoiceId, amount, status, customerNote, requestedAt, decidedAt);
+        }
+    }
+
+    public record CustomerRefund(String id, String invoiceId, BigDecimal amount, String status, String note, Instant requestedAt,
+            Instant decidedAt) {
     }
 
     public record Ticket(String id, String customerId, String summary, String category, String severity, String createdBy, Instant createdAt) {

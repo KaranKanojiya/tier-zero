@@ -7,7 +7,9 @@
     <td><b>Stack</b></td>
     <td>
       <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white">&nbsp;&nbsp;
+      <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-SSE-009688?logo=fastapi&logoColor=white">&nbsp;&nbsp;
       <img alt="Java 21" src="https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white">&nbsp;&nbsp;
+      <img alt="Spring Boot 4.1" src="https://img.shields.io/badge/Spring%20Boot-4.1-6DB33F?logo=springboot&logoColor=white">&nbsp;&nbsp;
       <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-planned-3178C6?logo=typescript&logoColor=white">&nbsp;&nbsp;
       <img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white">
     </td>
@@ -15,8 +17,9 @@
   <tr>
     <td><b>AI</b></td>
     <td>
-      <img alt="LangGraph" src="https://img.shields.io/badge/LangGraph-planned-1C3C3C?logo=langchain&logoColor=white">&nbsp;&nbsp;
-      <img alt="MCP" src="https://img.shields.io/badge/MCP-planned-111111?logo=modelcontextprotocol&logoColor=white">&nbsp;&nbsp;
+      <img alt="LangGraph" src="https://img.shields.io/badge/LangGraph-agent%20%2B%20memory-1C3C3C?logo=langchain&logoColor=white">&nbsp;&nbsp;
+      <img alt="MCP" src="https://img.shields.io/badge/MCP-OAuth%20scopes-111111?logo=modelcontextprotocol&logoColor=white">&nbsp;&nbsp;
+      <img alt="Spring AI 2.0" src="https://img.shields.io/badge/Spring%20AI-2.0-6DB33F?logo=spring&logoColor=white">&nbsp;&nbsp;
       <img alt="Ollama qwen3:4b-instruct" src="https://img.shields.io/badge/Ollama-qwen3%3A4b--instruct-000000?logo=ollama&logoColor=white">&nbsp;&nbsp;
       <img alt="Cross-encoder reranker" src="https://img.shields.io/badge/Reranker-cross--encoder-FF6F00?logo=onnx&logoColor=white">
     </td>
@@ -36,7 +39,7 @@
   </tr>
 </table>
 
-> **Status: work in progress.** Phase 1 (knowledge base, permission-aware retrieval, retrieval eval) is built and measured. Next: the Java MCP backend and the LangGraph agent. See [Roadmap](#roadmap).
+> **Status: work in progress.** Phases 1-2 are built and tested: permission-aware retrieval with measured results, the Java backend as an MCP server with OAuth scopes, and the LangGraph agent with memory, confirmed refunds and hand-over, over a streaming API and a terminal chat. Next: evals in CI. See [Roadmap](#roadmap).
 
 ## What it is
 
@@ -49,7 +52,44 @@ It is built around the problems real support agents get wrong:
 | Answering from documents the customer must not see (internal refund limits, known bugs, verification steps) | every document has an audience (`public`, `customer`, `business`, `staff`); the caller's role filters retrieval **inside the SQL query**, and results are checked again after it |
 | Follow-up questions ("and for monthly ones?") that mean nothing to a search index | the question is rewritten into a standalone query using the conversation |
 | Vector search ranking a near miss first | hybrid search (pgvector + Postgres full-text, weighted reciprocal rank fusion), then a **cross-encoder reranker** reorders the top 20 |
-| Confidently answering what the documents don't cover | the reranker's score is measured as a "do I actually know this?" signal, and the threshold for handing over is chosen from data |
+| Confidently answering what the documents don't cover | the reranker's score is measured as a "do I actually know this?" signal, a grounding check verifies each answer against the evidence **and** the question, and when in doubt the agent offers a person instead of guessing |
+| Reading or changing another customer's account | the agent calls the backend through MCP **with the customer's own token**; customer tools take no customer id at all, so the model can't ask for someone else's data |
+| Promising refunds the policy doesn't allow | the customer confirms first (the graph pauses), then the **backend's** policy decides: approved, pending a team lead, or refused. Refund approval is a human-only action |
+| Leaking internal details through tool results | customers get a customer view of their records: no staff ids, no internal limits |
+
+```mermaid
+flowchart LR
+    user["Customer or staff<br/>terminal chat or HTTP"] -->|"Bearer token"| api["Agent API<br/>FastAPI + SSE"]
+    subgraph agent["Agent: Python, LangGraph"]
+        api --> graph["understand → route →<br/>specialist / refund / hand-over<br/>→ grounding check"]
+        graph --> kb["Knowledge base<br/>hybrid search + reranker<br/>filtered by role"]
+        graph --> mem[("Conversation memory<br/>Postgres checkpointer")]
+    end
+    graph -->|"chat, routing, checks"| llm["Ollama<br/>qwen3:4b-instruct"]
+    graph -->|"MCP + the user's token"| backend["Brightvault backend<br/>Java, Spring Boot, Spring AI<br/>8 tools, scopes, audit"]
+    api -->|"who is this? (/auth/me)"| backend
+    lead["Team lead"] -->|"approve or decline refunds"| backend
+    kb --> pg[("Postgres + pgvector")]
+```
+
+## Talking to it
+
+Real conversations from the live system (`qwen3:4b-instruct`, `make chat AS=<user>`):
+
+| Who | Says | What happens |
+|---|---|---|
+| Alice (annual Plus, 5 days old) | "Can I get a refund on my annual plan?" | cited answer from the refund policy |
+| | "Yes, please refund it, I don't need it anymore." | routed to refund → finds INV-1001 → asks "Request a refund of $99.00 …?" → yes → backend policy **approves** RF-501 |
+| Bob (monthly Plus) | "Please refund my last monthly charge." | picks the newer of two invoices → submitted, **pending**: "a team lead needs to approve it because monthly charges are outside our standard refund policy" |
+| Frank (open chargeback) | "I want my money back for my plan." | backend **refuses**: "there is an open dispute with your bank for this charge" |
+| Carol (Business admin) | "What plan are we on and how many seats?" | "You're on the Business plan with 8 seats." (live account facts) |
+| | "We over-bought. Please refund that invoice." | $1,152 → **pending** a team lead; a team lead approves it through the staff API |
+| | "Any news on it?" (from a **new process**, same conversation) | memory restored from Postgres: "RF-504 was approved …" |
+| Alice | "What's the biggest refund a support agent can approve without a team lead?" (internal policy) | nothing she may read answers it → "I don't want to guess. Would you like me to pass this to our support team?" |
+| | "Yes please." | routed to a person → **ticket TK-7001** with a summary |
+| Visitor, not signed in | "I want to talk to a real person please." | asked to sign in or email; no account tools without a token |
+
+A typical answer takes 3-6 seconds on an M3 Pro; a confirmed refund about 0.1 s.
 
 ## Retrieval results
 
@@ -66,30 +106,71 @@ Measured on 39 labelled questions ([`evals/retrieval.yaml`](evals/retrieval.yaml
 - **The reranker earns its 140 ms:** hit@1 goes from 0.824 to 0.882 and every relevant document lands in the top 5.
 - **Query rewriting is what makes follow-ups confident.** It rarely changes which document comes first, but the reranker's confidence that it answers the question rises sharply: follow-ups that are both right and confident go from **1 in 4 to 3 in 4**.
 - **A bigger reranker was worse.** `BAAI/bge-reranker-base` scored hit@1 0.853 and was 5-6× slower, so the small MiniLM cross-encoder stays.
-- **The reranker score alone is not enough to decide when to hand over.** Unanswerable questions score very low, but so do some answerable ones phrased in different words ("stuff in the bin" vs "trash"). At the best threshold, 4 of 5 unanswerable questions are held back while 3 of 34 answerable ones are handed over unnecessarily. The agent (Phase 2) will combine this score with a grounding check on its own answer.
+- **The reranker score alone is not enough to decide when to hand over.** Unanswerable questions score very low, but so do some answerable ones phrased in different words ("stuff in the bin" vs "trash"). At the best threshold (−6), 4 of 5 unanswerable questions are held back while 3 of 34 answerable ones are handed over unnecessarily. The agent uses that threshold together with a grounding check on its own answer (see [Design decisions](#design-decisions)).
 
-## Quick start (Phase 1)
+## Quick start
 
-Needs Python 3.11+, Docker Desktop and Ollama.
+Needs Python 3.11+, Java 21 + Maven, Docker Desktop and Ollama.
 
 ```bash
-ollama pull qwen3:4b-instruct     # query rewriting
+ollama pull qwen3:4b-instruct     # chat, routing, query rewriting, grounding checks
 ollama pull nomic-embed-text      # embeddings
 make setup                        # agent/.venv with the agent and its dependencies
 make up                           # Postgres with pgvector on port 5434
 make ingest                       # 19 documents → 69 chunks, embedded in about 2 s
-make search Q="What is the biggest refund an agent can approve?" AS=customer   # public documents only
-make search Q="What is the biggest refund an agent can approve?" AS=staff      # the internal policy
-make rag-eval                     # the table above, about 20 s
-make test                         # unit tests, no Docker or model needed
+
+make backend                      # terminal 1: Java backend + MCP server on 8091 (creates .env with a random signing key)
+make chat AS=alice                # terminal 2: chat in the terminal as a demo user
+make api                          # or: the HTTP API on 8092 (sign in, streamed chat, confirm, history)
 ```
 
-The reranker model (about 90 MB) downloads on first use. Use a different chat model with `TZ_MODEL=<name>`.
+Demo users (all synthetic): **alice** (annual Plus, refundable), **bob** (monthly Plus), **carol** (Business admin, 8 seats), **dave** (Free), **erin** (annual, 40 days old), **frank** (open chargeback); staff **sam** (agent) and **tina** (team lead, can approve refunds). Use a different chat model with `TZ_MODEL=<name>`. The reranker (about 90 MB) downloads on first use.
+
+| More commands | |
+|---|---|
+| `make search Q="…" AS=customer` | retrieval only, as a role |
+| `make rag-eval` | the retrieval table above, about 20 s |
+| `make test` | 23 Python unit tests, no Docker or model needed |
+| `make test-backend` | 17 Java tests, incl. HTTP-level 401/403 checks |
+
+HTTP API (`make api`):
+
+| Endpoint | |
+|---|---|
+| `POST /api/login {"user": "alice"}` | demo sign-in; returns the backend's access token |
+| `POST /api/chat {"message": "…", "thread_id"?}` | streams Server-Sent Events: `thread`, `retrieved`, `routed`, `tool`, `checked`, then `answer` or `confirm` |
+| `POST /api/chat/{thread_id}/confirm {"confirm": true}` | answers a refund confirmation; streams the result |
+| `GET /api/chat/{thread_id}` | the conversation, only for the person it belongs to |
+
+## Security design
+
+| Concern | Control | Where |
+|---|---|---|
+| Someone else's account | customer tools act on the token's subject and take no customer id; another customer's invoice looks the same as a missing one | `backend/…/mcp/SupportTools.java` |
+| Token in the MCP request | a custom Spring AI MCP transport copies the `Authorization` header into the MCP transport context; every tool verifies the JWT (signature, expiry, issuer) and its scope | `McpConfig.java`, `TokenService.java` |
+| Forged roles | the agent holds no signing key; it introspects each token at the backend (`/auth/me`) before using the role to filter documents | `agent/…/api.py` |
+| Internal documents | the role's audiences are applied inside the SQL query, then checked again | `kb/retrieve.py` |
+| Internal details in tool results | customers get a customer view of refunds (no staff ids, no internal thresholds) | `Models.Refund.forCustomer()` |
+| Money moving without consent | refunds pause for the customer's confirmation; the backend policy decides; only a team lead can approve exceptions, through a REST call no tool can make | `graph.py`, `RefundPolicy.java`, `StaffApi.java` |
+| Reading another person's conversation | conversations are stored under the caller's identity plus the thread id | `api.py` |
+| Secrets | the signing key is generated into an ignored `.env`; tokens are passed per request and never written to the conversation store | `Makefile`, `runtime.py` |
+| Abuse | input limits, a per-caller rate limit, audit log of every tool call with caller and outcome | `api.py`, `AuditLog.java` |
+
+## Design decisions
+
+| Decision | Why |
+|---|---|
+| Workflow fixed in code, model reasons inside steps | with a 4B model, "let the agent decide" was unreliable: it asked for refund confirmation in plain text instead of calling the tool, and skipped account lookups. Routing to a dedicated refund step, and fetching account facts in code, made every scenario above work |
+| Account facts fetched by code before the model answers | the model never has to remember to call a tool; MCP calls on localhost take milliseconds |
+| Grounding check sees the question too | after account facts were added, the internal-limit probe got a confident, plausible answer built from the public refund policy. Checking "does the evidence answer what was asked?" plus "low retrieval confidence can't be carried by help center citations" restored the honest hand-over |
+| Customer view of backend records | a live run showed the agent repeating a staff id and the internal $150 threshold from a tool result. The fix belongs in the backend, not in the prompt |
+| Token never in the saved state | the Postgres checkpointer stores conversations; the token travels in the per-run config only |
 
 ## Project layout
 
 ```text
-agent/        Python package `tierzero`: knowledge base, retrieval, evals, CLI
+agent/        Python package `tierzero`: knowledge base, retrieval, LangGraph agent, API, evals, CLI
+backend/      Java Spring Boot backend: customers, invoices, refunds, tickets; MCP server with JWT scopes
 knowledge/    the synthetic help center: public/, customer/, business/, staff/ (one folder per audience)
 evals/        retrieval.yaml (labelled questions), RETRIEVAL.md (latest results), results/ (raw runs)
 infra/        docker-compose.yml: Postgres with pgvector
@@ -98,7 +179,7 @@ infra/        docker-compose.yml: Postgres with pgvector
 ## Roadmap
 
 - [x] Phase 1: synthetic knowledge base with audiences, permission-aware hybrid retrieval, query rewriting, cross-encoder reranking, retrieval eval with leakage and calibration
-- [ ] Phase 2: Java Spring Boot backend (customers, orders, invoices, refunds) as an MCP server with OAuth scopes; LangGraph agent with a router and billing, technical and account specialists, memory, refund approvals, hand-over; FastAPI streaming
+- [x] Phase 2: Java Spring Boot backend (customers, invoices, refunds, tickets) as an MCP server with JWT scopes and a customer view; LangGraph agent with routing, specialists, account facts, confirmed refunds, grounding check, hand-over and Postgres memory; FastAPI streaming API and terminal chat
 - [ ] Phase 3: golden conversation set, scorers, LLM-as-judge with measured agreement against hand labels, replay mode, CI gate with a pull request comment
 - [ ] Phase 4: OpenTelemetry traces with latency and cost, prompt-injection and cross-customer attack suite
 - [ ] Phase 5: TypeScript web UI, full docs, `make doctor`, CI

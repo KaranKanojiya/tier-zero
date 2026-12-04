@@ -9,7 +9,7 @@ COMPOSE  := docker compose -f infra/docker-compose.yml
 MVN      ?= mvn
 MVN_FLAGS ?= -B -q
 
-.PHONY: help setup test test-backend build-backend backend up down ingest search rag-eval
+.PHONY: help setup test test-backend build-backend backend api chat up down ingest search rag-eval
 
 help:  ## show this help
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-9s %s\n", $$1, $$2}'
@@ -34,6 +34,12 @@ build-backend:  ## build backend/target/backend.jar (runs its tests)
 backend: .env  ## run the Java backend + MCP server (foreground, port 8091)
 	@test -f backend/target/backend.jar || $(MAKE) build-backend
 	set -a && . ./.env && set +a && java -jar backend/target/backend.jar
+
+api:  ## run the agent's HTTP API (foreground, port 8092); needs Postgres, the backend and Ollama
+	$(VENV)/bin/uvicorn tierzero.api:app --host 127.0.0.1 --port 8092
+
+chat:  ## chat in the terminal: make chat AS=alice (customers: alice bob carol dave erin frank; staff: sam tina)
+	$(TZ) chat --as $(or $(AS),anonymous)
 
 up:  ## start Postgres with pgvector (port 5434)
 	$(COMPOSE) up -d --wait

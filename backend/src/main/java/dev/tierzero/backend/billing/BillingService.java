@@ -27,7 +27,7 @@ public class BillingService {
                 .orElseThrow(() -> new AccessDenied("no invoice " + invoiceId + " on your account"));
         boolean already = store.refundForInvoice(invoiceId).isPresent();
         RefundPolicy.Decision d = RefundPolicy.decide(invoice, LocalDate.now(clock), already);
-        Refund refund = new Refund(store.nextRefundId(), invoiceId, customerId, invoice.amount(), d.status(), d.note(),
+        Refund refund = new Refund(store.nextRefundId(), invoiceId, customerId, invoice.amount(), d.status(), d.note(), d.customerNote(),
                 reason == null ? "" : reason.strip(), requestedBy, clock.instant(), Refund.APPROVED.equals(d.status()) ? "policy" : null,
                 Refund.APPROVED.equals(d.status()) ? clock.instant() : null);
         return store.save(refund);

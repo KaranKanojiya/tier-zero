@@ -32,6 +32,7 @@ class RefundPolicyTest {
         var big = RefundPolicy.decide(invoice(3, "1152.00", "annual", false), TODAY, false);
         assertThat(big.status()).isEqualTo(Refund.PENDING);
         assertThat(big.note()).contains("above the $150.00 limit");
+        assertThat(big.customerNote()).doesNotContain("150").contains("above what we can refund automatically");
         var monthly = RefundPolicy.decide(invoice(1, "9.99", "monthly", false), TODAY, false);
         assertThat(monthly.status()).isEqualTo(Refund.PENDING);
         assertThat(monthly.note()).contains("monthly");

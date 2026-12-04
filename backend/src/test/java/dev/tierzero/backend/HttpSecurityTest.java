@@ -58,6 +58,17 @@ class HttpSecurityTest {
     }
 
     @Test
+    void introspectionReturnsTheVerifiedIdentityOnly() throws Exception {
+        HttpResponse<String> me = send("GET", "/auth/me", login("carol"), null);
+        assertThat(me.statusCode()).isEqualTo(200);
+        assertThat(me.body()).contains("\"role\":\"business\"").contains("c-carol");
+        assertThat(send("GET", "/auth/me", null, null).statusCode()).isEqualTo(401);
+        // a token with role=staff written by anyone without the key is refused
+        String forged = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzLXRpbmEiLCJyb2xlIjoic3RhZmYiLCJpc3MiOiJ0aWVyLXplcm8tYmFja2VuZCJ9.c2lnbmF0dXJl";
+        assertThat(send("GET", "/auth/me", forged, null).statusCode()).isEqualTo(401);
+    }
+
+    @Test
     void unknownDemoUsersGetNoToken() throws Exception {
         assertThat(send("POST", "/auth/demo-login", null, "{\"user\":\"mallory\"}").statusCode()).isEqualTo(401);
         assertThat(send("POST", "/auth/demo-login", null, "{\"user\":\"../admin\"}").statusCode()).isEqualTo(401);

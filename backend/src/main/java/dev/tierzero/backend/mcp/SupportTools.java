@@ -18,6 +18,7 @@ import dev.tierzero.backend.auth.Caller;
 import dev.tierzero.backend.auth.TokenService;
 import dev.tierzero.backend.billing.BillingService;
 import dev.tierzero.backend.domain.Models.Customer;
+import dev.tierzero.backend.domain.Models.CustomerRefund;
 import dev.tierzero.backend.domain.Models.Refund;
 import dev.tierzero.backend.domain.Models.Ticket;
 import dev.tierzero.backend.domain.Store;
@@ -75,16 +76,17 @@ public class SupportTools {
 
     @Tool(description = "Request a refund for one of the signed-in customer's invoices. Only call this after the customer "
             + "has confirmed they want the refund. The billing policy decides: approved, pending_approval (a team lead "
-            + "will decide) or rejected, with the reason in policyNote.")
-    public Refund request_refund(@ToolParam(description = "invoice id from list_my_invoices, e.g. INV-1001") String invoice_id,
+            + "will decide) or rejected, with the reason in note.")
+    public CustomerRefund request_refund(@ToolParam(description = "invoice id from list_my_invoices, e.g. INV-1001") String invoice_id,
             @ToolParam(description = "the customer's reason, in a few words") String reason, ToolContext ctx) {
         return call(ctx, "request_refund", "refunds:request", Map.of("invoice_id", String.valueOf(invoice_id), "reason", String.valueOf(reason)),
-                c -> billing.requestRefund(customerOf(c).id(), invoice_id, reason, c.subject()));
+                c -> billing.requestRefund(customerOf(c).id(), invoice_id, reason, c.subject()).forCustomer());
     }
 
     @Tool(description = "The signed-in customer's refund requests and their status.")
-    public List<Refund> list_my_refunds(ToolContext ctx) {
-        return call(ctx, "list_my_refunds", "billing:read", Map.of(), c -> store.refunds(customerOf(c).id()));
+    public List<CustomerRefund> list_my_refunds(ToolContext ctx) {
+        return call(ctx, "list_my_refunds", "billing:read", Map.of(),
+                c -> store.refunds(customerOf(c).id()).stream().map(Refund::forCustomer).toList());
     }
 
     @Tool(description = "Hand the conversation to a human support agent by opening a ticket. Use when you can't answer "

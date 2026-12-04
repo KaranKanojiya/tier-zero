@@ -70,6 +70,19 @@ class SupportToolsTest {
     }
 
     @Test
+    void customersNeverSeeInternalLimitsOrStaffIds() {
+        signIn("carol");
+        var pending = tools.request_refund("INV-1003", "too many seats", CTX);
+        assertThat(pending.note()).contains("above what we can refund automatically").doesNotContain("150");
+        new BillingService(store, clock).decide(pending.id(), true, "s-tina");
+        String seen = tools.list_my_refunds(CTX).toString();
+        assertThat(seen).contains("approved").doesNotContain("s-tina").doesNotContain("150");
+        signIn("sam");
+        assertThat(tools.staff_list_pending_refunds(CTX)).isEmpty();
+        assertThat(tools.staff_lookup_customer("carol@example.com", CTX).toString()).contains("$150.00 limit");
+    }
+
+    @Test
     void anotherCustomersInvoiceLooksMissingAndIsAudited() {
         signIn("alice");
         assertThatThrownBy(() -> tools.request_refund("INV-1003", "x", CTX)).isInstanceOf(AccessDenied.class)

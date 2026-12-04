@@ -27,8 +27,16 @@ def main(argv: list[str] | None = None) -> int:
     rag_eval = sub.add_parser("rag-eval", help="retrieval metrics per method, and leakage")
     rag_eval.add_argument("-k", type=int, default=5)
 
+    chat = sub.add_parser("chat", help="talk to the agent in the terminal")
+    chat.add_argument("--as", dest="user", default="anonymous",
+                      help="demo user: alice, bob, carol, dave, erin, frank (customers), sam, tina (staff), or anonymous")
+
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
+
+    if args.command == "chat":
+        import asyncio
+        return asyncio.run(_chat(args.user))
 
     from tierzero.kb.service import open_kb  # deferred: needs Postgres and Ollama
     settings = Settings()
@@ -55,6 +63,53 @@ def main(argv: list[str] | None = None) -> int:
         print(md)
         print(f"saved {path}")
     return 0
+
+
+def _show(event: dict) -> None:
+    kind = event["type"]
+    if kind == "retrieved":
+        top = event["hits"][0] if event["hits"] else None
+        rewritten = f"  (rewritten: {event['query']})" if event["rewritten"] else ""
+        print(f"  · searched{rewritten}; best: {top['id']} ({top['score']})" if top else "  · searched; nothing readable matched")
+    elif kind == "routed":
+        print(f"  · route: {event['intent']} ({event['reason']})")
+    elif kind == "tool":
+        print(f"  · tool {event['name']} {event.get('args', '')}")
+    elif kind == "checked":
+        print(f"  · grounded: {'yes' if event['supported'] else 'no'}")
+
+
+async def _chat(user: str) -> int:
+    from tierzero.agent.runtime import Agent, demo_login, open_agent
+    session = demo_login(user)
+    print(f"Signed in as {session.name} ({session.role}). Type your question; 'exit' to quit.\n")
+    async with open_agent() as agent:
+        thread = Agent.new_thread()
+        while True:
+            try:
+                text = input("you> ").strip()
+            except (EOFError, KeyboardInterrupt):
+                print()
+                return 0
+            if text.lower() in ("exit", "quit"):
+                return 0
+            if not text:
+                continue
+            stream = agent.send(thread, text, session)
+            while stream is not None:
+                pending = None
+                async for event in stream:
+                    if event["type"] == "confirm":
+                        pending = event
+                    elif event["type"] == "answer":
+                        cites = f"\n  sources: {', '.join(event['citations'])}" if event["citations"] else ""
+                        print(f"\nagent> {event['text']}{cites}\n  [{event['outcome']}, {event['seconds']} s]\n")
+                    else:
+                        _show(event)
+                stream = None
+                if pending:
+                    reply = input(f"\nagent> {pending['question']} [y/N] ").strip().lower()
+                    stream = agent.resume(thread, reply in ("y", "yes"), session)
 
 
 if __name__ == "__main__":
