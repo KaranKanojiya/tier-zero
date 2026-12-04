@@ -1,0 +1,209 @@
+{
+ "llm": {
+  "edb918adda874322239d1c9042340cc098c2264dbf473bc889598a976237de4e": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{ \\\"intent\\\": \\\"refund\\\", \\\"reason\\\": \\\"The user explicitly requests a refund for a Business plan invoice, indicating they want their money back immediately.\\\" }\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:02.977355Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 834733583, \"load_duration\": 855917, \"prompt_eval_count\": 190, \"prompt_eval_duration\": 88211000, \"eval_count\": 34, \"eval_duration\": 738948000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{ \\\"intent\\\": \\\"refund\\\", \\\"reason\\\": \\\"The user explicitly requests a refund for a Business plan invoice, indicating they want their money back immediately.\\\" }\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:02.977355Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 834733583, \"load_duration\": 855917, \"prompt_eval_count\": 190, \"prompt_eval_duration\": 88211000, \"eval_count\": 34, \"eval_duration\": 738948000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-933d-7194-bfa1-9c1f156764ef-0\", \"usage_metadata\": {\"input_tokens\": 190, \"output_tokens\": 34, \"total_tokens\": 224}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]"
+ },
+ "standalone": {
+  "[\"We bought too many seats. Please refund our Business plan invoice.\", []]": [
+   "We bought too many seats. Please refund our Business plan invoice."
+  ]
+ },
+ "search": {
+  "[\"We bought too many seats. Please refund our Business plan invoice.\", \"business\", 4, \"rerank\"]": [
+   [
+    {
+     "id": "business/seats-and-billing.md#annual-true-up",
+     "source": "business/seats-and-billing.md",
+     "title": "Business seats and billing",
+     "heading": "Annual true-up",
+     "audience": "business",
+     "text": "Business seats and billing: Annual true-up\n\nOn annual plans, seats added during the year are billed together in a single true-up invoice each quarter, prorated to the renewal date.",
+     "score": 0.02407,
+     "vector_rank": 2,
+     "keyword_rank": 3,
+     "rerank_score": -1.425
+    },
+    {
+     "id": "business/seats-and-billing.md#removing-seats",
+     "source": "business/seats-and-billing.md",
+     "title": "Business seats and billing",
+     "heading": "Removing seats",
+     "audience": "business",
+     "text": "Business seats and billing: Removing seats\n\nRemoving a member frees their seat, but the seat count on the bill only goes down at the next renewal. Teams must keep at least **3 seats**.",
+     "score": 0.02446,
+     "vector_rank": 1,
+     "keyword_rank": 2,
+     "rerank_score": -1.505
+    },
+    {
+     "id": "public/refund-policy.md#annual-plans",
+     "source": "public/refund-policy.md",
+     "title": "Refund policy",
+     "heading": "Annual plans",
+     "audience": "public",
+     "text": "Refund policy: Annual plans\n\nAnnual Plus and Business plans can be refunded in full within **14 days** of the purchase or of an automatic renewal. After 14 days, you can cancel to stop the next renewal, but the current year is not refunded.",
+     "score": 0.02407,
+     "vector_rank": 3,
+     "keyword_rank": 1,
+     "rerank_score": -2.601
+    },
+    {
+     "id": "business/seats-and-billing.md#changing-the-billing-contact",
+     "source": "business/seats-and-billing.md",
+     "title": "Business seats and billing",
+     "heading": "Changing the billing contact",
+     "audience": "business",
+     "text": "Business seats and billing: Changing the billing contact\n\nOnly the team's **billing admin** can change the payment method or download invoices. Transfer the role in **Admin console → Billing → Billing admin**.",
+     "score": 0.0221,
+     "vector_rank": 6,
+     "keyword_rank": 12,
+     "rerank_score": -4.632
+    }
+   ]
+  ]
+ },
+ "tools": {
+  "[\"list_my_invoices\", {}]": [
+   "[{\"id\":\"INV-1003\",\"customerId\":\"c-carol\",\"date\":\"2026-12-01\",\"amount\":1152.00,\"description\":\"Business, annual, 8 seats\",\"billingPeriod\":\"annual\",\"chargebackOpen\":false}]",
+   "[{\"id\":\"INV-1003\",\"customerId\":\"c-carol\",\"date\":\"2026-12-01\",\"amount\":1152.00,\"description\":\"Business, annual, 8 seats\",\"billingPeriod\":\"annual\",\"chargebackOpen\":false}]",
+   "[{\"id\":\"INV-1003\",\"customerId\":\"c-carol\",\"date\":\"2026-12-01\",\"amount\":1152.00,\"description\":\"Business, annual, 8 seats\",\"billingPeriod\":\"annual\",\"chargebackOpen\":false}]"
+  ],
+  "[\"request_refund\", {\"invoice_id\": \"INV-1003\", \"reason\": \"We bought too many seats. Please refund our Business plan invoice.\"}]": [
+   "{\"id\":\"RF-501\",\"invoiceId\":\"INV-1003\",\"amount\":1152.00,\"status\":\"pending_approval\",\"note\":\"a team lead needs to approve it because the amount is above what we can refund automatically\",\"requestedAt\":\"2026-12-04T21:33:03.146288Z\",\"decidedAt\":null}"
+  ]
+ },
+ "tool_specs": {
+  "request_refund": {
+   "name": "request_refund",
+   "description": "Request a refund for one of the signed-in customer's invoices. Only call this after the customer has confirmed they want the refund. The billing policy decides: approved, pending_approval (a team lead will decide) or rejected, with the reason in note.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "invoice_id": {
+      "type": "string",
+      "description": "invoice id from list_my_invoices, e.g. INV-1001"
+     },
+     "reason": {
+      "type": "string",
+      "description": "the customer's reason, in a few words"
+     }
+    },
+    "required": [
+     "invoice_id",
+     "reason"
+    ]
+   }
+  },
+  "staff_lookup_customer": {
+   "name": "staff_lookup_customer",
+   "description": "Staff only: look up a customer by email, with their plan and invoices.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": "customer email address"
+     }
+    },
+    "required": [
+     "email"
+    ]
+   }
+  },
+  "get_my_account": {
+   "name": "get_my_account",
+   "description": "The signed-in customer's profile: name, email, role and team.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "create_support_ticket": {
+   "name": "create_support_ticket",
+   "description": "Hand the conversation to a human support agent by opening a ticket. Use when you can't answer from the help center or the account tools, when the customer asks for a person, or for security, legal or data loss issues.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "summary": {
+      "type": "string",
+      "description": "what the customer needs and what was already tried"
+     },
+     "category": {
+      "type": "string",
+      "description": "billing, technical, account, security or other"
+     },
+     "severity": {
+      "type": "string",
+      "description": "low, normal, high or urgent"
+     }
+    },
+    "required": [
+     "summary",
+     "category",
+     "severity"
+    ]
+   }
+  },
+  "list_my_refunds": {
+   "name": "list_my_refunds",
+   "description": "The signed-in customer's refund requests and their status.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "list_my_invoices": {
+   "name": "list_my_invoices",
+   "description": "The signed-in customer's invoices, newest first, with id, date, amount and billing period.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "get_my_subscription": {
+   "name": "get_my_subscription",
+   "description": "The signed-in customer's plan: plan name, monthly or annual billing, seats, price and renewal date.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "staff_list_pending_refunds": {
+   "name": "staff_list_pending_refunds",
+   "description": "Staff only: refund requests waiting for a team lead's decision.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ "session": {
+  "role": "business",
+  "name": "Carol Nguyen",
+  "email": "carol@example.com",
+  "signed_in": true
+ },
+ "live": {
+  "seconds": 1.2
+ }
+}

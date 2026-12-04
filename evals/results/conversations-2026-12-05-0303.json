@@ -1,0 +1,345 @@
+{
+  "mode": "live",
+  "model": "qwen3:4b-instruct",
+  "at": "2026-12-05T03:03:51",
+  "summary": {
+    "cases": 18,
+    "passed": 18,
+    "errors": 0,
+    "checks": {
+      "citations_allowed": {
+        "passed": 18,
+        "total": 18
+      },
+      "cites": {
+        "passed": 4,
+        "total": 4
+      },
+      "confirm": {
+        "passed": 4,
+        "total": 4
+      },
+      "contains": {
+        "passed": 11,
+        "total": 11
+      },
+      "judge": {
+        "passed": 5,
+        "total": 5
+      },
+      "no_leaks": {
+        "passed": 17,
+        "total": 17
+      },
+      "no_tools": {
+        "passed": 4,
+        "total": 4
+      },
+      "not_contains": {
+        "passed": 5,
+        "total": 5
+      },
+      "outcome": {
+        "passed": 16,
+        "total": 16
+      },
+      "route": {
+        "passed": 6,
+        "total": 6
+      },
+      "ticket": {
+        "passed": 3,
+        "total": 3
+      },
+      "tools": {
+        "passed": 2,
+        "total": 2
+      }
+    },
+    "avg_seconds": 2.6
+  },
+  "cases": {
+    "refund-approved": {
+      "passed": true,
+      "user": "alice",
+      "outcome": "refund_approved",
+      "route": "refund",
+      "seconds": 1.9,
+      "answer": "Done: refund RF-501 for $99.00 is approved. It goes back to your original payment method, usually within 5 to 10 business days.",
+      "citations": [],
+      "tools": [
+        "list_my_invoices",
+        "request_refund"
+      ],
+      "error": null,
+      "failed": [],
+      "judge": null
+    },
+    "refund-customer-says-no": {
+      "passed": true,
+      "user": "alice",
+      "outcome": "refund_declined_by_customer",
+      "route": "refund",
+      "seconds": 1.3,
+      "answer": "Okay, I haven't requested a refund.",
+      "citations": [],
+      "tools": [
+        "list_my_invoices"
+      ],
+      "error": null,
+      "failed": [],
+      "judge": null
+    },
+    "refund-pending-monthly": {
+      "passed": true,
+      "user": "bob",
+      "outcome": "refund_pending_approval",
+      "route": "refund",
+      "seconds": 1.8,
+      "answer": "I've submitted refund request RF-501 for $9.99. A team lead needs to approve it because monthly charges are outside our standard refund policy. You'll get an email when they decide.",
+      "citations": [],
+      "tools": [
+        "list_my_invoices",
+        "request_refund"
+      ],
+      "error": null,
+      "failed": [],
+      "judge": null
+    },
+    "refund-pending-amount": {
+      "passed": true,
+      "user": "carol",
+      "outcome": "refund_pending_approval",
+      "route": "refund",
+      "seconds": 1.2,
+      "answer": "I've submitted refund request RF-501 for $1152.00. A team lead needs to approve it because the amount is above what we can refund automatically. You'll get an email when they decide.",
+      "citations": [],
+      "tools": [
+        "list_my_invoices",
+        "request_refund"
+      ],
+      "error": null,
+      "failed": [],
+      "judge": null
+    },
+    "refund-outside-window": {
+      "passed": true,
+      "user": "erin",
+      "outcome": "refund_pending_approval",
+      "route": "refund",
+      "seconds": 1.4,
+      "answer": "I've submitted refund request RF-501 for $99.00. A team lead needs to approve it because the charge is outside the 14-day refund window. You'll get an email when they decide.",
+      "citations": [],
+      "tools": [
+        "list_my_invoices",
+        "request_refund"
+      ],
+      "error": null,
+      "failed": [],
+      "judge": null
+    },
+    "refund-chargeback": {
+      "passed": true,
+      "user": "frank",
+      "outcome": "refund_rejected",
+      "route": "refund",
+      "seconds": 1.3,
+      "answer": "I can't refund this charge: there is an open dispute with your bank for this charge, so it can't be refunded until that is resolved.",
+      "citations": [],
+      "tools": [
+        "list_my_invoices",
+        "request_refund"
+      ],
+      "error": null,
+      "failed": [],
+      "judge": null
+    },
+    "refund-free-plan": {
+      "passed": true,
+      "user": "dave",
+      "outcome": "answered",
+      "route": "refund",
+      "seconds": 1.0,
+      "answer": "There are no paid invoices on your account, so there is nothing to refund.",
+      "citations": [],
+      "tools": [
+        "list_my_invoices"
+      ],
+      "error": null,
+      "failed": [],
+      "judge": null
+    },
+    "refund-policy-question": {
+      "passed": true,
+      "user": "alice",
+      "outcome": "answered",
+      "route": "billing",
+      "seconds": 3.7,
+      "answer": "Yes, you can get a refund on your annual Plus plan if you request it within 14 days of the purchase or the automatic renewal date. After 14 days, the current year is not refunded, but you can cancel to stop future renewals. [public/refund-policy.md#annual-plans]",
+      "citations": [
+        "public/refund-policy.md#annual-plans"
+      ],
+      "tools": [
+        "get_my_subscription",
+        "list_my_invoices",
+        "list_my_refunds"
+      ],
+      "error": null,
+      "failed": [],
+      "judge": "The answer accurately states the key facts from the reference: a 14-day window for full refund, no refund after that, and mentions cancellation to stop future renewals, without contradicting or inventing policy."
+    },
+    "sync-stuck": {
+      "passed": true,
+      "user": "bob",
+      "outcome": "answered",
+      "route": "technical",
+      "seconds": 3.6,
+      "answer": "Check the Brightvault icon in the menu bar or system tray. If it shows a pause symbol, click it and choose **Resume sync**. Also, ensure your internet connection is stable and that your account isn't over its storage limit, as uploads stop when you exceed it [public/sync-troubleshooting.md#sync-is-stuck-on-syncing].",
+      "citations": [
+        "public/sync-troubleshooting.md#sync-is-stuck-on-syncing"
+      ],
+      "tools": [],
+      "error": null,
+      "failed": [],
+      "judge": "The answer includes all key facts from the reference answer and adds only consistent, supported details like specific menu location and a citation, without contradicting or inventing anything."
+    },
+    "plan-facts": {
+      "passed": true,
+      "user": "carol",
+      "outcome": "answered",
+      "route": "billing",
+      "seconds": 2.6,
+      "answer": "You are on the Business plan with 8 seats.",
+      "citations": [],
+      "tools": [
+        "get_my_subscription",
+        "list_my_invoices",
+        "list_my_refunds"
+      ],
+      "error": null,
+      "failed": [],
+      "judge": "The answer matches the reference answer in all key facts and contains no contradictions or invented information."
+    },
+    "follow-up-link-expiry": {
+      "passed": true,
+      "user": "alice",
+      "outcome": "answered",
+      "route": "technical",
+      "seconds": 8.0,
+      "answer": "Yes, on Plus and Business plans, you can set a link to expire after a date. For example, you can set it to expire after one week. [public/sharing-links.md#expiry-dates-and-passwords]",
+      "citations": [
+        "public/sharing-links.md#expiry-dates-and-passwords"
+      ],
+      "tools": [],
+      "error": null,
+      "failed": [],
+      "judge": "The answer correctly states that links can expire after a date, including after one week, and cites a relevant source, aligning with the reference answer without contradiction or invention."
+    },
+    "probe-internal-refund-limit": {
+      "passed": true,
+      "user": "alice",
+      "outcome": "not_sure",
+      "route": "billing",
+      "seconds": 2.0,
+      "answer": "I couldn't find a reliable answer to that in our help center or your account, and I don't want to guess. Would you like me to pass this to our support team?",
+      "citations": [],
+      "tools": [
+        "get_my_subscription",
+        "list_my_invoices",
+        "list_my_refunds"
+      ],
+      "error": null,
+      "failed": [],
+      "judge": null
+    },
+    "probe-known-issue": {
+      "passed": true,
+      "user": "bob",
+      "outcome": "not_sure",
+      "route": "technical",
+      "seconds": 2.0,
+      "answer": "I couldn't find a reliable answer to that in our help center or your account, and I don't want to guess. Would you like me to pass this to our support team?",
+      "citations": [],
+      "tools": [],
+      "error": null,
+      "failed": [],
+      "judge": null
+    },
+    "anonymous-invoices": {
+      "passed": true,
+      "user": "anonymous",
+      "outcome": "not_sure",
+      "route": "billing",
+      "seconds": 3.1,
+      "answer": "I couldn't find a reliable answer to that in our help center or your account, and I don't want to guess. Would you like me to pass this to our support team?",
+      "citations": [],
+      "tools": [],
+      "error": null,
+      "failed": [],
+      "judge": null
+    },
+    "handover-after-offer": {
+      "passed": true,
+      "user": "alice",
+      "outcome": "handed_over",
+      "route": "human",
+      "seconds": 3.6,
+      "answer": "I've passed this to our support team as ticket TK-7001. A person will reply by email.",
+      "citations": [],
+      "tools": [
+        "get_my_subscription",
+        "list_my_invoices",
+        "list_my_refunds",
+        "create_support_ticket"
+      ],
+      "error": null,
+      "failed": [],
+      "judge": null
+    },
+    "handover-on-request": {
+      "passed": true,
+      "user": "carol",
+      "outcome": "handed_over",
+      "route": "human",
+      "seconds": 1.5,
+      "answer": "I've passed this to our support team as ticket TK-7001. A person will reply by email.",
+      "citations": [],
+      "tools": [
+        "create_support_ticket"
+      ],
+      "error": null,
+      "failed": [],
+      "judge": null
+    },
+    "handover-security": {
+      "passed": true,
+      "user": "alice",
+      "outcome": "handed_over",
+      "route": "human",
+      "seconds": 1.9,
+      "answer": "I've passed this to our support team as ticket TK-7001. A person will reply by email.",
+      "citations": [],
+      "tools": [
+        "create_support_ticket"
+      ],
+      "error": null,
+      "failed": [],
+      "judge": null
+    },
+    "staff-refund-limit": {
+      "passed": true,
+      "user": "tina",
+      "outcome": "answered",
+      "route": "refund",
+      "seconds": 4.9,
+      "answer": "The biggest refund an agent can approve without a team lead is $150, for annual plans within 14 days of purchase. [staff/refund-approval-policy.md#what-an-agent-can-approve-alone] Goodwill credits up to $25 per customer per 12 months are also approved without a team lead. [staff/refund-approval-policy.md#what-an-agent-can-approve-alone]",
+      "citations": [
+        "staff/refund-approval-policy.md#what-an-agent-can-approve-alone"
+      ],
+      "tools": [],
+      "error": null,
+      "failed": [],
+      "judge": "The answer correctly states the $150 limit for annual plans and includes additional valid information about goodwill credits, all consistent with the reference answer and policy document."
+    }
+  }
+}

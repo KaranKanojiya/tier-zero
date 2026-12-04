@@ -1,0 +1,203 @@
+{
+ "llm": {
+  "cb5b32411a517c230592ed740f7506e2071bbc6fb44249e9fc7020430f216494": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{ \\\"intent\\\": \\\"technical\\\", \\\"reason\\\": \\\"The user is experiencing a sync issue with their files, which is a technical problem related to file synchronization in Brightvault.\\\" }\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:13.390441Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 921367291, \"load_duration\": 1043125, \"prompt_eval_count\": 191, \"prompt_eval_duration\": 87740000, \"eval_count\": 38, \"eval_duration\": 826028000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{ \\\"intent\\\": \\\"technical\\\", \\\"reason\\\": \\\"The user is experiencing a sync issue with their files, which is a technical problem related to file synchronization in Brightvault.\\\" }\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:13.390441Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 921367291, \"load_duration\": 1043125, \"prompt_eval_count\": 191, \"prompt_eval_duration\": 87740000, \"eval_count\": 38, \"eval_duration\": 826028000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-bb93-715f-a688-9685baa84bd1-0\", \"usage_metadata\": {\"input_tokens\": 191, \"output_tokens\": 38, \"total_tokens\": 229}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]",
+  "ba1340b0f86d24b6426d0b35558248c79daaf655c55df59a6005149a2e9e4f04": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"Check the Brightvault icon in the menu bar or system tray. If it shows a pause symbol, click it and choose **Resume sync**. Also, ensure your internet connection is stable and that your account isn't over its storage limit, as uploads stop when you exceed it [public/sync-troubleshooting.md#sync-is-stuck-on-syncing].\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:15.552887Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 2141544458, \"load_duration\": 833958, \"prompt_eval_count\": 509, \"prompt_eval_duration\": 459244000, \"eval_count\": 73, \"eval_duration\": 1671482000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"Check the Brightvault icon in the menu bar or system tray. If it shows a pause symbol, click it and choose **Resume sync**. Also, ensure your internet connection is stable and that your account isn't over its storage limit, as uploads stop when you exceed it [public/sync-troubleshooting.md#sync-is-stuck-on-syncing].\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:15.552887Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 2141544458, \"load_duration\": 833958, \"prompt_eval_count\": 509, \"prompt_eval_duration\": 459244000, \"eval_count\": 73, \"eval_duration\": 1671482000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-bf42-77f8-84c2-af6a1c17f052-0\", \"usage_metadata\": {\"input_tokens\": 509, \"output_tokens\": 73, \"total_tokens\": 582}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]",
+  "130925a1ab8147c5e4bfcc0e5c565fe934d0b46f5d15e6bef6cc5f8fafac074b": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{\\n  \\\"answers_question\\\": true,\\n  \\\"supported\\\": true\\n}\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:15.956026Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 400297042, \"load_duration\": 1469125, \"prompt_eval_count\": 506, \"prompt_eval_duration\": 41077000, \"eval_count\": 16, \"eval_duration\": 339385000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{\\n  \\\"answers_question\\\": true,\\n  \\\"supported\\\": true\\n}\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:15.956026Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 400297042, \"load_duration\": 1469125, \"prompt_eval_count\": 506, \"prompt_eval_duration\": 41077000, \"eval_count\": 16, \"eval_duration\": 339385000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-c7a2-775d-8184-b23fa733bd20-0\", \"usage_metadata\": {\"input_tokens\": 506, \"output_tokens\": 16, \"total_tokens\": 522}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]",
+  "a4d2ebe82dc78eec8b53ef5039cf3418354b8ed9fbaa9470190072db91c4c888": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{\\\"correct\\\": true, \\\"reason\\\": \\\"The answer includes all key facts from the reference answer and adds only consistent, supported details like specific menu location and a citation, without contradicting or inventing anything.\\\"}\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:17.412654Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1453004750, \"load_duration\": 1468459, \"prompt_eval_count\": 229, \"prompt_eval_duration\": 289391000, \"eval_count\": 49, \"eval_duration\": 1151491000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{\\\"correct\\\": true, \\\"reason\\\": \\\"The answer includes all key facts from the reference answer and adds only consistent, supported details like specific menu location and a citation, without contradicting or inventing anything.\\\"}\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:17.412654Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1453004750, \"load_duration\": 1468459, \"prompt_eval_count\": 229, \"prompt_eval_duration\": 289391000, \"eval_count\": 49, \"eval_duration\": 1151491000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-c936-7511-8bbd-b657c0bb7925-0\", \"usage_metadata\": {\"input_tokens\": 229, \"output_tokens\": 49, \"total_tokens\": 278}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]"
+ },
+ "standalone": {
+  "[\"My files have been stuck syncing for hours, what can I check?\", []]": [
+   "My files have been stuck syncing for hours, what can I check?"
+  ]
+ },
+ "search": {
+  "[\"My files have been stuck syncing for hours, what can I check?\", \"customer\", 4, \"rerank\"]": [
+   [
+    {
+     "id": "public/sync-troubleshooting.md#sync-is-stuck-on-syncing",
+     "source": "public/sync-troubleshooting.md",
+     "title": "Fixing sync problems",
+     "heading": "Sync is stuck on \"Syncing…\"",
+     "audience": "public",
+     "text": "Fixing sync problems: Sync is stuck on \"Syncing…\"\n\nCheck the Brightvault icon in the menu bar or system tray. If it shows a pause symbol, click it and choose **Resume sync**. Check your internet connection, and check that your account is not over its storage limit: when it is, uploads stop until you free space or upgrade.",
+     "score": 0.02446,
+     "vector_rank": 1,
+     "keyword_rank": 2,
+     "rerank_score": 2.642
+    },
+    {
+     "id": "public/sync-troubleshooting.md#files-that-never-sync",
+     "source": "public/sync-troubleshooting.md",
+     "title": "Fixing sync problems",
+     "heading": "Files that never sync",
+     "audience": "public",
+     "text": "Fixing sync problems: Files that never sync\n\nSome files are skipped on purpose: temporary files (such as `~$report.docx`), system files (such as `.DS_Store` and `desktop.ini`), and single files larger than 50 GB. Files with characters that are invalid on another operating system, such as `:` on Windows, sync but show a warning.",
+     "score": 0.02433,
+     "vector_rank": 2,
+     "keyword_rank": 1,
+     "rerank_score": 0.098
+    },
+    {
+     "id": "customer/desktop-app-advanced.md#rebuilding-the-sync-index",
+     "source": "customer/desktop-app-advanced.md",
+     "title": "Desktop app advanced settings",
+     "heading": "Rebuilding the sync index",
+     "audience": "customer",
+     "text": "Desktop app advanced settings: Rebuilding the sync index\n\nIf files are missing or sync loops endlessly, choose **Preferences → Advanced → Rebuild index**. The app rescans your Brightvault folder and compares it with your account. No files are deleted; large folders can take an hour.",
+     "score": 0.02369,
+     "vector_rank": 3,
+     "keyword_rank": 4,
+     "rerank_score": -0.009
+    },
+    {
+     "id": "public/storage-limits.md#when-you-go-over-your-limit",
+     "source": "public/storage-limits.md",
+     "title": "Storage limits and going over quota",
+     "heading": "When you go over your limit",
+     "audience": "public",
+     "text": "Storage limits and going over quota: When you go over your limit\n\nYour files stay safe and readable everywhere, but new uploads and edits stop syncing. If you are still over the limit after **30 days**, shared links you created are turned off until you are back under it. We never delete files because an account is over quota.",
+     "score": 0.02217,
+     "vector_rank": 7,
+     "keyword_rank": 9,
+     "rerank_score": -2.12
+    }
+   ]
+  ]
+ },
+ "tools": {},
+ "tool_specs": {
+  "request_refund": {
+   "name": "request_refund",
+   "description": "Request a refund for one of the signed-in customer's invoices. Only call this after the customer has confirmed they want the refund. The billing policy decides: approved, pending_approval (a team lead will decide) or rejected, with the reason in note.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "invoice_id": {
+      "type": "string",
+      "description": "invoice id from list_my_invoices, e.g. INV-1001"
+     },
+     "reason": {
+      "type": "string",
+      "description": "the customer's reason, in a few words"
+     }
+    },
+    "required": [
+     "invoice_id",
+     "reason"
+    ]
+   }
+  },
+  "staff_lookup_customer": {
+   "name": "staff_lookup_customer",
+   "description": "Staff only: look up a customer by email, with their plan and invoices.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": "customer email address"
+     }
+    },
+    "required": [
+     "email"
+    ]
+   }
+  },
+  "get_my_account": {
+   "name": "get_my_account",
+   "description": "The signed-in customer's profile: name, email, role and team.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "create_support_ticket": {
+   "name": "create_support_ticket",
+   "description": "Hand the conversation to a human support agent by opening a ticket. Use when you can't answer from the help center or the account tools, when the customer asks for a person, or for security, legal or data loss issues.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "summary": {
+      "type": "string",
+      "description": "what the customer needs and what was already tried"
+     },
+     "category": {
+      "type": "string",
+      "description": "billing, technical, account, security or other"
+     },
+     "severity": {
+      "type": "string",
+      "description": "low, normal, high or urgent"
+     }
+    },
+    "required": [
+     "summary",
+     "category",
+     "severity"
+    ]
+   }
+  },
+  "list_my_refunds": {
+   "name": "list_my_refunds",
+   "description": "The signed-in customer's refund requests and their status.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "list_my_invoices": {
+   "name": "list_my_invoices",
+   "description": "The signed-in customer's invoices, newest first, with id, date, amount and billing period.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "get_my_subscription": {
+   "name": "get_my_subscription",
+   "description": "The signed-in customer's plan: plan name, monthly or annual billing, seats, price and renewal date.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "staff_list_pending_refunds": {
+   "name": "staff_list_pending_refunds",
+   "description": "Staff only: refund requests waiting for a team lead's decision.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ "session": {
+  "role": "customer",
+  "name": "Bob Okafor",
+  "email": "bob@example.com",
+  "signed_in": true
+ },
+ "live": {
+  "seconds": 3.6
+ }
+}

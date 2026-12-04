@@ -96,6 +96,13 @@ def citations_in(text: str, allowed: set[str]) -> list[str]:
 
 
 _BRACKET_TAG = re.compile(r"\s?\[([^\]\s]+)\]")
+# A small model doesn't always use the NOT_FOUND signal; these phrasings mean the same.
+_NOT_FOUND = re.compile(r"NOT_FOUND|\bI don'?t know\b|\b(excerpts|help center|account facts)\b[^.]{0,40}\b(do not|don't|doesn't|does not)\b"
+                        r"|\bno information\b|\bnot (mentioned|covered|addressed) in\b", re.IGNORECASE)
+
+
+def is_not_found(draft: str) -> bool:
+    return bool(_NOT_FOUND.search(draft))
 
 
 def strip_unknown_citations(text: str, allowed: set[str]) -> str:
@@ -103,7 +110,24 @@ def strip_unknown_citations(text: str, allowed: set[str]) -> str:
     return _BRACKET_TAG.sub(lambda m: m.group(0) if m.group(1) in allowed else "", text).strip()
 
 
-def build(kb, llm, checkpointer=None):
+def _next_after_route(state: State, config: RunnableConfig) -> str:
+    if state["route"] == "human":
+        return "handoff"
+    # Staff ask about refunds; they never request one for themselves.
+    if state["route"] == "refund" and config.get("configurable", {}).get("role") != "staff":
+        return "pick_invoice"
+    return "specialist"
+
+
+async def backend_tools(session: dict) -> dict:
+    """The live backend's MCP tools, authenticated as the caller."""
+    return await mcp_tools(session["backend_url"], session["token"])
+
+
+def build(kb, llm, checkpointer=None, tools_provider=backend_tools):
+    """`kb` needs `standalone(question, history)` and `retriever.search(query, role, k, mode)`;
+    `tools_provider(session) -> {name: tool}`. Evals swap both for recording or replaying doubles."""
+    provide_tools = tools_provider
     router = llm.with_structured_output(Route, method="json_schema")
     grounder = llm.with_structured_output(Grounding, method="json_schema")
     picker = llm.with_structured_output(InvoiceChoice, method="json_schema")
@@ -129,7 +153,7 @@ def build(kb, llm, checkpointer=None):
 
     async def specialist(state: State, config: RunnableConfig) -> dict:
         s = _session(config)
-        all_tools = await mcp_tools(s["backend_url"], s["token"])
+        all_tools = await provide_tools(s)
         evidence: list[str] = []
         used: list[str] = []
         facts = []
@@ -169,7 +193,7 @@ def build(kb, llm, checkpointer=None):
         if s["role"] == "staff":
             return {"messages": [AIMessage("Customers request refunds themselves; team leads decide pending ones in the approval queue.")],
                     "outcome": "answered"}
-        tools = await mcp_tools(s["backend_url"], s["token"])
+        tools = await provide_tools(s)
         if "list_my_invoices" not in tools:
             return {"messages": [AIMessage("Please sign in so I can find the charge you'd like refunded.")], "outcome": "answered"}
         invoices = json.loads(text_of(await tools["list_my_invoices"].ainvoke({})) or "[]")
@@ -192,7 +216,7 @@ def build(kb, llm, checkpointer=None):
         s = _session(config)
         args = state["pending_refund"] or {}
         invoice_id = str(args.get("invoice_id", "")).strip()
-        tools = await mcp_tools(s["backend_url"], s["token"])
+        tools = await provide_tools(s)
         invoices = json.loads(text_of(await tools["list_my_invoices"].ainvoke({})) or "[]")
         invoice = next((i for i in invoices if i.get("id") == invoice_id), None)
         if invoice is None:
@@ -232,6 +256,9 @@ def build(kb, llm, checkpointer=None):
         if not draft or (not confident_retrieval and not state.get("evidence")):
             _emit("checked", supported=False, why="no reliable evidence")
             return {"outcome": "not_sure"}
+        if is_not_found(draft):
+            _emit("checked", supported=False, why="the model found no answer in its evidence")
+            return {"outcome": "not_sure"}
         if not confident_retrieval and citations_in(draft, allowed):
             # The help center had nothing that clearly answers this, yet the draft leans on it.
             _emit("checked", supported=False, why=f"cites help center excerpts, but the best one scored {state['top_score']}")
@@ -252,7 +279,7 @@ def build(kb, llm, checkpointer=None):
 
     async def handoff(state: State, config: RunnableConfig) -> dict:
         s = _session(config)
-        tools = await mcp_tools(s["backend_url"], s["token"])
+        tools = await provide_tools(s)
         if "create_support_ticket" not in tools:
             msg = "I'll need a person to help with this. Please sign in or email support, and our team will pick it up."
             return {"messages": [AIMessage(msg)], "outcome": "handed_over"}
@@ -273,8 +300,7 @@ def build(kb, llm, checkpointer=None):
         g.add_node(name, fn)
     g.add_edge(START, "understand")
     g.add_edge("understand", "route")
-    g.add_conditional_edges("route", lambda s: {"human": "handoff", "refund": "pick_invoice"}.get(s["route"], "specialist"),
-                            ["handoff", "pick_invoice", "specialist"])
+    g.add_conditional_edges("route", _next_after_route, ["handoff", "pick_invoice", "specialist"])
     g.add_edge("specialist", "check")
     g.add_conditional_edges("pick_invoice", lambda s: "confirm_refund" if s.get("pending_refund") else END,
                             ["confirm_refund", END])

@@ -31,7 +31,8 @@ def for_route(all_tools: dict[str, BaseTool], route: str, role: str) -> list[Bas
     """Tools the model may call itself: only staff lookups. Customers' facts are fetched by code,
     and refunds go through their own confirmed step. The backend enforces scopes regardless."""
     if role == "staff":
-        return [t for n, t in all_tools.items() if n in STAFF_TOOLS]
+        # sorted: the prompt must not depend on the order a server happens to list its tools in
+        return [all_tools[n] for n in sorted(all_tools) if n in STAFF_TOOLS]
     return []
 
 

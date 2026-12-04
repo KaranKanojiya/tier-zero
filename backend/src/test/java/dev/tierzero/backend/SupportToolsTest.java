@@ -95,6 +95,15 @@ class SupportToolsTest {
     }
 
     @Test
+    void demoResetRestoresTheSeededData() {
+        signIn("alice");
+        tools.request_refund("INV-1001", "x", CTX);
+        store.reset();
+        assertThat(store.refunds(null)).isEmpty();
+        assertThat(tools.request_refund("INV-1001", "x", CTX).id()).isEqualTo("RF-501");
+    }
+
+    @Test
     void secondRequestForTheSameInvoiceIsRejected() {
         signIn("alice");
         tools.request_refund("INV-1001", "x", CTX);

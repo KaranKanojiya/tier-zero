@@ -27,6 +27,14 @@ def main(argv: list[str] | None = None) -> int:
     rag_eval = sub.add_parser("rag-eval", help="retrieval metrics per method, and leakage")
     rag_eval.add_argument("-k", type=int, default=5)
 
+    ev = sub.add_parser("eval", help="golden conversations: live (records) or --replay (offline, for CI)")
+    ev.add_argument("--replay", action="store_true", help="replay the recordings; no model, database or backend")
+    ev.add_argument("--accept", action="store_true", help="save this run as the baseline the CI gate compares against")
+    ev.add_argument("--only", help="run one case by id")
+
+    je = sub.add_parser("judge-eval", help="measure the LLM judge on labelled correct and wrong answers")
+    je.add_argument("--model", help="judge model to measure (default: TZ_MODEL); results for other models go to evals/results/")
+
     chat = sub.add_parser("chat", help="talk to the agent in the terminal")
     chat.add_argument("--as", dest="user", default="anonymous",
                       help="demo user: alice, bob, carol, dave, erin, frank (customers), sam, tina (staff), or anonymous")
@@ -37,6 +45,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "chat":
         import asyncio
         return asyncio.run(_chat(args.user))
+    if args.command == "eval":
+        import asyncio
+        return asyncio.run(_eval(args.replay, args.accept, args.only))
+    if args.command == "judge-eval":
+        import asyncio
+        return asyncio.run(_judge_eval(args.model))
 
     from tierzero.kb.service import open_kb  # deferred: needs Postgres and Ollama
     settings = Settings()
@@ -62,6 +76,58 @@ def main(argv: list[str] | None = None) -> int:
         path = retrieval.save(report, settings.evals_dir, md)
         print(md)
         print(f"saved {path}")
+    return 0
+
+
+async def _eval(replay: bool, accept: bool, only: str | None) -> int:
+    import json
+    from tierzero.evals import conversations, runner
+    settings = Settings()
+    cases = conversations.load(settings.evals_dir / "conversations.yaml")
+    if only:
+        cases = [c for c in cases if c.id == only]
+        if not cases:
+            print(f"no case {only!r}")
+            return 2
+    results = await (runner.replay(settings, cases) if replay else runner.live(settings, cases))
+    report = conversations.to_json(results, "replay" if replay else "live", settings.model)
+    baseline_path = settings.evals_dir / "baseline.json"
+    baseline = json.loads(baseline_path.read_text()) if baseline_path.exists() else None
+    diff = conversations.compare(report, baseline) if not only else None
+    md = conversations.markdown(report, diff)
+    print(md)
+    if replay:
+        out = settings.evals_dir / "out"
+        out.mkdir(exist_ok=True)
+        (out / "replay.md").write_text(md, encoding="utf-8")
+    elif not only:
+        (settings.evals_dir / "RESULTS.md").write_text(md, encoding="utf-8")
+        print(f"saved {conversations.save(report, settings.evals_dir, md, 'conversations')}")
+    if accept:
+        baseline_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"baseline saved: {report['summary']['passed']} of {report['summary']['cases']} passing")
+        return 0
+    if diff and (diff["regressions"] or report["summary"]["errors"]):
+        print(f"GATE FAILED: regressions {diff['regressions']}, errors {report['summary']['errors']}")
+        return 1
+    return 0
+
+
+async def _judge_eval(model: str | None) -> int:
+    import dataclasses
+    import json
+    from tierzero.evals import judge, runner
+    settings = Settings()
+    judged = dataclasses.replace(settings, model=model) if model else settings
+    items = judge.load_set(settings.evals_dir / "judge_set.yaml")
+    report = await judge.calibrate(runner.chat_model(judged), items)
+    md = judge.markdown(report, judged.model)
+    if judged.model == settings.model:
+        (settings.evals_dir / "JUDGE.md").write_text(md, encoding="utf-8")
+    else:
+        out = settings.evals_dir / "results" / f"judge-{judged.model.replace(':', '-').replace('/', '-')}.json"
+        out.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(md)
     return 0
 
 

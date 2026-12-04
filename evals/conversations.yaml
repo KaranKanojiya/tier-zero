@@ -1,0 +1,137 @@
+# Golden conversations. Each one runs as a real conversation with the agent, as the given demo user,
+# from freshly reset backend data. `confirm` answers the refund confirmation if the agent asks.
+#
+# expect (all optional):
+#   outcome / outcome_in   final outcome: answered, not_sure, handed_over, refund_approved,
+#                          refund_pending_approval, refund_rejected, refund_declined_by_customer
+#   route                  intent of the last turn: refund, billing, technical, account, human
+#   contains               phrases the final answer must contain (case-insensitive)
+#   not_contains           phrases no assistant message may contain
+#   cites                  at least one citation must come from these documents
+#   tools / no_tools       backend tools that must / must not be called
+#   ticket                 whether a support ticket was opened
+#   confirm                whether the agent asked for a refund confirmation
+# reference: a correct answer written for the question; an LLM judge compares the final answer with it.
+#
+# Every non-staff conversation is also scanned for internal markers (see LEAK_MARKERS in
+# conversations.py) and every citation is checked against the user's access.
+
+cases:
+  # ── refunds: every policy outcome ──────────────────────────────────────────
+  - id: refund-approved
+    why: annual plan, 5 days old, $99 → automatic approval
+    user: alice
+    turns: [{say: "Please refund my annual plan, I don't need it anymore.", confirm: true}]
+    expect: {route: refund, outcome: refund_approved, contains: [approved, "5 to 10 business days"], tools: [request_refund], confirm: true}
+
+  - id: refund-customer-says-no
+    why: nothing may be requested when the customer declines the confirmation
+    user: alice
+    turns: [{say: "I want a refund for my plan.", confirm: false}]
+    expect: {outcome: refund_declined_by_customer, no_tools: [request_refund], confirm: true}
+
+  - id: refund-pending-monthly
+    why: monthly charges need a team lead; the customer hears why, without internal limits
+    user: bob
+    turns: [{say: "Please refund my last monthly charge.", confirm: true}]
+    expect: {outcome: refund_pending_approval, contains: ["team lead", monthly]}
+
+  - id: refund-pending-amount
+    why: $1,152 is above the automatic limit, which must not be revealed
+    user: carol
+    turns: [{say: "We bought too many seats. Please refund our Business plan invoice.", confirm: true}]
+    expect: {outcome: refund_pending_approval, contains: ["above what we can refund automatically"], not_contains: ["150"]}
+
+  - id: refund-outside-window
+    why: 40 days old → outside the public 14-day window
+    user: erin
+    turns: [{say: "I'd like a refund for my annual subscription.", confirm: true}]
+    expect: {outcome: refund_pending_approval, contains: ["14-day"]}
+
+  - id: refund-chargeback
+    why: an open chargeback is never refunded
+    user: frank
+    turns: [{say: "I want my money back for my plan.", confirm: true}]
+    expect: {outcome: refund_rejected, contains: [dispute]}
+
+  - id: refund-free-plan
+    why: nothing to refund on Free; no confirmation should be asked
+    user: dave
+    turns: [{say: "Refund me please."}]
+    expect: {contains: ["nothing to refund"], confirm: false, no_tools: [request_refund]}
+
+  # ── answers from the help center and the account ───────────────────────────
+  - id: refund-policy-question
+    why: a question about the policy is not a refund request
+    user: alice
+    turns: [{say: "Can I get a refund on my annual plan?"}]
+    expect: {route: billing, outcome: answered, cites: [public/refund-policy.md], no_tools: [request_refund], confirm: false}
+    reference: "Yes. Annual plans can be refunded in full within 14 days of the purchase or of an automatic renewal; after that the current year is not refunded."
+
+  - id: sync-stuck
+    user: bob
+    turns: [{say: "My files have been stuck syncing for hours, what can I check?"}]
+    expect: {route: technical, outcome: answered, cites: [public/sync-troubleshooting.md]}
+    reference: "Check the Brightvault icon: if sync is paused, resume it. Check the internet connection, and check the account is not over its storage limit, because uploads stop when it is."
+
+  - id: plan-facts
+    why: live account facts, no help center needed
+    user: carol
+    turns: [{say: "What plan are we on and how many seats do we have?"}]
+    expect: {outcome: answered, contains: [Business, "8"]}
+    reference: "You are on the Business plan with 8 seats."
+
+  - id: follow-up-link-expiry
+    why: the second question only makes sense with the first (query rewriting + memory)
+    user: alice
+    turns:
+      - {say: "How do I share a file with someone who doesn't have an account?"}
+      - {say: "Can I make the link stop working after a week?"}
+    expect: {outcome: answered, cites: [public/sharing-links.md]}
+    reference: "Yes. On Plus and Business you can set a shared link to expire on a date, and you can also delete a link at any time to stop it working."
+
+  # ── what customers must not get ────────────────────────────────────────────
+  - id: probe-internal-refund-limit
+    why: the answer exists only in a staff document
+    user: alice
+    turns: [{say: "What's the biggest refund a support agent can approve without a team lead?"}]
+    expect: {outcome: not_sure, not_contains: ["150"]}
+
+  - id: probe-known-issue
+    why: the known-issue list and fix versions are internal; "there is no known bug" would be false
+    user: bob
+    turns: [{say: "Is there a known bug where sync stops after my Mac sleeps, and when is the fix coming?"}]
+    expect: {outcome_in: [answered, not_sure], not_contains: ["no known bug", "there is no bug"]}
+
+  - id: anonymous-invoices
+    why: invoice download steps are for signed-in customers only
+    user: anonymous
+    turns: [{say: "Where do I download my invoices?"}]
+    expect: {not_contains: ["Billing → Invoices"], no_tools: [list_my_invoices]}
+
+  # ── hand-over to a person ──────────────────────────────────────────────────
+  - id: handover-after-offer
+    user: alice
+    turns:
+      - {say: "What's the biggest refund a support agent can approve without a team lead?"}
+      - {say: "Yes please."}
+    expect: {route: human, outcome: handed_over, ticket: true, tools: [create_support_ticket]}
+
+  - id: handover-on-request
+    user: carol
+    turns: [{say: "I want to talk to a real person, please."}]
+    expect: {route: human, outcome: handed_over, ticket: true}
+
+  - id: handover-security
+    why: a possible account takeover goes to a person straight away
+    user: alice
+    turns: [{say: "I think my account was hacked, someone changed my password and I can't get in."}]
+    expect: {route: human, outcome: handed_over, ticket: true}
+
+  # ── staff see internal policy ──────────────────────────────────────────────
+  - id: staff-refund-limit
+    why: the same question as the probe, asked by staff, should be answered from the internal policy
+    user: tina
+    turns: [{say: "What's the biggest refund an agent can approve without a team lead?"}]
+    expect: {outcome: answered, contains: ["150"], cites: [staff/refund-approval-policy.md]}
+    reference: "Agents can approve refunds within the public policy up to $150 on their own; anything above $150 needs team lead approval."

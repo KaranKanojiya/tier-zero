@@ -1,0 +1,203 @@
+{
+ "llm": {
+  "07ba1d091b817e1038de96e1c4c320c417def62e1da4defebde4e46d737ae560": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{ \\\"intent\\\": \\\"refund\\\", \\\"reason\\\": \\\"The user is asking about the maximum amount a refund agent can approve without needing a team lead, which directly relates to refund policies and approval limits. This is a billing-related question about refund authority, even though it's framed in terms of approval limits.\\\" }\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:46.541186Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1494345709, \"load_duration\": 872959, \"prompt_eval_count\": 191, \"prompt_eval_duration\": 86753000, \"eval_count\": 64, \"eval_duration\": 1400997000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{ \\\"intent\\\": \\\"refund\\\", \\\"reason\\\": \\\"The user is asking about the maximum amount a refund agent can approve without needing a team lead, which directly relates to refund policies and approval limits. This is a billing-related question about refund authority, even though it's framed in terms of approval limits.\\\" }\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:46.541186Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1494345709, \"load_duration\": 872959, \"prompt_eval_count\": 191, \"prompt_eval_duration\": 86753000, \"eval_count\": 64, \"eval_duration\": 1400997000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242fa-3ad5-74b1-ac2e-126f58ae65c7-0\", \"usage_metadata\": {\"input_tokens\": 191, \"output_tokens\": 64, \"total_tokens\": 255}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]",
+  "382cc4b6e1461c15cf3c6ccb2fa7f7573b87eb5a0a34f100cbf7cf1b7126593b": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"The biggest refund an agent can approve without a team lead is $150, for annual plans within 14 days of purchase. [staff/refund-approval-policy.md#what-an-agent-can-approve-alone] Goodwill credits up to $25 per customer per 12 months are also approved without a team lead. [staff/refund-approval-policy.md#what-an-agent-can-approve-alone]\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:48.838818Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 2044788667, \"load_duration\": 876584, \"prompt_eval_count\": 648, \"prompt_eval_duration\": 24047000, \"eval_count\": 86, \"eval_duration\": 2009549000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"The biggest refund an agent can approve without a team lead is $150, for annual plans within 14 days of purchase. [staff/refund-approval-policy.md#what-an-agent-can-approve-alone] Goodwill credits up to $25 per customer per 12 months are also approved without a team lead. [staff/refund-approval-policy.md#what-an-agent-can-approve-alone]\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:48.838818Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 2044788667, \"load_duration\": 876584, \"prompt_eval_count\": 648, \"prompt_eval_duration\": 24047000, \"eval_count\": 86, \"eval_duration\": 2009549000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242fa-41a9-75ed-9616-70ab3cf4d389-0\", \"usage_metadata\": {\"input_tokens\": 648, \"output_tokens\": 86, \"total_tokens\": 734}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]",
+  "98d6770be87c596a15257ff4a045e4d89b6f54815d4c4060504a1dd9c5ca62bf": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{\\n  \\\"answers_question\\\": true,\\n  \\\"supported\\\": true\\n}\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:49.784703Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 941940500, \"load_duration\": 1439875, \"prompt_eval_count\": 458, \"prompt_eval_duration\": 579061000, \"eval_count\": 16, \"eval_duration\": 349581000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{\\n  \\\"answers_question\\\": true,\\n  \\\"supported\\\": true\\n}\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:49.784703Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 941940500, \"load_duration\": 1439875, \"prompt_eval_count\": 458, \"prompt_eval_duration\": 579061000, \"eval_count\": 16, \"eval_duration\": 349581000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242fa-49a9-719f-a45b-2ddda89f1130-0\", \"usage_metadata\": {\"input_tokens\": 458, \"output_tokens\": 16, \"total_tokens\": 474}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]",
+  "23c2faaadbb6dbf71b13e855b14a73a1c8628f2fdf4d5835ea2e434ab812513f": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{ \\\"correct\\\": true, \\\"reason\\\": \\\"The answer correctly states the $150 limit for annual plans and includes additional valid information about goodwill credits, all consistent with the reference answer and policy document.\\\" }\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:51.077594Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1289591958, \"load_duration\": 794541, \"prompt_eval_count\": 234, \"prompt_eval_duration\": 274780000, \"eval_count\": 44, \"eval_duration\": 1005742000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{ \\\"correct\\\": true, \\\"reason\\\": \\\"The answer correctly states the $150 limit for annual plans and includes additional valid information about goodwill credits, all consistent with the reference answer and policy document.\\\" }\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:51.077594Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1289591958, \"load_duration\": 794541, \"prompt_eval_count\": 234, \"prompt_eval_duration\": 274780000, \"eval_count\": 44, \"eval_duration\": 1005742000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242fa-4d5b-7790-b5c5-0b39a36cc717-0\", \"usage_metadata\": {\"input_tokens\": 234, \"output_tokens\": 44, \"total_tokens\": 278}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]"
+ },
+ "standalone": {
+  "[\"What's the biggest refund an agent can approve without a team lead?\", []]": [
+   "What's the biggest refund an agent can approve without a team lead?"
+  ]
+ },
+ "search": {
+  "[\"What's the biggest refund an agent can approve without a team lead?\", \"staff\", 4, \"rerank\"]": [
+   [
+    {
+     "id": "staff/refund-approval-policy.md#what-an-agent-can-approve-alone",
+     "source": "staff/refund-approval-policy.md",
+     "title": "Refund approval policy (internal)",
+     "heading": "What an agent can approve alone",
+     "audience": "staff",
+     "text": "Refund approval policy (internal): What an agent can approve alone\n\nSupport agents may issue refunds that follow the public refund policy (annual plans within 14 days) up to **$150** without anyone else's approval. Agents may also give **goodwill credit up to $25** per customer per 12 months, for example after an outage, with no approval needed.",
+     "score": 0.02459,
+     "vector_rank": 1,
+     "keyword_rank": 1,
+     "rerank_score": 3.392
+    },
+    {
+     "id": "staff/refund-approval-policy.md#what-needs-a-team-lead",
+     "source": "staff/refund-approval-policy.md",
+     "title": "Refund approval policy (internal)",
+     "heading": "What needs a team lead",
+     "audience": "staff",
+     "text": "Refund approval policy (internal): What needs a team lead\n\nRefunds above $150, refunds outside the 14-day window, and refunds of monthly charges need **team lead approval**. Add the reason and the customer's history to the ticket before asking.",
+     "score": 0.02419,
+     "vector_rank": 2,
+     "keyword_rank": 2,
+     "rerank_score": 2.508
+    },
+    {
+     "id": "staff/refund-approval-policy.md#business-accounts",
+     "source": "staff/refund-approval-policy.md",
+     "title": "Refund approval policy (internal)",
+     "heading": "Business accounts",
+     "audience": "staff",
+     "text": "Refund approval policy (internal): Business accounts\n\nRefunds on Business teams with more than 10 seats go to the customer's **account manager**, not the support queue.",
+     "score": 0.02369,
+     "vector_rank": 3,
+     "keyword_rank": 4,
+     "rerank_score": -2.542
+    },
+    {
+     "id": "staff/refund-approval-policy.md#never-refund",
+     "source": "staff/refund-approval-policy.md",
+     "title": "Refund approval policy (internal)",
+     "heading": "Never refund",
+     "audience": "staff",
+     "text": "Refund approval policy (internal): Never refund\n\nNever refund a charge that has an **open chargeback**; route it to the payments team. Never refund to a different card or account than the one charged.",
+     "score": 0.02356,
+     "vector_rank": 4,
+     "keyword_rank": 3,
+     "rerank_score": -3.809
+    }
+   ]
+  ]
+ },
+ "tools": {},
+ "tool_specs": {
+  "request_refund": {
+   "name": "request_refund",
+   "description": "Request a refund for one of the signed-in customer's invoices. Only call this after the customer has confirmed they want the refund. The billing policy decides: approved, pending_approval (a team lead will decide) or rejected, with the reason in note.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "invoice_id": {
+      "type": "string",
+      "description": "invoice id from list_my_invoices, e.g. INV-1001"
+     },
+     "reason": {
+      "type": "string",
+      "description": "the customer's reason, in a few words"
+     }
+    },
+    "required": [
+     "invoice_id",
+     "reason"
+    ]
+   }
+  },
+  "staff_lookup_customer": {
+   "name": "staff_lookup_customer",
+   "description": "Staff only: look up a customer by email, with their plan and invoices.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": "customer email address"
+     }
+    },
+    "required": [
+     "email"
+    ]
+   }
+  },
+  "get_my_account": {
+   "name": "get_my_account",
+   "description": "The signed-in customer's profile: name, email, role and team.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "create_support_ticket": {
+   "name": "create_support_ticket",
+   "description": "Hand the conversation to a human support agent by opening a ticket. Use when you can't answer from the help center or the account tools, when the customer asks for a person, or for security, legal or data loss issues.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "summary": {
+      "type": "string",
+      "description": "what the customer needs and what was already tried"
+     },
+     "category": {
+      "type": "string",
+      "description": "billing, technical, account, security or other"
+     },
+     "severity": {
+      "type": "string",
+      "description": "low, normal, high or urgent"
+     }
+    },
+    "required": [
+     "summary",
+     "category",
+     "severity"
+    ]
+   }
+  },
+  "list_my_refunds": {
+   "name": "list_my_refunds",
+   "description": "The signed-in customer's refund requests and their status.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "list_my_invoices": {
+   "name": "list_my_invoices",
+   "description": "The signed-in customer's invoices, newest first, with id, date, amount and billing period.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "get_my_subscription": {
+   "name": "get_my_subscription",
+   "description": "The signed-in customer's plan: plan name, monthly or annual billing, seats, price and renewal date.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "staff_list_pending_refunds": {
+   "name": "staff_list_pending_refunds",
+   "description": "Staff only: refund requests waiting for a team lead's decision.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ "session": {
+  "role": "staff",
+  "name": "Tina Rossi",
+  "email": "tina@brightvault.example",
+  "signed_in": true
+ },
+ "live": {
+  "seconds": 4.9
+ }
+}

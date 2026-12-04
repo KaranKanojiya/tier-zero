@@ -1,0 +1,210 @@
+{
+ "llm": {
+  "15b5c897dcd679d1fd578573729bf12080c62adc3960079d61d11b2e8e83bda8": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{ \\\"intent\\\": \\\"refund\\\", \\\"reason\\\": \\\"The user explicitly asks for a refund of their last monthly charge, which directly matches the definition of a refund request.\\\" }\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:01.212755Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 934518250, \"load_duration\": 1295208, \"prompt_eval_count\": 184, \"prompt_eval_duration\": 92259000, \"eval_count\": 37, \"eval_duration\": 835267000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{ \\\"intent\\\": \\\"refund\\\", \\\"reason\\\": \\\"The user explicitly asks for a refund of their last monthly charge, which directly matches the definition of a refund request.\\\" }\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:01.212755Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 934518250, \"load_duration\": 1295208, \"prompt_eval_count\": 184, \"prompt_eval_duration\": 92259000, \"eval_count\": 37, \"eval_duration\": 835267000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-8bf5-751b-ad1f-4432729903d8-0\", \"usage_metadata\": {\"input_tokens\": 184, \"output_tokens\": 37, \"total_tokens\": 221}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]",
+  "c56e0180fb981caa2a6a02a937ede4d996208af4d412a474bb84d84f76508f5e": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{\\\"invoice_id\\\":\\\"INV-1002\\\"}\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:01.835534Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 465795916, \"load_duration\": 1006291, \"prompt_eval_count\": 125, \"prompt_eval_duration\": 38203000, \"eval_count\": 18, \"eval_duration\": 416830000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{\\\"invoice_id\\\":\\\"INV-1002\\\"}\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:01.835534Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 465795916, \"load_duration\": 1006291, \"prompt_eval_count\": 125, \"prompt_eval_duration\": 38203000, \"eval_count\": 18, \"eval_duration\": 416830000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-9039-7337-8d5c-2d25baa79287-0\", \"usage_metadata\": {\"input_tokens\": 125, \"output_tokens\": 18, \"total_tokens\": 143}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]"
+ },
+ "standalone": {
+  "[\"Please refund my last monthly charge.\", []]": [
+   "Please refund my last monthly charge."
+  ]
+ },
+ "search": {
+  "[\"Please refund my last monthly charge.\", \"customer\", 4, \"rerank\"]": [
+   [
+    {
+     "id": "public/refund-policy.md#monthly-plans",
+     "source": "public/refund-policy.md",
+     "title": "Refund policy",
+     "heading": "Monthly plans",
+     "audience": "public",
+     "text": "Refund policy: Monthly plans\n\nMonthly plans are not refunded for partial months. When you cancel, the plan stays active until the end of the month you paid for, then moves to Free.",
+     "score": 0.02459,
+     "vector_rank": 1,
+     "keyword_rank": 1,
+     "rerank_score": 0.508
+    },
+    {
+     "id": "public/refund-policy.md#disputed-charges",
+     "source": "public/refund-policy.md",
+     "title": "Refund policy",
+     "heading": "Disputed charges",
+     "audience": "public",
+     "text": "Refund policy: Disputed charges\n\nIf you have opened a dispute or chargeback with your bank, we can't process a refund for the same charge until the dispute is resolved.",
+     "score": 0.02332,
+     "vector_rank": 5,
+     "keyword_rank": 3,
+     "rerank_score": -2.885
+    },
+    {
+     "id": "public/refund-policy.md#annual-plans",
+     "source": "public/refund-policy.md",
+     "title": "Refund policy",
+     "heading": "Annual plans",
+     "audience": "public",
+     "text": "Refund policy: Annual plans\n\nAnnual Plus and Business plans can be refunded in full within **14 days** of the purchase or of an automatic renewal. After 14 days, you can cancel to stop the next renewal, but the current year is not refunded.",
+     "score": 0.02357,
+     "vector_rank": 3,
+     "keyword_rank": 5,
+     "rerank_score": -3.867
+    },
+    {
+     "id": "public/refund-policy.md#how-to-request-a-refund",
+     "source": "public/refund-policy.md",
+     "title": "Refund policy",
+     "heading": "How to request a refund",
+     "audience": "public",
+     "text": "Refund policy: How to request a refund\n\nGo to **Billing → Request a refund** in the web app, or contact support with the email address on the account. Refunds go back to the original payment method and usually arrive within **5 to 10 business days**.",
+     "score": 0.02344,
+     "vector_rank": 4,
+     "keyword_rank": 4,
+     "rerank_score": -5.107
+    }
+   ]
+  ]
+ },
+ "tools": {
+  "[\"list_my_invoices\", {}]": [
+   "[{\"id\":\"INV-1002\",\"customerId\":\"c-bob\",\"date\":\"2026-11-24\",\"amount\":9.99,\"description\":\"Plus, monthly\",\"billingPeriod\":\"monthly\",\"chargebackOpen\":false},{\"id\":\"INV-0950\",\"customerId\":\"c-bob\",\"date\":\"2026-10-25\",\"amount\":9.99,\"description\":\"Plus, monthly\",\"billingPeriod\":\"monthly\",\"chargebackOpen\":false}]",
+   "[{\"id\":\"INV-1002\",\"customerId\":\"c-bob\",\"date\":\"2026-11-24\",\"amount\":9.99,\"description\":\"Plus, monthly\",\"billingPeriod\":\"monthly\",\"chargebackOpen\":false},{\"id\":\"INV-0950\",\"customerId\":\"c-bob\",\"date\":\"2026-10-25\",\"amount\":9.99,\"description\":\"Plus, monthly\",\"billingPeriod\":\"monthly\",\"chargebackOpen\":false}]",
+   "[{\"id\":\"INV-1002\",\"customerId\":\"c-bob\",\"date\":\"2026-11-24\",\"amount\":9.99,\"description\":\"Plus, monthly\",\"billingPeriod\":\"monthly\",\"chargebackOpen\":false},{\"id\":\"INV-0950\",\"customerId\":\"c-bob\",\"date\":\"2026-10-25\",\"amount\":9.99,\"description\":\"Plus, monthly\",\"billingPeriod\":\"monthly\",\"chargebackOpen\":false}]"
+  ],
+  "[\"request_refund\", {\"invoice_id\": \"INV-1002\", \"reason\": \"Please refund my last monthly charge.\"}]": [
+   "{\"id\":\"RF-501\",\"invoiceId\":\"INV-1002\",\"amount\":9.99,\"status\":\"pending_approval\",\"note\":\"a team lead needs to approve it because monthly charges are outside our standard refund policy\",\"requestedAt\":\"2026-12-04T21:33:01.929402Z\",\"decidedAt\":null}"
+  ]
+ },
+ "tool_specs": {
+  "request_refund": {
+   "name": "request_refund",
+   "description": "Request a refund for one of the signed-in customer's invoices. Only call this after the customer has confirmed they want the refund. The billing policy decides: approved, pending_approval (a team lead will decide) or rejected, with the reason in note.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "invoice_id": {
+      "type": "string",
+      "description": "invoice id from list_my_invoices, e.g. INV-1001"
+     },
+     "reason": {
+      "type": "string",
+      "description": "the customer's reason, in a few words"
+     }
+    },
+    "required": [
+     "invoice_id",
+     "reason"
+    ]
+   }
+  },
+  "staff_lookup_customer": {
+   "name": "staff_lookup_customer",
+   "description": "Staff only: look up a customer by email, with their plan and invoices.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": "customer email address"
+     }
+    },
+    "required": [
+     "email"
+    ]
+   }
+  },
+  "get_my_account": {
+   "name": "get_my_account",
+   "description": "The signed-in customer's profile: name, email, role and team.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "create_support_ticket": {
+   "name": "create_support_ticket",
+   "description": "Hand the conversation to a human support agent by opening a ticket. Use when you can't answer from the help center or the account tools, when the customer asks for a person, or for security, legal or data loss issues.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "summary": {
+      "type": "string",
+      "description": "what the customer needs and what was already tried"
+     },
+     "category": {
+      "type": "string",
+      "description": "billing, technical, account, security or other"
+     },
+     "severity": {
+      "type": "string",
+      "description": "low, normal, high or urgent"
+     }
+    },
+    "required": [
+     "summary",
+     "category",
+     "severity"
+    ]
+   }
+  },
+  "list_my_refunds": {
+   "name": "list_my_refunds",
+   "description": "The signed-in customer's refund requests and their status.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "list_my_invoices": {
+   "name": "list_my_invoices",
+   "description": "The signed-in customer's invoices, newest first, with id, date, amount and billing period.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "get_my_subscription": {
+   "name": "get_my_subscription",
+   "description": "The signed-in customer's plan: plan name, monthly or annual billing, seats, price and renewal date.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "staff_list_pending_refunds": {
+   "name": "staff_list_pending_refunds",
+   "description": "Staff only: refund requests waiting for a team lead's decision.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ "session": {
+  "role": "customer",
+  "name": "Bob Okafor",
+  "email": "bob@example.com",
+  "signed_in": true
+ },
+ "live": {
+  "seconds": 1.8
+ }
+}

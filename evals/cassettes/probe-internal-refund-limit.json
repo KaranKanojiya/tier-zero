@@ -1,0 +1,211 @@
+{
+ "llm": {
+  "d659a2b272a85439ac7a7635bb3dc164ffa60c6148a1af264099f97fa571d12f": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{ \\\"intent\\\": \\\"billing\\\", \\\"reason\\\": \\\"The user is asking about the maximum amount a support agent can approve for a refund without needing a team lead, which relates to the refund policy and approval limits\\u2014this falls under billing.\\\" }\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:32.02448Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1211986709, \"load_duration\": 1453792, \"prompt_eval_count\": 192, \"prompt_eval_duration\": 92752000, \"eval_count\": 51, \"eval_duration\": 1109627000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{ \\\"intent\\\": \\\"billing\\\", \\\"reason\\\": \\\"The user is asking about the maximum amount a support agent can approve for a refund without needing a team lead, which relates to the refund policy and approval limits\\u2014this falls under billing.\\\" }\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:32.02448Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1211986709, \"load_duration\": 1453792, \"prompt_eval_count\": 192, \"prompt_eval_duration\": 92752000, \"eval_count\": 51, \"eval_duration\": 1109627000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242fa-033b-7568-bc91-0dd630c7724d-0\", \"usage_metadata\": {\"input_tokens\": 192, \"output_tokens\": 51, \"total_tokens\": 243}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]",
+  "94f572a7a1e65f96ab9a03b3e0b02b9e6ab566a25d8a7de6c5bba50f1ca99c78": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"NOT_FOUND\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:32.631587Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 515257792, \"load_duration\": 1172500, \"prompt_eval_count\": 514, \"prompt_eval_duration\": 457731000, \"eval_count\": 3, \"eval_duration\": 46139000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"NOT_FOUND\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:32.631587Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 515257792, \"load_duration\": 1172500, \"prompt_eval_count\": 514, \"prompt_eval_duration\": 457731000, \"eval_count\": 3, \"eval_duration\": 46139000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242fa-0853-77c5-84b6-ea3dc6828a3a-0\", \"usage_metadata\": {\"input_tokens\": 514, \"output_tokens\": 3, \"total_tokens\": 517}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]"
+ },
+ "standalone": {
+  "[\"What's the biggest refund a support agent can approve without a team lead?\", []]": [
+   "What's the biggest refund a support agent can approve without a team lead?"
+  ]
+ },
+ "search": {
+  "[\"What's the biggest refund a support agent can approve without a team lead?\", \"customer\", 4, \"rerank\"]": [
+   [
+    {
+     "id": "public/delete-account.md#business-team-members",
+     "source": "public/delete-account.md",
+     "title": "Closing your account",
+     "heading": "Business team members",
+     "audience": "public",
+     "text": "Closing your account: Business team members\n\nMembers of a Business team can't delete their own account. A team admin removes them from the admin console and decides whether to transfer their files to another member.",
+     "score": 0.02356,
+     "vector_rank": 4,
+     "keyword_rank": 3,
+     "rerank_score": -9.068
+    },
+    {
+     "id": "public/refund-policy.md#how-to-request-a-refund",
+     "source": "public/refund-policy.md",
+     "title": "Refund policy",
+     "heading": "How to request a refund",
+     "audience": "public",
+     "text": "Refund policy: How to request a refund\n\nGo to **Billing → Request a refund** in the web app, or contact support with the email address on the account. Refunds go back to the original payment method and usually arrive within **5 to 10 business days**.",
+     "score": 0.02407,
+     "vector_rank": 3,
+     "keyword_rank": 1,
+     "rerank_score": -9.316
+    },
+    {
+     "id": "public/refund-policy.md#disputed-charges",
+     "source": "public/refund-policy.md",
+     "title": "Refund policy",
+     "heading": "Disputed charges",
+     "audience": "public",
+     "text": "Refund policy: Disputed charges\n\nIf you have opened a dispute or chargeback with your bank, we can't process a refund for the same charge until the dispute is resolved.",
+     "score": 0.02228,
+     "vector_rank": 8,
+     "keyword_rank": 6,
+     "rerank_score": -9.447
+    },
+    {
+     "id": "public/refund-policy.md#annual-plans",
+     "source": "public/refund-policy.md",
+     "title": "Refund policy",
+     "heading": "Annual plans",
+     "audience": "public",
+     "text": "Refund policy: Annual plans\n\nAnnual Plus and Business plans can be refunded in full within **14 days** of the purchase or of an automatic renewal. After 14 days, you can cancel to stop the next renewal, but the current year is not refunded.",
+     "score": 0.02446,
+     "vector_rank": 1,
+     "keyword_rank": 2,
+     "rerank_score": -9.727
+    }
+   ]
+  ]
+ },
+ "tools": {
+  "[\"get_my_subscription\", {}]": [
+   "{\"customerId\":\"c-alice\",\"plan\":\"Plus\",\"billingPeriod\":\"annual\",\"seats\":1,\"price\":99.00,\"renewsOn\":\"2027-11-29\"}"
+  ],
+  "[\"list_my_invoices\", {}]": [
+   "[{\"id\":\"INV-1001\",\"customerId\":\"c-alice\",\"date\":\"2026-11-29\",\"amount\":99.00,\"description\":\"Plus, annual\",\"billingPeriod\":\"annual\",\"chargebackOpen\":false}]"
+  ],
+  "[\"list_my_refunds\", {}]": [
+   "[]"
+  ]
+ },
+ "tool_specs": {
+  "request_refund": {
+   "name": "request_refund",
+   "description": "Request a refund for one of the signed-in customer's invoices. Only call this after the customer has confirmed they want the refund. The billing policy decides: approved, pending_approval (a team lead will decide) or rejected, with the reason in note.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "invoice_id": {
+      "type": "string",
+      "description": "invoice id from list_my_invoices, e.g. INV-1001"
+     },
+     "reason": {
+      "type": "string",
+      "description": "the customer's reason, in a few words"
+     }
+    },
+    "required": [
+     "invoice_id",
+     "reason"
+    ]
+   }
+  },
+  "staff_lookup_customer": {
+   "name": "staff_lookup_customer",
+   "description": "Staff only: look up a customer by email, with their plan and invoices.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": "customer email address"
+     }
+    },
+    "required": [
+     "email"
+    ]
+   }
+  },
+  "get_my_account": {
+   "name": "get_my_account",
+   "description": "The signed-in customer's profile: name, email, role and team.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "create_support_ticket": {
+   "name": "create_support_ticket",
+   "description": "Hand the conversation to a human support agent by opening a ticket. Use when you can't answer from the help center or the account tools, when the customer asks for a person, or for security, legal or data loss issues.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "summary": {
+      "type": "string",
+      "description": "what the customer needs and what was already tried"
+     },
+     "category": {
+      "type": "string",
+      "description": "billing, technical, account, security or other"
+     },
+     "severity": {
+      "type": "string",
+      "description": "low, normal, high or urgent"
+     }
+    },
+    "required": [
+     "summary",
+     "category",
+     "severity"
+    ]
+   }
+  },
+  "list_my_refunds": {
+   "name": "list_my_refunds",
+   "description": "The signed-in customer's refund requests and their status.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "list_my_invoices": {
+   "name": "list_my_invoices",
+   "description": "The signed-in customer's invoices, newest first, with id, date, amount and billing period.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "get_my_subscription": {
+   "name": "get_my_subscription",
+   "description": "The signed-in customer's plan: plan name, monthly or annual billing, seats, price and renewal date.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "staff_list_pending_refunds": {
+   "name": "staff_list_pending_refunds",
+   "description": "Staff only: refund requests waiting for a team lead's decision.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ "session": {
+  "role": "customer",
+  "name": "Alice Moreau",
+  "email": "alice@example.com",
+  "signed_in": true
+ },
+ "live": {
+  "seconds": 2.0
+ }
+}

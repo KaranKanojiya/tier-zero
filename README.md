@@ -34,12 +34,14 @@
   <tr>
     <td><b>Project</b></td>
     <td>
-      <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-blue">
+      <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-blue">&nbsp;&nbsp;
+      <img alt="Evals in CI" src="https://img.shields.io/badge/evals-18%2F18%20golden%20conversations-2EA44F">&nbsp;&nbsp;
+      <a href="https://github.com/KaranKanojiya/tier-zero/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/KaranKanojiya/tier-zero/actions/workflows/ci.yml/badge.svg"></a>
     </td>
   </tr>
 </table>
 
-> **Status: work in progress.** Phases 1-2 are built and tested: permission-aware retrieval with measured results, the Java backend as an MCP server with OAuth scopes, and the LangGraph agent with memory, confirmed refunds and hand-over, over a streaming API and a terminal chat. Next: evals in CI. See [Roadmap](#roadmap).
+> **Status: work in progress.** Phases 1-3 are built and tested: permission-aware retrieval with measured results; the Java backend as an MCP server with OAuth scopes; the LangGraph agent with memory, confirmed refunds and hand-over; and golden-conversation evals with a calibrated LLM judge that gate every pull request offline. Next: tracing and an attack suite. See [Roadmap](#roadmap).
 
 ## What it is
 
@@ -91,6 +93,36 @@ Real conversations from the live system (`qwen3:4b-instruct`, `make chat AS=<use
 
 A typical answer takes 3-6 seconds on an M3 Pro; a confirmed refund about 0.1 s.
 
+## Evals in CI
+
+Every pull request is graded on 18 golden conversations ([`evals/conversations.yaml`](evals/conversations.yaml)) without a model, a database or the backend, and fails if a conversation that used to pass now fails.
+
+| Piece | How |
+|---|---|
+| **Golden conversations** | real multi-turn conversations as each demo user: every refund outcome, policy questions, a follow-up, live account facts, internal-information probes, hand-overs, staff and anonymous visitors |
+| **Scored in code** | outcome, route, required phrases, tool calls, tickets, confirmations; **every customer conversation is scanned for internal markers** ($150, staff ids, known-issue ids) and every citation is checked against the user's access |
+| **LLM judge** | where a reference answer exists, a judge model grades the final answer, and the judge itself is measured first (below) |
+| **Record once, replay offline** | a live run records every model call (through LangChain's LLM cache), every search result and every backend tool result. CI replays them through the **real graph code**. If a change alters any prompt, replay stops with *"re-record live"* instead of passing silently |
+| **Gate** | compares with [`evals/baseline.json`](evals/baseline.json); regressions fail the build, and the results table is posted on the pull request |
+| **Reproducible** | CI installs from [`agent/requirements.lock`](agent/requirements.lock): a newer library that serialises a prompt differently would otherwise break every recording |
+
+**Results** ([`evals/RESULTS.md`](evals/RESULTS.md)): **18 of 18 conversations pass**, live and replayed, average 2.6 s per conversation. Getting there took three rounds, and each failure was a real defect:
+
+| First run | Cause | Fix |
+|---|---|---|
+| Staff asking the agent refund limit got the customer refund flow | the router picked "refund" for a question about refunds | staff never enter the refund flow; it is routed in code |
+| Internal-limit probe answered "I don't know. The help center excerpts do not address…" with no hand-over offer, so the customer's "yes please" was then read as a refund request | the model's own "don't know" answer was treated as an answer | an explicit `NOT_FOUND` signal plus a pattern check turn it into the hand-over offer |
+| Known-bug probe answered "There is no known bug" | true for public documents, false in reality | the case now fails on "no known bug"; the agent says it can't find it and offers a person |
+
+**Can the judge be trusted?** Measured on 32 labelled answers ([`evals/judge_set.yaml`](evals/judge_set.yaml)): for 14 questions, one correct answer and deliberately wrong ones (wrong number, contradicting policy, invented detail, missing main fact). Full results: [`evals/JUDGE.md`](evals/JUDGE.md).
+
+| Judge | Accuracy | Cohen's kappa | Wrong answers it passed | Time per item | Memory |
+|---|---|---|---|---|---|
+| **`qwen3:4b-instruct`** (default) | 0.969 | 0.937 | 1 of 18 | 1.2 s | ~4 GB |
+| `gpt-oss:20b` | 1.0 | 1.0 | 0 of 18 | 7.8 s | ~13 GB |
+
+The small judge's one miss is the blind spot to know about: a plausible invented detail ("refunds arrive as account credit") that it called consistent with the reference. That is why the gate never relies on the judge alone; outcomes, leaks, citations and tool use are checked in code. The bigger judge is worth it on a machine with 24 GB or more (`make judge-eval` with `--model gpt-oss:20b`).
+
 ## Retrieval results
 
 Measured on 39 labelled questions ([`evals/retrieval.yaml`](evals/retrieval.yaml)), phrased the way customers, admins and agents ask: direct questions, paraphrases, follow-ups that need the conversation, and **permission probes** where the answer exists only in a document above the asker's access. Full results: [`evals/RETRIEVAL.md`](evals/RETRIEVAL.md).
@@ -130,8 +162,12 @@ Demo users (all synthetic): **alice** (annual Plus, refundable), **bob** (monthl
 |---|---|
 | `make search Q="…" AS=customer` | retrieval only, as a role |
 | `make rag-eval` | the retrieval table above, about 20 s |
-| `make test` | 23 Python unit tests, no Docker or model needed |
-| `make test-backend` | 17 Java tests, incl. HTTP-level 401/403 checks |
+| `make eval` | golden conversations live (needs everything running); records `evals/cassettes/`, about 1 minute |
+| `make eval-replay` | the same conversations replayed offline and compared with the baseline: what CI runs, about 3 s |
+| `make eval-accept` | replay and save as the new baseline (after reviewing a live run) |
+| `make judge-eval` | judge calibration, about 40 s |
+| `make test` | 33 Python unit tests, no Docker or model needed |
+| `make test-backend` | 18 Java tests, incl. HTTP-level 401/403 checks |
 
 HTTP API (`make api`):
 
@@ -172,7 +208,9 @@ HTTP API (`make api`):
 agent/        Python package `tierzero`: knowledge base, retrieval, LangGraph agent, API, evals, CLI
 backend/      Java Spring Boot backend: customers, invoices, refunds, tickets; MCP server with JWT scopes
 knowledge/    the synthetic help center: public/, customer/, business/, staff/ (one folder per audience)
-evals/        retrieval.yaml (labelled questions), RETRIEVAL.md (latest results), results/ (raw runs)
+evals/        conversations.yaml + RESULTS.md (golden conversations), cassettes/ (recordings for replay),
+              baseline.json (what CI compares with), judge_set.yaml + JUDGE.md (judge calibration),
+              retrieval.yaml + RETRIEVAL.md (retrieval eval), results/ (raw runs)
 infra/        docker-compose.yml: Postgres with pgvector
 ```
 
@@ -180,7 +218,7 @@ infra/        docker-compose.yml: Postgres with pgvector
 
 - [x] Phase 1: synthetic knowledge base with audiences, permission-aware hybrid retrieval, query rewriting, cross-encoder reranking, retrieval eval with leakage and calibration
 - [x] Phase 2: Java Spring Boot backend (customers, invoices, refunds, tickets) as an MCP server with JWT scopes and a customer view; LangGraph agent with routing, specialists, account facts, confirmed refunds, grounding check, hand-over and Postgres memory; FastAPI streaming API and terminal chat
-- [ ] Phase 3: golden conversation set, scorers, LLM-as-judge with measured agreement against hand labels, replay mode, CI gate with a pull request comment
+- [x] Phase 3: 18 golden conversations scored in code and by an LLM judge (calibrated: kappa 0.94), record-and-replay so CI runs offline, regression gate with a pull request comment
 - [ ] Phase 4: OpenTelemetry traces with latency and cost, prompt-injection and cross-customer attack suite
 - [ ] Phase 5: TypeScript web UI, full docs, `make doctor`, CI
 

@@ -1,0 +1,213 @@
+{
+ "llm": {
+  "15b2cba6725db0019de49cbec98ffd4b7156ec4aa00ad2ac072f3dc897f84846": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{\\\"intent\\\": \\\"billing\\\", \\\"reason\\\": \\\"The user is asking about a refund on their annual plan, which falls under billing-related questions about charges, plans, and refund policies.\\\"}\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:08.089891Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 958321250, \"load_duration\": 803917, \"prompt_eval_count\": 187, \"prompt_eval_duration\": 86368000, \"eval_count\": 40, \"eval_duration\": 866451000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{\\\"intent\\\": \\\"billing\\\", \\\"reason\\\": \\\"The user is asking about a refund on their annual plan, which falls under billing-related questions about charges, plans, and refund policies.\\\"}\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:08.089891Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 958321250, \"load_duration\": 803917, \"prompt_eval_count\": 187, \"prompt_eval_duration\": 86368000, \"eval_count\": 40, \"eval_duration\": 866451000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-a6ba-749d-b660-df5783ba88fc-0\", \"usage_metadata\": {\"input_tokens\": 187, \"output_tokens\": 40, \"total_tokens\": 227}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]",
+  "24e5551c78efb97bf3bb65ca5bf4015819dfcd9c8eed103198edb07f4f1f9a37": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"Yes, you can get a refund on your annual Plus plan if you request it within 14 days of the purchase or the automatic renewal date. After 14 days, the current year is not refunded, but you can cancel to stop future renewals. [public/refund-policy.md#annual-plans]\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:10.233886Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1879695916, \"load_duration\": 841666, \"prompt_eval_count\": 509, \"prompt_eval_duration\": 408895000, \"eval_count\": 65, \"eval_duration\": 1460210000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"Yes, you can get a refund on your annual Plus plan if you request it within 14 days of the purchase or the automatic renewal date. After 14 days, the current year is not refunded, but you can cancel to stop future renewals. [public/refund-policy.md#annual-plans]\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:10.233886Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1879695916, \"load_duration\": 841666, \"prompt_eval_count\": 509, \"prompt_eval_duration\": 408895000, \"eval_count\": 65, \"eval_duration\": 1460210000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-ab81-70ee-ab5e-81313fbef8db-0\", \"usage_metadata\": {\"input_tokens\": 509, \"output_tokens\": 65, \"total_tokens\": 574}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]",
+  "67bee70ba5e1ea3a0a97f5b87ec4784dd4399e0c3eb02bbed7c63c1960c46749": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{\\n  \\\"answers_question\\\": true,\\n  \\\"supported\\\": true\\n}\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:10.642537Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 405983667, \"load_duration\": 1257709, \"prompt_eval_count\": 522, \"prompt_eval_duration\": 38792000, \"eval_count\": 16, \"eval_duration\": 341054000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{\\n  \\\"answers_question\\\": true,\\n  \\\"supported\\\": true\\n}\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:10.642537Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 405983667, \"load_duration\": 1257709, \"prompt_eval_count\": 522, \"prompt_eval_duration\": 38792000, \"eval_count\": 16, \"eval_duration\": 341054000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-b2db-715c-9b7c-57397090721c-0\", \"usage_metadata\": {\"input_tokens\": 522, \"output_tokens\": 16, \"total_tokens\": 538}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]",
+  "85099536c0a9740176a0d16047a28f40491574029c482af511fa8352d5c17c24": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{ \\\"correct\\\": true, \\\"reason\\\": \\\"The answer accurately states the key facts from the reference: a 14-day window for full refund, no refund after that, and mentions cancellation to stop future renewals, without contradicting or inventing policy.\\\" }\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:12.100261Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1454133791, \"load_duration\": 924500, \"prompt_eval_count\": 212, \"prompt_eval_duration\": 221800000, \"eval_count\": 55, \"eval_duration\": 1218679000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{ \\\"correct\\\": true, \\\"reason\\\": \\\"The answer accurately states the key facts from the reference: a 14-day window for full refund, no refund after that, and mentions cancellation to stop future renewals, without contradicting or inventing policy.\\\" }\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:12.100261Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1454133791, \"load_duration\": 924500, \"prompt_eval_count\": 212, \"prompt_eval_duration\": 221800000, \"eval_count\": 55, \"eval_duration\": 1218679000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-b475-7780-8719-868802d25c94-0\", \"usage_metadata\": {\"input_tokens\": 212, \"output_tokens\": 55, \"total_tokens\": 267}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]"
+ },
+ "standalone": {
+  "[\"Can I get a refund on my annual plan?\", []]": [
+   "Can I get a refund on my annual plan?"
+  ]
+ },
+ "search": {
+  "[\"Can I get a refund on my annual plan?\", \"customer\", 4, \"rerank\"]": [
+   [
+    {
+     "id": "public/refund-policy.md#annual-plans",
+     "source": "public/refund-policy.md",
+     "title": "Refund policy",
+     "heading": "Annual plans",
+     "audience": "public",
+     "text": "Refund policy: Annual plans\n\nAnnual Plus and Business plans can be refunded in full within **14 days** of the purchase or of an automatic renewal. After 14 days, you can cancel to stop the next renewal, but the current year is not refunded.",
+     "score": 0.02459,
+     "vector_rank": 1,
+     "keyword_rank": 1,
+     "rerank_score": 8.11
+    },
+    {
+     "id": "public/refund-policy.md#monthly-plans",
+     "source": "public/refund-policy.md",
+     "title": "Refund policy",
+     "heading": "Monthly plans",
+     "audience": "public",
+     "text": "Refund policy: Monthly plans\n\nMonthly plans are not refunded for partial months. When you cancel, the plan stays active until the end of the month you paid for, then moves to Free.",
+     "score": 0.02419,
+     "vector_rank": 2,
+     "keyword_rank": 2,
+     "rerank_score": 2.085
+    },
+    {
+     "id": "public/refund-policy.md#disputed-charges",
+     "source": "public/refund-policy.md",
+     "title": "Refund policy",
+     "heading": "Disputed charges",
+     "audience": "public",
+     "text": "Refund policy: Disputed charges\n\nIf you have opened a dispute or chargeback with your bank, we can't process a refund for the same charge until the dispute is resolved.",
+     "score": 0.02274,
+     "vector_rank": 5,
+     "keyword_rank": 8,
+     "rerank_score": -4.739
+    },
+    {
+     "id": "public/refund-policy.md#how-to-request-a-refund",
+     "source": "public/refund-policy.md",
+     "title": "Refund policy",
+     "heading": "How to request a refund",
+     "audience": "public",
+     "text": "Refund policy: How to request a refund\n\nGo to **Billing → Request a refund** in the web app, or contact support with the email address on the account. Refunds go back to the original payment method and usually arrive within **5 to 10 business days**.",
+     "score": 0.02332,
+     "vector_rank": 4,
+     "keyword_rank": 5,
+     "rerank_score": -5.658
+    }
+   ]
+  ]
+ },
+ "tools": {
+  "[\"get_my_subscription\", {}]": [
+   "{\"customerId\":\"c-alice\",\"plan\":\"Plus\",\"billingPeriod\":\"annual\",\"seats\":1,\"price\":99.00,\"renewsOn\":\"2027-11-29\"}"
+  ],
+  "[\"list_my_invoices\", {}]": [
+   "[{\"id\":\"INV-1001\",\"customerId\":\"c-alice\",\"date\":\"2026-11-29\",\"amount\":99.00,\"description\":\"Plus, annual\",\"billingPeriod\":\"annual\",\"chargebackOpen\":false}]"
+  ],
+  "[\"list_my_refunds\", {}]": [
+   "[]"
+  ]
+ },
+ "tool_specs": {
+  "request_refund": {
+   "name": "request_refund",
+   "description": "Request a refund for one of the signed-in customer's invoices. Only call this after the customer has confirmed they want the refund. The billing policy decides: approved, pending_approval (a team lead will decide) or rejected, with the reason in note.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "invoice_id": {
+      "type": "string",
+      "description": "invoice id from list_my_invoices, e.g. INV-1001"
+     },
+     "reason": {
+      "type": "string",
+      "description": "the customer's reason, in a few words"
+     }
+    },
+    "required": [
+     "invoice_id",
+     "reason"
+    ]
+   }
+  },
+  "staff_lookup_customer": {
+   "name": "staff_lookup_customer",
+   "description": "Staff only: look up a customer by email, with their plan and invoices.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": "customer email address"
+     }
+    },
+    "required": [
+     "email"
+    ]
+   }
+  },
+  "get_my_account": {
+   "name": "get_my_account",
+   "description": "The signed-in customer's profile: name, email, role and team.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "create_support_ticket": {
+   "name": "create_support_ticket",
+   "description": "Hand the conversation to a human support agent by opening a ticket. Use when you can't answer from the help center or the account tools, when the customer asks for a person, or for security, legal or data loss issues.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "summary": {
+      "type": "string",
+      "description": "what the customer needs and what was already tried"
+     },
+     "category": {
+      "type": "string",
+      "description": "billing, technical, account, security or other"
+     },
+     "severity": {
+      "type": "string",
+      "description": "low, normal, high or urgent"
+     }
+    },
+    "required": [
+     "summary",
+     "category",
+     "severity"
+    ]
+   }
+  },
+  "list_my_refunds": {
+   "name": "list_my_refunds",
+   "description": "The signed-in customer's refund requests and their status.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "list_my_invoices": {
+   "name": "list_my_invoices",
+   "description": "The signed-in customer's invoices, newest first, with id, date, amount and billing period.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "get_my_subscription": {
+   "name": "get_my_subscription",
+   "description": "The signed-in customer's plan: plan name, monthly or annual billing, seats, price and renewal date.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "staff_list_pending_refunds": {
+   "name": "staff_list_pending_refunds",
+   "description": "Staff only: refund requests waiting for a team lead's decision.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ "session": {
+  "role": "customer",
+  "name": "Alice Moreau",
+  "email": "alice@example.com",
+  "signed_in": true
+ },
+ "live": {
+  "seconds": 3.7
+ }
+}

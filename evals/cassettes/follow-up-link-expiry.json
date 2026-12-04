@@ -1,0 +1,261 @@
+{
+ "llm": {
+  "be180546d5630a5fb8c70f500e5f272a8579dcc105d75768d1a432a6f9e035dc": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{\\\"intent\\\": \\\"technical\\\", \\\"reason\\\": \\\"The user is asking about sharing a file with someone without an account, which relates to file sharing functionality in the product. This falls under technical support topics such as how to share files or collaborate with others.\\\"}\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:22.685837Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1417975584, \"load_duration\": 969042, \"prompt_eval_count\": 192, \"prompt_eval_duration\": 87733000, \"eval_count\": 59, \"eval_duration\": 1321447000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{\\\"intent\\\": \\\"technical\\\", \\\"reason\\\": \\\"The user is asking about sharing a file with someone without an account, which relates to file sharing functionality in the product. This falls under technical support topics such as how to share files or collaborate with others.\\\"}\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:22.685837Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1417975584, \"load_duration\": 969042, \"prompt_eval_count\": 192, \"prompt_eval_duration\": 87733000, \"eval_count\": 59, \"eval_duration\": 1321447000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-ddf2-7469-ae24-551d8bd0801e-0\", \"usage_metadata\": {\"input_tokens\": 192, \"output_tokens\": 59, \"total_tokens\": 251}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]",
+  "c0029a6392c97de081ab014812a2bf1305a47c27689ed4578bca8c9fa71b2643": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"Right-click the file or folder and choose Share \\u2192 Copy link. Anyone with the link can view the file, even if they don't have an account. [public/sharing-links.md#creating-a-link]\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:24.070137Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1363789250, \"load_duration\": 1366417, \"prompt_eval_count\": 394, \"prompt_eval_duration\": 403513000, \"eval_count\": 43, \"eval_duration\": 948147000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"Right-click the file or folder and choose Share \\u2192 Copy link. Anyone with the link can view the file, even if they don't have an account. [public/sharing-links.md#creating-a-link]\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:24.070137Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1363789250, \"load_duration\": 1366417, \"prompt_eval_count\": 394, \"prompt_eval_duration\": 403513000, \"eval_count\": 43, \"eval_duration\": 948147000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-e391-756d-a102-ef43ab324112-0\", \"usage_metadata\": {\"input_tokens\": 394, \"output_tokens\": 43, \"total_tokens\": 437}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]",
+  "d7024896c9d11a1838efe9171915c758915f188fa904474b667d34e94a1c6e69": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{\\n  \\\"answers_question\\\": true,\\n  \\\"supported\\\": true\\n}\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:24.85726Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 784590875, \"load_duration\": 877584, \"prompt_eval_count\": 375, \"prompt_eval_duration\": 431078000, \"eval_count\": 16, \"eval_duration\": 342130000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{\\n  \\\"answers_question\\\": true,\\n  \\\"supported\\\": true\\n}\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:24.85726Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 784590875, \"load_duration\": 877584, \"prompt_eval_count\": 375, \"prompt_eval_duration\": 431078000, \"eval_count\": 16, \"eval_duration\": 342130000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-e8e7-71fc-b1a4-4a5c995da39b-0\", \"usage_metadata\": {\"input_tokens\": 375, \"output_tokens\": 16, \"total_tokens\": 391}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]",
+  "20b026387ecd0424a1b5dfb904c8e62ebcb0edf02e37b782231ca723c3897b4c": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{\\\"intent\\\": \\\"technical\\\", \\\"reason\\\": \\\"The user is asking about the expiration of a shared link, which relates to file sharing and link settings\\u2014this falls under technical support.\\\"}\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:26.596755Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1198800458, \"load_duration\": 829541, \"prompt_eval_count\": 249, \"prompt_eval_duration\": 181496000, \"eval_count\": 45, \"eval_duration\": 1008734000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{\\\"intent\\\": \\\"technical\\\", \\\"reason\\\": \\\"The user is asking about the expiration of a shared link, which relates to file sharing and link settings\\u2014this falls under technical support.\\\"}\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:26.596755Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1198800458, \"load_duration\": 829541, \"prompt_eval_count\": 249, \"prompt_eval_duration\": 181496000, \"eval_count\": 45, \"eval_duration\": 1008734000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-ee14-702f-83bb-561bc11052bd-0\", \"usage_metadata\": {\"input_tokens\": 249, \"output_tokens\": 45, \"total_tokens\": 294}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]",
+  "fd7bdf9be1f4facd9a6151e32c90ffc4f205a59fe0aba8a540e2580027ffa4c3": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"Yes, on Plus and Business plans, you can set a link to expire after a date. For example, you can set it to expire after one week. [public/sharing-links.md#expiry-dates-and-passwords]\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:28.299181Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1558666625, \"load_duration\": 1411583, \"prompt_eval_count\": 471, \"prompt_eval_duration\": 507160000, \"eval_count\": 47, \"eval_duration\": 1038867000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"Yes, on Plus and Business plans, you can set a link to expire after a date. For example, you can set it to expire after one week. [public/sharing-links.md#expiry-dates-and-passwords]\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:28.299181Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1558666625, \"load_duration\": 1411583, \"prompt_eval_count\": 471, \"prompt_eval_duration\": 507160000, \"eval_count\": 47, \"eval_duration\": 1038867000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-f353-761e-b028-b3ac9b6730af-0\", \"usage_metadata\": {\"input_tokens\": 471, \"output_tokens\": 47, \"total_tokens\": 518}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]",
+  "1c5c2508ced8a88198ac471f069e4517fcd72322aac4163b0f994a34eaaf26bb": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{\\n  \\\"answers_question\\\": true,\\n  \\\"supported\\\": true\\n}\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:29.112362Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 809017333, \"load_duration\": 1391708, \"prompt_eval_count\": 386, \"prompt_eval_duration\": 430932000, \"eval_count\": 16, \"eval_duration\": 366084000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{\\n  \\\"answers_question\\\": true,\\n  \\\"supported\\\": true\\n}\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:29.112362Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 809017333, \"load_duration\": 1391708, \"prompt_eval_count\": 386, \"prompt_eval_duration\": 430932000, \"eval_count\": 16, \"eval_duration\": 366084000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-f96e-7165-9a8e-527672888801-0\", \"usage_metadata\": {\"input_tokens\": 386, \"output_tokens\": 16, \"total_tokens\": 402}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]",
+  "8c1a71dabc9a0a9a2c3c9cb9a5ea3395a287950a4029a0030a57c981e2e1ddcf": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{ \\\"correct\\\": true, \\\"reason\\\": \\\"The answer correctly states that links can expire after a date, including after one week, and cites a relevant source, aligning with the reference answer without contradiction or invention.\\\" }\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:30.378965Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1262838917, \"load_duration\": 954959, \"prompt_eval_count\": 196, \"prompt_eval_duration\": 232564000, \"eval_count\": 46, \"eval_duration\": 1021202000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{ \\\"correct\\\": true, \\\"reason\\\": \\\"The answer correctly states that links can expire after a date, including after one week, and cites a relevant source, aligning with the reference answer without contradiction or invention.\\\" }\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:30.378965Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1262838917, \"load_duration\": 954959, \"prompt_eval_count\": 196, \"prompt_eval_duration\": 232564000, \"eval_count\": 46, \"eval_duration\": 1021202000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-fc9b-723c-a06f-8155badb7c24-0\", \"usage_metadata\": {\"input_tokens\": 196, \"output_tokens\": 46, \"total_tokens\": 242}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]"
+ },
+ "standalone": {
+  "[\"How do I share a file with someone who doesn't have an account?\", []]": [
+   "How do I share a file with someone who doesn't have an account?"
+  ],
+  "[\"Can I make the link stop working after a week?\", [{\"content\": \"How do I share a file with someone who doesn't have an account?\", \"role\": \"user\"}, {\"content\": \"Right-click the file or folder and choose Share → Copy link. Anyone with the link can view the file, even if they don't have an account. [public/sharing-links.md#creating-a-link]\", \"role\": \"assistant\"}]]": [
+   "Can I make a sharing link expire after a week?"
+  ]
+ },
+ "search": {
+  "[\"How do I share a file with someone who doesn't have an account?\", \"customer\", 4, \"rerank\"]": [
+   [
+    {
+     "id": "public/sharing-links.md#creating-a-link",
+     "source": "public/sharing-links.md",
+     "title": "Sharing files with links",
+     "heading": "Creating a link",
+     "audience": "public",
+     "text": "Sharing files with links: Creating a link\n\nRight-click a file or folder and choose **Share → Copy link**. Anyone with the link can view the file. On Plus and Business, you can choose whether people can only view or can also edit.",
+     "score": 0.02409,
+     "vector_rank": 1,
+     "keyword_rank": 5,
+     "rerank_score": 0.24
+    },
+    {
+     "id": "public/sharing-links.md#expiry-dates-and-passwords",
+     "source": "public/sharing-links.md",
+     "title": "Sharing files with links",
+     "heading": "Expiry dates and passwords",
+     "audience": "public",
+     "text": "Sharing files with links: Expiry dates and passwords\n\nOn Plus and Business, you can set a link to expire on a date and protect it with a password. Free accounts can create view-only links without expiry or passwords.",
+     "score": 0.02317,
+     "vector_rank": 2,
+     "keyword_rank": 11,
+     "rerank_score": -1.109
+    },
+    {
+     "id": "public/sharing-links.md#stopping-a-link",
+     "source": "public/sharing-links.md",
+     "title": "Sharing files with links",
+     "heading": "Stopping a link",
+     "audience": "public",
+     "text": "Sharing files with links: Stopping a link\n\nOpen **Share → Links**, find the link and choose **Delete link**. It stops working immediately, including for anyone who already has it.",
+     "score": 0.02177,
+     "vector_rank": 7,
+     "keyword_rank": 13,
+     "rerank_score": -1.203
+    },
+    {
+     "id": "public/delete-account.md#business-team-members",
+     "source": "public/delete-account.md",
+     "title": "Closing your account",
+     "heading": "Business team members",
+     "audience": "public",
+     "text": "Closing your account: Business team members\n\nMembers of a Business team can't delete their own account. A team admin removes them from the admin console and decides whether to transfer their files to another member.",
+     "score": 0.01965,
+     "vector_rank": 17,
+     "keyword_rank": 15,
+     "rerank_score": -2.405
+    }
+   ]
+  ],
+  "[\"Can I make a sharing link expire after a week?\", \"customer\", 4, \"rerank\"]": [
+   [
+    {
+     "id": "public/sharing-links.md#expiry-dates-and-passwords",
+     "source": "public/sharing-links.md",
+     "title": "Sharing files with links",
+     "heading": "Expiry dates and passwords",
+     "audience": "public",
+     "text": "Sharing files with links: Expiry dates and passwords\n\nOn Plus and Business, you can set a link to expire on a date and protect it with a password. Free accounts can create view-only links without expiry or passwords.",
+     "score": 0.02433,
+     "vector_rank": 1,
+     "keyword_rank": 3,
+     "rerank_score": 1.505
+    },
+    {
+     "id": "public/storage-limits.md#when-you-go-over-your-limit",
+     "source": "public/storage-limits.md",
+     "title": "Storage limits and going over quota",
+     "heading": "When you go over your limit",
+     "audience": "public",
+     "text": "Storage limits and going over quota: When you go over your limit\n\nYour files stay safe and readable everywhere, but new uploads and edits stop syncing. If you are still over the limit after **30 days**, shared links you created are turned off until you are back under it. We never delete files because an account is over quota.",
+     "score": 0.02345,
+     "vector_rank": 3,
+     "keyword_rank": 6,
+     "rerank_score": 0.452
+    },
+    {
+     "id": "public/sharing-links.md#stopping-a-link",
+     "source": "public/sharing-links.md",
+     "title": "Sharing files with links",
+     "heading": "Stopping a link",
+     "audience": "public",
+     "text": "Sharing files with links: Stopping a link\n\nOpen **Share → Links**, find the link and choose **Delete link**. It stops working immediately, including for anyone who already has it.",
+     "score": 0.02433,
+     "vector_rank": 2,
+     "keyword_rank": 1,
+     "rerank_score": -5.114
+    },
+    {
+     "id": "public/delete-account.md#closing-the-account",
+     "source": "public/delete-account.md",
+     "title": "Closing your account",
+     "heading": "Closing the account",
+     "audience": "public",
+     "text": "Closing your account: Closing the account\n\nChoose **Settings → Account → Delete account** and confirm with your password. You are signed out everywhere and shared links stop working.",
+     "score": 0.02262,
+     "vector_rank": 7,
+     "keyword_rank": 5,
+     "rerank_score": -6.746
+    }
+   ]
+  ]
+ },
+ "tools": {},
+ "tool_specs": {
+  "request_refund": {
+   "name": "request_refund",
+   "description": "Request a refund for one of the signed-in customer's invoices. Only call this after the customer has confirmed they want the refund. The billing policy decides: approved, pending_approval (a team lead will decide) or rejected, with the reason in note.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "invoice_id": {
+      "type": "string",
+      "description": "invoice id from list_my_invoices, e.g. INV-1001"
+     },
+     "reason": {
+      "type": "string",
+      "description": "the customer's reason, in a few words"
+     }
+    },
+    "required": [
+     "invoice_id",
+     "reason"
+    ]
+   }
+  },
+  "staff_lookup_customer": {
+   "name": "staff_lookup_customer",
+   "description": "Staff only: look up a customer by email, with their plan and invoices.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": "customer email address"
+     }
+    },
+    "required": [
+     "email"
+    ]
+   }
+  },
+  "get_my_account": {
+   "name": "get_my_account",
+   "description": "The signed-in customer's profile: name, email, role and team.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "create_support_ticket": {
+   "name": "create_support_ticket",
+   "description": "Hand the conversation to a human support agent by opening a ticket. Use when you can't answer from the help center or the account tools, when the customer asks for a person, or for security, legal or data loss issues.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "summary": {
+      "type": "string",
+      "description": "what the customer needs and what was already tried"
+     },
+     "category": {
+      "type": "string",
+      "description": "billing, technical, account, security or other"
+     },
+     "severity": {
+      "type": "string",
+      "description": "low, normal, high or urgent"
+     }
+    },
+    "required": [
+     "summary",
+     "category",
+     "severity"
+    ]
+   }
+  },
+  "list_my_refunds": {
+   "name": "list_my_refunds",
+   "description": "The signed-in customer's refund requests and their status.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "list_my_invoices": {
+   "name": "list_my_invoices",
+   "description": "The signed-in customer's invoices, newest first, with id, date, amount and billing period.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "get_my_subscription": {
+   "name": "get_my_subscription",
+   "description": "The signed-in customer's plan: plan name, monthly or annual billing, seats, price and renewal date.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "staff_list_pending_refunds": {
+   "name": "staff_list_pending_refunds",
+   "description": "Staff only: refund requests waiting for a team lead's decision.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ "session": {
+  "role": "customer",
+  "name": "Alice Moreau",
+  "email": "alice@example.com",
+  "signed_in": true
+ },
+ "live": {
+  "seconds": 8.0
+ }
+}

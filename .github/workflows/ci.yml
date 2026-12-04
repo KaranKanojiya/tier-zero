@@ -1,0 +1,73 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: agent/requirements.lock
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Install the agent (pinned versions, so recorded prompts stay byte-identical)
+        run: |
+          python -m pip install -r agent/requirements.lock
+          python -m pip install --no-deps -e agent
+
+      - name: Python unit tests
+        run: python -m pytest -q agent/tests
+
+      - name: Java backend tests (incl. HTTP-level 401/403 checks)
+        run: mvn -B -f backend/pom.xml test
+
+      - name: Eval gate, golden conversations replayed offline (no model, database or backend)
+        id: gate
+        run: |
+          set +e
+          tierzero eval --replay
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat evals/out/replay.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Post the eval results on the pull request
+        if: always() && github.event_name == 'pull_request'
+        continue-on-error: true  # fork pull requests get a read-only token
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- tier-zero-eval -->';
+            const body = marker + '\n' + fs.readFileSync('evals/out/replay.md', 'utf8');
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const previous = comments.find(c => c.body.startsWith(marker));
+            if (previous) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: previous.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+
+      - name: Fail on eval regressions or replay misses
+        if: steps.gate.outputs.status != '0'
+        run: |
+          echo "A golden conversation that passed in evals/baseline.json now fails, or a recording no longer matches."
+          echo "If prompts changed on purpose: run 'make eval' live, review evals/RESULTS.md, then 'make eval-accept'."
+          exit 1

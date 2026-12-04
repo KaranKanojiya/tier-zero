@@ -36,7 +36,23 @@ public class Store {
     private final AtomicInteger refundSeq = new AtomicInteger(500);
     private final AtomicInteger ticketSeq = new AtomicInteger(7000);
 
+    private final Clock clock;
+
     public Store(Clock clock) {
+        this.clock = clock;
+        seed(LocalDate.now(clock));
+    }
+
+    /** Back to the seeded demo data, so recorded eval conversations always start from the same state. */
+    public synchronized void reset() {
+        customers.clear();
+        subscriptions.clear();
+        invoices.clear();
+        refunds.clear();
+        tickets.clear();
+        staff.clear();
+        refundSeq.set(500);
+        ticketSeq.set(7000);
         seed(LocalDate.now(clock));
     }
 

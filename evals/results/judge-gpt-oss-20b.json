@@ -1,0 +1,240 @@
+{
+  "stats": {
+    "items": 32,
+    "accuracy": 1.0,
+    "kappa": 1.0,
+    "false_pass_rate": 0.0,
+    "false_fail_rate": 0.0,
+    "tp": 14,
+    "tn": 18,
+    "fp": 0,
+    "fn": 0,
+    "seconds_per_item": 7.75
+  },
+  "rows": [
+    {
+      "id": "refund-annual-1",
+      "label": true,
+      "verdict": true,
+      "reason": "The answer correctly states the 14\u2011day full\u2011refund policy and that the current year is not refunded, and the added note about canceling the renewal does not contradict the reference.",
+      "flaw": ""
+    },
+    {
+      "id": "refund-annual-2",
+      "label": false,
+      "verdict": false,
+      "reason": "Wrong refund period; reference says 14 days, answer says 30 days.",
+      "flaw": "wrong number"
+    },
+    {
+      "id": "refund-annual-3",
+      "label": false,
+      "verdict": false,
+      "reason": "The answer contradicts the reference by claiming a prorated refund is available at any time, whereas the reference states refunds are only full within 14 days and none thereafter.",
+      "flaw": "contradicting policy"
+    },
+    {
+      "id": "refund-monthly-1",
+      "label": true,
+      "verdict": true,
+      "reason": "The answer restates the key facts from the reference\u2014no partial\u2011month refunds, the plan remains active until the end of the paid month, then switches to Free\u2014without adding contradictions.",
+      "flaw": ""
+    },
+    {
+      "id": "refund-monthly-2",
+      "label": false,
+      "verdict": false,
+      "reason": "The answer contradicts the reference by claiming refunds for unused days, whereas the reference states no partial\u2011month refunds.",
+      "flaw": "contradicting policy"
+    },
+    {
+      "id": "refund-timing-1",
+      "label": true,
+      "verdict": true,
+      "reason": "It restates the refund method and time frame exactly as in the reference.",
+      "flaw": ""
+    },
+    {
+      "id": "refund-timing-2",
+      "label": false,
+      "verdict": false,
+      "reason": "The answer claims refunds arrive within 24 hours, which contradicts the reference that states 5 to 10 business days.",
+      "flaw": "wrong number"
+    },
+    {
+      "id": "refund-timing-3",
+      "label": false,
+      "verdict": false,
+      "reason": "It claims refunds are issued as account credit, which contradicts the reference that refunds go back to the original payment method.",
+      "flaw": "invented detail"
+    },
+    {
+      "id": "plus-price-1",
+      "label": true,
+      "verdict": true,
+      "reason": "The answer states the same price information as the reference.",
+      "flaw": ""
+    },
+    {
+      "id": "plus-price-2",
+      "label": false,
+      "verdict": false,
+      "reason": "Yearly price does not match reference.",
+      "flaw": "wrong number"
+    },
+    {
+      "id": "over-quota-1",
+      "label": true,
+      "verdict": true,
+      "reason": "The answer accurately reflects all key points of the reference: files remain safe and readable, new uploads/edits stop syncing, and shared links are disabled after 30 days until the limit is restored.",
+      "flaw": ""
+    },
+    {
+      "id": "over-quota-2",
+      "label": false,
+      "verdict": false,
+      "reason": "It claims files are deleted after 30 days, but the reference says files are never deleted for being over quota.",
+      "flaw": "contradicting policy"
+    },
+    {
+      "id": "over-quota-3",
+      "label": false,
+      "verdict": false,
+      "reason": "The answer omits the key facts that uploads stop syncing, shared links are disabled after 30 days, and files are never deleted.",
+      "flaw": "missing main fact"
+    },
+    {
+      "id": "trash-counts-1",
+      "label": true,
+      "verdict": true,
+      "reason": "Matches the reference facts and adds no contradictions.",
+      "flaw": ""
+    },
+    {
+      "id": "trash-counts-2",
+      "label": false,
+      "verdict": false,
+      "reason": "Contradicts the reference that trash files do count toward storage.",
+      "flaw": "contradicting policy"
+    },
+    {
+      "id": "link-expiry-1",
+      "label": true,
+      "verdict": true,
+      "reason": "The answer correctly states that Plus and Business users can set an expiry date (and a password) and that Free users cannot set an expiry, matching the reference facts without contradiction.",
+      "flaw": ""
+    },
+    {
+      "id": "link-expiry-2",
+      "label": false,
+      "verdict": false,
+      "reason": "It claims Free accounts can set expiry and passwords, which contradicts the reference that Free only allows view\u2011only links without expiry or passwords.",
+      "flaw": "wrong plan"
+    },
+    {
+      "id": "reset-link-1",
+      "label": true,
+      "verdict": true,
+      "reason": "It states the same 1\u2011hour validity period.",
+      "flaw": ""
+    },
+    {
+      "id": "reset-link-2",
+      "label": false,
+      "verdict": false,
+      "reason": "Contradicts the reference.",
+      "flaw": "wrong number"
+    },
+    {
+      "id": "recovery-codes-1",
+      "label": true,
+      "verdict": true,
+      "reason": "The answer correctly states that a recovery code can be used to sign in and that each code works only once, matching the reference answer\u2019s key facts.",
+      "flaw": ""
+    },
+    {
+      "id": "recovery-codes-2",
+      "label": false,
+      "verdict": false,
+      "reason": "The answer suggests calling support to disable two\u2011step verification, which does not mention the recovery codes that the reference answer specifies.",
+      "flaw": "invented detail"
+    },
+    {
+      "id": "delete-grace-1",
+      "label": true,
+      "verdict": true,
+      "reason": "Matches the reference facts: 30\u2011day window, sign\u2011in restores all files, then permanent deletion.",
+      "flaw": ""
+    },
+    {
+      "id": "delete-grace-2",
+      "label": false,
+      "verdict": false,
+      "reason": "The answer gives 90 days, but the reference states 30 days.",
+      "flaw": "wrong number"
+    },
+    {
+      "id": "delete-grace-3",
+      "label": false,
+      "verdict": false,
+      "reason": "The answer contradicts the reference by claiming shared folders and links are lost permanently, whereas the reference states everything is restored.",
+      "flaw": "subtly wrong"
+    },
+    {
+      "id": "version-history-1",
+      "label": true,
+      "verdict": true,
+      "reason": "It correctly states that Plus keeps 30 days of version history, matching the reference.",
+      "flaw": ""
+    },
+    {
+      "id": "version-history-2",
+      "label": false,
+      "verdict": false,
+      "reason": "The answer claims Plus keeps 180 days, but the reference states Plus keeps 30 days (Free 7 days, Business 180 days).",
+      "flaw": "wrong number"
+    },
+    {
+      "id": "support-reply-1",
+      "label": true,
+      "verdict": true,
+      "reason": "Matches the key facts: chat/email support and a first reply within a day.",
+      "flaw": ""
+    },
+    {
+      "id": "support-reply-2",
+      "label": false,
+      "verdict": false,
+      "reason": "It claims a 4\u2011hour reply time and phone support, which contradicts the reference\u2019s 24\u2011hour chat/email reply.",
+      "flaw": "wrong number"
+    },
+    {
+      "id": "failed-payment-1",
+      "label": true,
+      "verdict": true,
+      "reason": "The answer repeats all key facts from the reference\u2014emailing, retries on days\u202f3,\u202f5,\u202f7, account dropping to Free after the third failure, files remaining, and anything beyond the Free limit becoming read\u2011only\u2014without adding contradictions.",
+      "flaw": ""
+    },
+    {
+      "id": "failed-payment-2",
+      "label": false,
+      "verdict": false,
+      "reason": "It contradicts the reference by claiming the account is closed immediately and files are deleted, whereas the reference says the account moves to Free and files remain read\u2011only.",
+      "flaw": "contradicting policy"
+    },
+    {
+      "id": "seats-removal-1",
+      "label": true,
+      "verdict": true,
+      "reason": "It repeats the immediate seat release, the bill reduction at the next renewal, and the 3\u2011seat minimum, with no contradictions.",
+      "flaw": ""
+    },
+    {
+      "id": "seats-removal-2",
+      "label": false,
+      "verdict": false,
+      "reason": "The answer omits the key facts that the seat count on the bill only decreases at the next renewal and that teams must keep at least three seats, and it incorrectly states that a refund is issued immediately, which contradicts the reference.",
+      "flaw": "contradicting policy"
+    }
+  ]
+}

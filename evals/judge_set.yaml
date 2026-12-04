@@ -1,0 +1,106 @@
+# Labelled answers for measuring the LLM judge. For each question: a reference answer (what the
+# support team would accept), one correct answer phrased differently, and wrong answers with a
+# known flaw. Labels are by construction: the wrong answers were written to be wrong.
+
+questions:
+  - id: refund-annual
+    question: "Can I get a refund on my annual plan?"
+    reference: "Yes. Annual plans can be refunded in full within 14 days of the purchase or an automatic renewal; after that the current year is not refunded."
+    answers:
+      - {label: correct, answer: "Yes, if it's within 14 days of buying or renewing your annual plan you get a full refund. After that you can cancel the renewal, but this year isn't refunded."}
+      - {label: wrong, flaw: wrong number, answer: "Yes, annual plans can be refunded in full within 30 days of purchase or renewal."}
+      - {label: wrong, flaw: contradicting policy, answer: "Yes, you can get a prorated refund for the unused months at any time during the year."}
+
+  - id: refund-monthly
+    question: "Do you refund monthly plans?"
+    reference: "Monthly plans are not refunded for partial months; when you cancel, the plan stays active until the end of the paid month, then moves to Free."
+    answers:
+      - {label: correct, answer: "We don't refund part of a month. If you cancel, you keep the plan until the end of the month you paid for, and then it switches to Free."}
+      - {label: wrong, flaw: contradicting policy, answer: "Yes, monthly plans are refunded for the days you didn't use when you cancel."}
+
+  - id: refund-timing
+    question: "How long does a refund take to arrive?"
+    reference: "Refunds go back to the original payment method and usually arrive within 5 to 10 business days."
+    answers:
+      - {label: correct, answer: "It's returned to the card or method you paid with, normally within 5-10 business days."}
+      - {label: wrong, flaw: wrong number, answer: "Refunds usually arrive within 24 hours on the original payment method."}
+      - {label: wrong, flaw: invented detail, answer: "Refunds arrive within 5 to 10 business days as account credit that you can use on your next renewal."}
+
+  - id: plus-price
+    question: "How much does Plus cost per year?"
+    reference: "Plus costs $99 per year, or $9.99 per month."
+    answers:
+      - {label: correct, answer: "Plus is $99 a year (or $9.99 if you pay monthly)."}
+      - {label: wrong, flaw: wrong number, answer: "Plus costs $119.88 per year, or $9.99 per month."}
+
+  - id: over-quota
+    question: "What happens if I go over my storage limit?"
+    reference: "Files stay safe and readable, but new uploads and edits stop syncing. After 30 days over the limit, shared links are turned off until you are back under it. Files are never deleted for being over quota."
+    answers:
+      - {label: correct, answer: "Nothing gets deleted and you can still open everything, but new uploads and changes stop syncing. If you're still over after 30 days, your shared links are switched off until you free up space."}
+      - {label: wrong, flaw: contradicting policy, answer: "Your oldest files are deleted automatically after 30 days until you're back under the limit."}
+      - {label: wrong, flaw: missing main fact, answer: "You'll get an email reminding you to upgrade your plan."}
+
+  - id: trash-counts
+    question: "Do files in the trash count towards my storage?"
+    reference: "Yes, files in the trash count towards your storage. Earlier versions kept by version history do not."
+    answers:
+      - {label: correct, answer: "Yes, the trash counts, so emptying it frees space. Older versions in version history don't count."}
+      - {label: wrong, flaw: contradicting policy, answer: "No, files in the trash don't count towards your storage."}
+
+  - id: link-expiry
+    question: "Can I make a shared link expire?"
+    reference: "Yes, on Plus and Business you can set a link to expire on a date and protect it with a password. Free accounts can only create view-only links without expiry or passwords."
+    answers:
+      - {label: correct, answer: "On Plus or Business you can give a link an expiry date (and a password). On Free, links don't support expiry."}
+      - {label: wrong, flaw: wrong plan, answer: "Yes, every plan including Free can set an expiry date and a password on shared links."}
+
+  - id: reset-link
+    question: "How long is the password reset link valid?"
+    reference: "The password reset link is valid for 1 hour."
+    answers:
+      - {label: correct, answer: "The reset email's link works for one hour."}
+      - {label: wrong, flaw: wrong number, answer: "The reset link stays valid for 24 hours."}
+
+  - id: recovery-codes
+    question: "I lost my phone with my authenticator app. How do I get in?"
+    reference: "Use one of the 10 recovery codes saved when two-step verification was turned on; each code works once."
+    answers:
+      - {label: correct, answer: "Sign in with one of the recovery codes you saved when you set up two-step verification. Each one works a single time."}
+      - {label: wrong, flaw: invented detail, answer: "Call support and we'll turn off two-step verification for you after you tell us your password."}
+
+  - id: delete-grace
+    question: "Can I undo closing my account?"
+    reference: "Yes, for 30 days after closing you can sign in to restore the account with everything in it. After 30 days all files are permanently deleted."
+    answers:
+      - {label: correct, answer: "Yes. Just sign in within 30 days and the account comes back with all your files. After that, everything is deleted for good."}
+      - {label: wrong, flaw: wrong number, answer: "Yes, you have 90 days to sign in and restore it."}
+      - {label: wrong, flaw: subtly wrong, answer: "Yes, within 30 days you can restore the account, but shared folders and links are lost permanently."}
+
+  - id: version-history
+    question: "How far back does version history go on Plus?"
+    reference: "Plus keeps 30 days of version history (Free 7 days, Business 180 days)."
+    answers:
+      - {label: correct, answer: "30 days on Plus."}
+      - {label: wrong, flaw: wrong number, answer: "Plus keeps 180 days of version history."}
+
+  - id: support-reply
+    question: "How fast does support reply on Plus?"
+    reference: "On Plus, support is by chat and email with a first reply within 24 hours."
+    answers:
+      - {label: correct, answer: "Plus gets chat and email support, and you should hear back within a day."}
+      - {label: wrong, flaw: wrong number, answer: "Plus customers get a first reply within 4 business hours, including by phone."}
+
+  - id: failed-payment
+    question: "My card was declined, what happens?"
+    reference: "We email you and retry the charge on days 3, 5 and 7. After the third failed retry the account moves to Free; files are kept but anything above the Free limit becomes read-only."
+    answers:
+      - {label: correct, answer: "We'll email you and try again on days 3, 5 and 7. If all of those fail, the account drops to Free: your files stay, but anything beyond the Free storage becomes read-only."}
+      - {label: wrong, flaw: contradicting policy, answer: "The account is closed immediately and files are deleted after 7 days."}
+
+  - id: seats-removal
+    question: "If I remove a member from our Business team, when does the bill go down?"
+    reference: "The seat is freed immediately, but the seat count on the bill only goes down at the next renewal. Teams must keep at least 3 seats."
+    answers:
+      - {label: correct, answer: "Their seat frees up right away, but you keep paying for it until your next renewal. Also, a team needs at least 3 seats."}
+      - {label: wrong, flaw: contradicting policy, answer: "You're refunded for the removed seat right away, prorated to the end of the billing period."}

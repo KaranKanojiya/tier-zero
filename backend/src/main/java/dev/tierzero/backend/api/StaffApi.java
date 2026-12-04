@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import dev.tierzero.backend.TierZeroProperties;
 import dev.tierzero.backend.billing.BillingService;
 import dev.tierzero.backend.domain.Models.Refund;
 import dev.tierzero.backend.domain.Models.Ticket;
@@ -27,11 +28,13 @@ public class StaffApi {
     private final Store store;
     private final BillingService billing;
     private final AuditLog audit;
+    private final TierZeroProperties props;
 
-    public StaffApi(Store store, BillingService billing, AuditLog audit) {
+    public StaffApi(Store store, BillingService billing, AuditLog audit, TierZeroProperties props) {
         this.store = store;
         this.billing = billing;
         this.audit = audit;
+        this.props = props;
     }
 
     @GetMapping("/refunds")
@@ -59,6 +62,17 @@ public class StaffApi {
         } catch (IllegalStateException e) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", e.getMessage()));
         }
+    }
+
+    /** Demo only: reseed all data. Disabled when demo login is off. */
+    @PostMapping("/demo/reset")
+    public ResponseEntity<?> reset(@AuthenticationPrincipal Jwt staff) {
+        if (!props.demoLogin()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+        store.reset();
+        audit.record(staff.getSubject(), "demo_reset", Map.of(), "ok", null);
+        return ResponseEntity.ok(Map.of("reset", true));
     }
 
     @GetMapping("/tickets")

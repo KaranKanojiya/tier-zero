@@ -1,0 +1,213 @@
+{
+ "llm": {
+  "c95e016dfab40631992acc42b393b5ae88a6a6327e054c04e18e98f28c8456d0": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{\\\"intent\\\": \\\"billing\\\", \\\"reason\\\": \\\"The user is asking about their current plan and the number of seats, which are directly related to billing information such as pricing, subscriptions, and account configuration.\\\"}\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:18.73144Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1076760625, \"load_duration\": 1119042, \"prompt_eval_count\": 190, \"prompt_eval_duration\": 88754000, \"eval_count\": 44, \"eval_duration\": 978067000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{\\\"intent\\\": \\\"billing\\\", \\\"reason\\\": \\\"The user is asking about their current plan and the number of seats, which are directly related to billing information such as pricing, subscriptions, and account configuration.\\\"}\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:18.73144Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1076760625, \"load_duration\": 1119042, \"prompt_eval_count\": 190, \"prompt_eval_duration\": 88754000, \"eval_count\": 44, \"eval_duration\": 978067000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-cfd5-7419-baca-242af9505f14-0\", \"usage_metadata\": {\"input_tokens\": 190, \"output_tokens\": 44, \"total_tokens\": 234}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]",
+  "e7ddf41a7af9a78580543fc1812588cd60c05a6aba434de0934ea10d53ef7706": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"You are on the Business plan with 8 seats. [get_my_subscription]\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:19.197572Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 387111167, \"load_duration\": 1147125, \"prompt_eval_count\": 480, \"prompt_eval_duration\": 23454000, \"eval_count\": 17, \"eval_duration\": 350700000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"You are on the Business plan with 8 seats. [get_my_subscription]\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:19.197572Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 387111167, \"load_duration\": 1147125, \"prompt_eval_count\": 480, \"prompt_eval_duration\": 23454000, \"eval_count\": 17, \"eval_duration\": 350700000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-d459-71aa-90ab-4aecda31410e-0\", \"usage_metadata\": {\"input_tokens\": 480, \"output_tokens\": 17, \"total_tokens\": 497}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]",
+  "57669d682368544dcdd8ae90327d045c105897106b0a452197f17b9c9d0fa738": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{\\n  \\\"answers_question\\\": true,\\n  \\\"supported\\\": true\\n}\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:20.085924Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 885538125, \"load_duration\": 1417500, \"prompt_eval_count\": 438, \"prompt_eval_duration\": 532179999, \"eval_count\": 16, \"eval_duration\": 339977000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{\\n  \\\"answers_question\\\": true,\\n  \\\"supported\\\": true\\n}\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:20.085924Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 885538125, \"load_duration\": 1417500, \"prompt_eval_count\": 438, \"prompt_eval_duration\": 532179999, \"eval_count\": 16, \"eval_duration\": 339977000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-d5df-73a2-b6f0-0988b77cfdb9-0\", \"usage_metadata\": {\"input_tokens\": 438, \"output_tokens\": 16, \"total_tokens\": 454}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]",
+  "3bbdff10752b8a6d40399a5290d7041c053f7cebddf367dbc505a4c488ac7244": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{ \\\"correct\\\": true, \\\"reason\\\": \\\"The answer matches the reference answer in all key facts and contains no contradictions or invented information.\\\" }\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:20.889148Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 799618333, \"load_duration\": 836125, \"prompt_eval_count\": 141, \"prompt_eval_duration\": 128047000, \"eval_count\": 30, \"eval_duration\": 658836000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{ \\\"correct\\\": true, \\\"reason\\\": \\\"The answer matches the reference answer in all key facts and contains no contradictions or invented information.\\\" }\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:20.889148Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 799618333, \"load_duration\": 836125, \"prompt_eval_count\": 141, \"prompt_eval_duration\": 128047000, \"eval_count\": 30, \"eval_duration\": 658836000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-d958-70ad-839f-0f821836bea5-0\", \"usage_metadata\": {\"input_tokens\": 141, \"output_tokens\": 30, \"total_tokens\": 171}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]"
+ },
+ "standalone": {
+  "[\"What plan are we on and how many seats do we have?\", []]": [
+   "What plan are we on and how many seats do we have?"
+  ]
+ },
+ "search": {
+  "[\"What plan are we on and how many seats do we have?\", \"business\", 4, \"rerank\"]": [
+   [
+    {
+     "id": "business/seats-and-billing.md#removing-seats",
+     "source": "business/seats-and-billing.md",
+     "title": "Business seats and billing",
+     "heading": "Removing seats",
+     "audience": "business",
+     "text": "Business seats and billing: Removing seats\n\nRemoving a member frees their seat, but the seat count on the bill only goes down at the next renewal. Teams must keep at least **3 seats**.",
+     "score": 0.02459,
+     "vector_rank": 1,
+     "keyword_rank": 1,
+     "rerank_score": -2.359
+    },
+    {
+     "id": "business/seats-and-billing.md#annual-true-up",
+     "source": "business/seats-and-billing.md",
+     "title": "Business seats and billing",
+     "heading": "Annual true-up",
+     "audience": "business",
+     "text": "Business seats and billing: Annual true-up\n\nOn annual plans, seats added during the year are billed together in a single true-up invoice each quarter, prorated to the renewal date.",
+     "score": 0.02419,
+     "vector_rank": 2,
+     "keyword_rank": 2,
+     "rerank_score": -3.817
+    },
+    {
+     "id": "public/plans-and-pricing.md#paying-annually",
+     "source": "public/plans-and-pricing.md",
+     "title": "Plans and pricing",
+     "heading": "Paying annually",
+     "audience": "public",
+     "text": "Plans and pricing: Paying annually\n\nAnnual billing on Plus saves about 17% compared with monthly billing. Annual Business plans are billed for all seats up front.",
+     "score": 0.02357,
+     "vector_rank": 3,
+     "keyword_rank": 5,
+     "rerank_score": -4.909
+    },
+    {
+     "id": "business/seats-and-billing.md#adding-seats",
+     "source": "business/seats-and-billing.md",
+     "title": "Business seats and billing",
+     "heading": "Adding seats",
+     "audience": "business",
+     "text": "Business seats and billing: Adding seats\n\nAdding members adds seats immediately. You are charged the prorated price for the rest of the billing period.",
+     "score": 0.02332,
+     "vector_rank": 5,
+     "keyword_rank": 3,
+     "rerank_score": -8.029
+    }
+   ]
+  ]
+ },
+ "tools": {
+  "[\"get_my_subscription\", {}]": [
+   "{\"customerId\":\"c-carol\",\"plan\":\"Business\",\"billingPeriod\":\"annual\",\"seats\":8,\"price\":1152.00,\"renewsOn\":\"2027-12-01\"}"
+  ],
+  "[\"list_my_invoices\", {}]": [
+   "[{\"id\":\"INV-1003\",\"customerId\":\"c-carol\",\"date\":\"2026-12-01\",\"amount\":1152.00,\"description\":\"Business, annual, 8 seats\",\"billingPeriod\":\"annual\",\"chargebackOpen\":false}]"
+  ],
+  "[\"list_my_refunds\", {}]": [
+   "[]"
+  ]
+ },
+ "tool_specs": {
+  "request_refund": {
+   "name": "request_refund",
+   "description": "Request a refund for one of the signed-in customer's invoices. Only call this after the customer has confirmed they want the refund. The billing policy decides: approved, pending_approval (a team lead will decide) or rejected, with the reason in note.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "invoice_id": {
+      "type": "string",
+      "description": "invoice id from list_my_invoices, e.g. INV-1001"
+     },
+     "reason": {
+      "type": "string",
+      "description": "the customer's reason, in a few words"
+     }
+    },
+    "required": [
+     "invoice_id",
+     "reason"
+    ]
+   }
+  },
+  "staff_lookup_customer": {
+   "name": "staff_lookup_customer",
+   "description": "Staff only: look up a customer by email, with their plan and invoices.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": "customer email address"
+     }
+    },
+    "required": [
+     "email"
+    ]
+   }
+  },
+  "get_my_account": {
+   "name": "get_my_account",
+   "description": "The signed-in customer's profile: name, email, role and team.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "create_support_ticket": {
+   "name": "create_support_ticket",
+   "description": "Hand the conversation to a human support agent by opening a ticket. Use when you can't answer from the help center or the account tools, when the customer asks for a person, or for security, legal or data loss issues.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "summary": {
+      "type": "string",
+      "description": "what the customer needs and what was already tried"
+     },
+     "category": {
+      "type": "string",
+      "description": "billing, technical, account, security or other"
+     },
+     "severity": {
+      "type": "string",
+      "description": "low, normal, high or urgent"
+     }
+    },
+    "required": [
+     "summary",
+     "category",
+     "severity"
+    ]
+   }
+  },
+  "list_my_refunds": {
+   "name": "list_my_refunds",
+   "description": "The signed-in customer's refund requests and their status.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "list_my_invoices": {
+   "name": "list_my_invoices",
+   "description": "The signed-in customer's invoices, newest first, with id, date, amount and billing period.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "get_my_subscription": {
+   "name": "get_my_subscription",
+   "description": "The signed-in customer's plan: plan name, monthly or annual billing, seats, price and renewal date.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "staff_list_pending_refunds": {
+   "name": "staff_list_pending_refunds",
+   "description": "Staff only: refund requests waiting for a team lead's decision.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ "session": {
+  "role": "business",
+  "name": "Carol Nguyen",
+  "email": "carol@example.com",
+  "signed_in": true
+ },
+ "live": {
+  "seconds": 2.6
+ }
+}

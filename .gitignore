@@ -11,6 +11,9 @@ __pycache__/
 /web/node_modules/
 /web/dist/
 
+# Eval scratch output (CI comment, replay reports)
+/evals/out/
+
 # Local
 .DS_Store
 .idea/

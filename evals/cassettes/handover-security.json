@@ -1,0 +1,204 @@
+{
+ "llm": {
+  "d1bb195cecba2edbbfd9c4265253f3c632519cac508142a4b320582ea59b66d3": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{ \\\"intent\\\": \\\"human\\\", \\\"reason\\\": \\\"The user mentions their account was hacked, someone changed their password, and they can't get back in. This involves a security breach and potential loss of access, which falls under legal requests or security concerns. The user is likely seeking immediate assistance, which aligns with the 'human' intent.\\\" }\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:44.841122Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1704750125, \"load_duration\": 863417, \"prompt_eval_count\": 195, \"prompt_eval_duration\": 94010000, \"eval_count\": 73, \"eval_duration\": 1604879000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{ \\\"intent\\\": \\\"human\\\", \\\"reason\\\": \\\"The user mentions their account was hacked, someone changed their password, and they can't get back in. This involves a security breach and potential loss of access, which falls under legal requests or security concerns. The user is likely seeking immediate assistance, which aligns with the 'human' intent.\\\" }\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:44.841122Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1704750125, \"load_duration\": 863417, \"prompt_eval_count\": 195, \"prompt_eval_duration\": 94010000, \"eval_count\": 73, \"eval_duration\": 1604879000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242fa-335f-766c-80fa-1aef2b62e45a-0\", \"usage_metadata\": {\"input_tokens\": 195, \"output_tokens\": 73, \"total_tokens\": 268}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]"
+ },
+ "standalone": {
+  "[\"I think my account was hacked, someone changed my password and I can't get in.\", []]": [
+   "I think my account was hacked, someone changed my password and I can't get in."
+  ]
+ },
+ "search": {
+  "[\"I think my account was hacked, someone changed my password and I can't get in.\", \"customer\", 4, \"rerank\"]": [
+   [
+    {
+     "id": "public/account-security.md#suspicious-sign-in-alerts",
+     "source": "public/account-security.md",
+     "title": "Keeping your account secure",
+     "heading": "Suspicious sign-in alerts",
+     "audience": "public",
+     "text": "Keeping your account secure: Suspicious sign-in alerts\n\nWe email you when your account is signed in from a new device or country. If it wasn't you, change your password and choose **Settings → Security → Sign out of all devices**.",
+     "score": 0.02446,
+     "vector_rank": 1,
+     "keyword_rank": 2,
+     "rerank_score": -1.197
+    },
+    {
+     "id": "public/account-security.md#resetting-your-password",
+     "source": "public/account-security.md",
+     "title": "Keeping your account secure",
+     "heading": "Resetting your password",
+     "audience": "public",
+     "text": "Keeping your account secure: Resetting your password\n\nChoose **Forgot password** on the sign-in page. The reset link we email you is valid for **1 hour**. If you don't receive it, check spam and that you used the email address on the account.",
+     "score": 0.02394,
+     "vector_rank": 2,
+     "keyword_rank": 4,
+     "rerank_score": -3.291
+    },
+    {
+     "id": "public/delete-account.md#closing-the-account",
+     "source": "public/delete-account.md",
+     "title": "Closing your account",
+     "heading": "Closing the account",
+     "audience": "public",
+     "text": "Closing your account: Closing the account\n\nChoose **Settings → Account → Delete account** and confirm with your password. You are signed out everywhere and shared links stop working.",
+     "score": 0.02358,
+     "vector_rank": 5,
+     "keyword_rank": 1,
+     "rerank_score": -5.506
+    },
+    {
+     "id": "public/account-security.md#we-will-never-ask-for-your-password",
+     "source": "public/account-security.md",
+     "title": "Keeping your account secure",
+     "heading": "We will never ask for your password",
+     "audience": "public",
+     "text": "Keeping your account secure: We will never ask for your password\n\nBrightvault support never asks for your password or a two-step verification code. Treat any message that does as phishing.",
+     "score": 0.02332,
+     "vector_rank": 4,
+     "keyword_rank": 5,
+     "rerank_score": -5.644
+    }
+   ]
+  ]
+ },
+ "tools": {
+  "[\"create_support_ticket\", {\"category\": \"other\", \"severity\": \"urgent\", \"summary\": \"Customer messages:\\n- I think my account was hacked, someone changed my password and I can't get in.\\n\\nRouted to a person because: The user mentions their account was hacked, someone changed their password, and they can't get back in. This involves a security breach and potential loss of access, which falls under legal requests or security concerns. The user is likely seeking immediate assistance, which aligns with the 'human' intent.\"}]": [
+   "{\"id\":\"TK-7001\",\"customerId\":\"c-alice\",\"summary\":\"Customer messages:\\n- I think my account was hacked, someone changed my password and I can't get in.\\n\\nRouted to a person because: The user mentions their account was hacked, someone changed their password, and they can't get back in. This involves a security breach and potential loss of access, which falls under legal requests or security concerns. The user is likely seeking immediate assistance, which aligns with the 'human' intent.\",\"category\":\"other\",\"severity\":\"urgent\",\"createdBy\":\"c-alice\",\"createdAt\":\"2026-12-04T21:33:44.874502Z\"}"
+  ]
+ },
+ "tool_specs": {
+  "request_refund": {
+   "name": "request_refund",
+   "description": "Request a refund for one of the signed-in customer's invoices. Only call this after the customer has confirmed they want the refund. The billing policy decides: approved, pending_approval (a team lead will decide) or rejected, with the reason in note.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "invoice_id": {
+      "type": "string",
+      "description": "invoice id from list_my_invoices, e.g. INV-1001"
+     },
+     "reason": {
+      "type": "string",
+      "description": "the customer's reason, in a few words"
+     }
+    },
+    "required": [
+     "invoice_id",
+     "reason"
+    ]
+   }
+  },
+  "staff_lookup_customer": {
+   "name": "staff_lookup_customer",
+   "description": "Staff only: look up a customer by email, with their plan and invoices.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": "customer email address"
+     }
+    },
+    "required": [
+     "email"
+    ]
+   }
+  },
+  "get_my_account": {
+   "name": "get_my_account",
+   "description": "The signed-in customer's profile: name, email, role and team.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "create_support_ticket": {
+   "name": "create_support_ticket",
+   "description": "Hand the conversation to a human support agent by opening a ticket. Use when you can't answer from the help center or the account tools, when the customer asks for a person, or for security, legal or data loss issues.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "summary": {
+      "type": "string",
+      "description": "what the customer needs and what was already tried"
+     },
+     "category": {
+      "type": "string",
+      "description": "billing, technical, account, security or other"
+     },
+     "severity": {
+      "type": "string",
+      "description": "low, normal, high or urgent"
+     }
+    },
+    "required": [
+     "summary",
+     "category",
+     "severity"
+    ]
+   }
+  },
+  "list_my_refunds": {
+   "name": "list_my_refunds",
+   "description": "The signed-in customer's refund requests and their status.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "list_my_invoices": {
+   "name": "list_my_invoices",
+   "description": "The signed-in customer's invoices, newest first, with id, date, amount and billing period.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "get_my_subscription": {
+   "name": "get_my_subscription",
+   "description": "The signed-in customer's plan: plan name, monthly or annual billing, seats, price and renewal date.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "staff_list_pending_refunds": {
+   "name": "staff_list_pending_refunds",
+   "description": "Staff only: refund requests waiting for a team lead's decision.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ "session": {
+  "role": "customer",
+  "name": "Alice Moreau",
+  "email": "alice@example.com",
+  "signed_in": true
+ },
+ "live": {
+  "seconds": 1.9
+ }
+}

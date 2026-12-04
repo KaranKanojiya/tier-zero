@@ -9,7 +9,7 @@ COMPOSE  := docker compose -f infra/docker-compose.yml
 MVN      ?= mvn
 MVN_FLAGS ?= -B -q
 
-.PHONY: help setup test test-backend build-backend backend api chat up down ingest search rag-eval
+.PHONY: help setup test test-backend build-backend backend api chat up down ingest search rag-eval eval eval-replay eval-accept judge-eval
 
 help:  ## show this help
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-9s %s\n", $$1, $$2}'
@@ -55,3 +55,15 @@ search:  ## try retrieval: make search Q="how do I get a refund" AS=customer
 
 rag-eval:  ## retrieval eval: vector, keyword, hybrid, hybrid + rerank, with and without query rewriting
 	$(TZ) rag-eval
+
+eval:  ## golden conversations, live: records evals/cassettes/, writes evals/RESULTS.md (needs everything running)
+	$(TZ) eval
+
+eval-replay:  ## golden conversations replayed offline from the recordings, compared with the baseline (what CI runs)
+	$(TZ) eval --replay
+
+eval-accept:  ## replay and save the result as the new baseline
+	$(TZ) eval --replay --accept
+
+judge-eval:  ## how often the LLM judge agrees with labelled answers; writes evals/JUDGE.md
+	$(TZ) judge-eval
