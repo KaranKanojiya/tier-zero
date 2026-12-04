@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tierzero"
+version = "0.1.0"
+description = "Tier Zero: an AI support agent with permission-aware RAG, MCP tools and evals in CI"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "httpx>=0.28",
+    "psycopg[binary]>=3.2",
+    "pgvector>=0.3",
+    "fastembed>=0.5",
+    "pyyaml>=6",
+    "pydantic>=2.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+tierzero = "tierzero.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

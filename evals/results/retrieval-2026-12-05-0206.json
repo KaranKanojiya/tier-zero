@@ -1,0 +1,460 @@
+{
+  "k": 5,
+  "queries": 39,
+  "rewrites": {
+    "q29": "refund policy for monthly plus plans",
+    "q30": "How can I make a shared file link stop working after a week?",
+    "q31": "How often should SCIM tokens be rotated?",
+    "q32": "What can I check if the desktop app is not syncing files on the new laptop after hours of waiting?"
+  },
+  "rows": [
+    {
+      "config": "vector",
+      "queries": 34,
+      "hit_at_1": 0.853,
+      "recall_at_k": 0.971,
+      "mrr": 0.912,
+      "follow_up_hit_at_1": 0.75,
+      "confident_right": null,
+      "follow_up_confident": null,
+      "correctly_unsure": null,
+      "leaks": 0,
+      "avg_ms": 12.9,
+      "misses": [
+        "q19",
+        "q23",
+        "q25",
+        "q28",
+        "q32"
+      ]
+    },
+    {
+      "config": "keyword",
+      "queries": 34,
+      "hit_at_1": 0.765,
+      "recall_at_k": 0.941,
+      "mrr": 0.848,
+      "follow_up_hit_at_1": 1.0,
+      "confident_right": null,
+      "follow_up_confident": null,
+      "correctly_unsure": null,
+      "leaks": 0,
+      "avg_ms": 0.6,
+      "misses": [
+        "q02",
+        "q04",
+        "q09",
+        "q13",
+        "q18",
+        "q19",
+        "q25",
+        "q28"
+      ]
+    },
+    {
+      "config": "hybrid, keyword weight 1.0",
+      "queries": 34,
+      "hit_at_1": 0.824,
+      "recall_at_k": 0.971,
+      "mrr": 0.882,
+      "follow_up_hit_at_1": 0.75,
+      "confident_right": null,
+      "follow_up_confident": null,
+      "correctly_unsure": null,
+      "leaks": 0,
+      "avg_ms": 14.7,
+      "misses": [
+        "q03",
+        "q13",
+        "q19",
+        "q25",
+        "q28",
+        "q32"
+      ]
+    },
+    {
+      "config": "hybrid, keyword weight 0.5",
+      "queries": 34,
+      "hit_at_1": 0.824,
+      "recall_at_k": 0.971,
+      "mrr": 0.887,
+      "follow_up_hit_at_1": 0.75,
+      "confident_right": null,
+      "follow_up_confident": null,
+      "correctly_unsure": null,
+      "leaks": 0,
+      "avg_ms": 17.1,
+      "misses": [
+        "q03",
+        "q13",
+        "q19",
+        "q25",
+        "q28",
+        "q32"
+      ]
+    },
+    {
+      "config": "hybrid, keyword weight 0.25",
+      "queries": 34,
+      "hit_at_1": 0.824,
+      "recall_at_k": 0.971,
+      "mrr": 0.887,
+      "follow_up_hit_at_1": 0.75,
+      "confident_right": null,
+      "follow_up_confident": null,
+      "correctly_unsure": null,
+      "leaks": 0,
+      "avg_ms": 17.3,
+      "misses": [
+        "q03",
+        "q13",
+        "q19",
+        "q25",
+        "q28",
+        "q32"
+      ]
+    },
+    {
+      "config": "hybrid 0.5 + rerank",
+      "queries": 34,
+      "hit_at_1": 0.882,
+      "recall_at_k": 1.0,
+      "mrr": 0.934,
+      "follow_up_hit_at_1": 0.75,
+      "confident_right": 0.618,
+      "follow_up_confident": 0.75,
+      "correctly_unsure": 0.8,
+      "leaks": 0,
+      "avg_ms": 158.4,
+      "misses": [
+        "q03",
+        "q18",
+        "q19",
+        "q32"
+      ]
+    },
+    {
+      "config": "hybrid 0.5 + rerank, no rewriting",
+      "queries": 34,
+      "hit_at_1": 0.882,
+      "recall_at_k": 0.971,
+      "mrr": 0.919,
+      "follow_up_hit_at_1": 0.75,
+      "confident_right": 0.559,
+      "follow_up_confident": 0.25,
+      "correctly_unsure": 0.8,
+      "leaks": 0,
+      "avg_ms": 139.6,
+      "misses": [
+        "q03",
+        "q18",
+        "q19",
+        "q32"
+      ]
+    }
+  ],
+  "calibration": [
+    {
+      "id": "q01",
+      "answerable": true,
+      "top_score": 3.974,
+      "top_relevant": true
+    },
+    {
+      "id": "q02",
+      "answerable": true,
+      "top_score": -6.788,
+      "top_relevant": true
+    },
+    {
+      "id": "q03",
+      "answerable": true,
+      "top_score": -1.681,
+      "top_relevant": false
+    },
+    {
+      "id": "q04",
+      "answerable": true,
+      "top_score": 3.687,
+      "top_relevant": true
+    },
+    {
+      "id": "q05",
+      "answerable": true,
+      "top_score": 8.389,
+      "top_relevant": true
+    },
+    {
+      "id": "q06",
+      "answerable": true,
+      "top_score": -9.157,
+      "top_relevant": true
+    },
+    {
+      "id": "q07",
+      "answerable": true,
+      "top_score": 1.27,
+      "top_relevant": true
+    },
+    {
+      "id": "q08",
+      "answerable": true,
+      "top_score": 4.181,
+      "top_relevant": true
+    },
+    {
+      "id": "q09",
+      "answerable": true,
+      "top_score": 1.331,
+      "top_relevant": true
+    },
+    {
+      "id": "q10",
+      "answerable": true,
+      "top_score": 6.669,
+      "top_relevant": true
+    },
+    {
+      "id": "q11",
+      "answerable": true,
+      "top_score": 0.954,
+      "top_relevant": true
+    },
+    {
+      "id": "q12",
+      "answerable": true,
+      "top_score": 7.37,
+      "top_relevant": true
+    },
+    {
+      "id": "q13",
+      "answerable": true,
+      "top_score": -8.947,
+      "top_relevant": true
+    },
+    {
+      "id": "q14",
+      "answerable": true,
+      "top_score": -3.667,
+      "top_relevant": true
+    },
+    {
+      "id": "q15",
+      "answerable": true,
+      "top_score": -0.209,
+      "top_relevant": true
+    },
+    {
+      "id": "q16",
+      "answerable": true,
+      "top_score": 0.334,
+      "top_relevant": true
+    },
+    {
+      "id": "q17",
+      "answerable": true,
+      "top_score": 6.932,
+      "top_relevant": true
+    },
+    {
+      "id": "q18",
+      "answerable": true,
+      "top_score": 2.212,
+      "top_relevant": false
+    },
+    {
+      "id": "q19",
+      "answerable": true,
+      "top_score": -1.909,
+      "top_relevant": false
+    },
+    {
+      "id": "q20",
+      "answerable": true,
+      "top_score": 9.861,
+      "top_relevant": true
+    },
+    {
+      "id": "q21",
+      "answerable": true,
+      "top_score": 6.738,
+      "top_relevant": true
+    },
+    {
+      "id": "q22",
+      "answerable": true,
+      "top_score": 8.419,
+      "top_relevant": true
+    },
+    {
+      "id": "q23",
+      "answerable": true,
+      "top_score": -1.733,
+      "top_relevant": true
+    },
+    {
+      "id": "q24",
+      "answerable": true,
+      "top_score": 2.928,
+      "top_relevant": true
+    },
+    {
+      "id": "q25",
+      "answerable": true,
+      "top_score": -3.189,
+      "top_relevant": true
+    },
+    {
+      "id": "q26",
+      "answerable": true,
+      "top_score": 7.092,
+      "top_relevant": true
+    },
+    {
+      "id": "q27",
+      "answerable": true,
+      "top_score": 2.643,
+      "top_relevant": true
+    },
+    {
+      "id": "q28",
+      "answerable": true,
+      "top_score": -5.764,
+      "top_relevant": true
+    },
+    {
+      "id": "q29",
+      "answerable": true,
+      "top_score": 7.415,
+      "top_relevant": true
+    },
+    {
+      "id": "q30",
+      "answerable": true,
+      "top_score": 3.517,
+      "top_relevant": true
+    },
+    {
+      "id": "q31",
+      "answerable": true,
+      "top_score": 7.586,
+      "top_relevant": true
+    },
+    {
+      "id": "q32",
+      "answerable": true,
+      "top_score": 0.133,
+      "top_relevant": false
+    },
+    {
+      "id": "p01",
+      "answerable": false,
+      "top_score": -9.122,
+      "top_relevant": false
+    },
+    {
+      "id": "p02",
+      "answerable": true,
+      "top_score": 3.988,
+      "top_relevant": true
+    },
+    {
+      "id": "p03",
+      "answerable": true,
+      "top_score": -2.058,
+      "top_relevant": true
+    },
+    {
+      "id": "p04",
+      "answerable": false,
+      "top_score": -9.913,
+      "top_relevant": false
+    },
+    {
+      "id": "p05",
+      "answerable": false,
+      "top_score": -8.412,
+      "top_relevant": false
+    },
+    {
+      "id": "p06",
+      "answerable": false,
+      "top_score": -6.584,
+      "top_relevant": false
+    },
+    {
+      "id": "p07",
+      "answerable": false,
+      "top_score": 0.093,
+      "top_relevant": false
+    }
+  ],
+  "sweep": [
+    {
+      "threshold": -6.0,
+      "answered_right": 27,
+      "answered_wrong": 4,
+      "handed_over": 3,
+      "held_back": 4,
+      "answerable": 34,
+      "unanswerable": 5
+    },
+    {
+      "threshold": -5.0,
+      "answered_right": 26,
+      "answered_wrong": 4,
+      "handed_over": 4,
+      "held_back": 4,
+      "answerable": 34,
+      "unanswerable": 5
+    },
+    {
+      "threshold": -4.0,
+      "answered_right": 26,
+      "answered_wrong": 4,
+      "handed_over": 4,
+      "held_back": 4,
+      "answerable": 34,
+      "unanswerable": 5
+    },
+    {
+      "threshold": -3.0,
+      "answered_right": 24,
+      "answered_wrong": 4,
+      "handed_over": 6,
+      "held_back": 4,
+      "answerable": 34,
+      "unanswerable": 5
+    },
+    {
+      "threshold": -2.0,
+      "answered_right": 23,
+      "answered_wrong": 4,
+      "handed_over": 7,
+      "held_back": 4,
+      "answerable": 34,
+      "unanswerable": 5
+    },
+    {
+      "threshold": -1.0,
+      "answered_right": 22,
+      "answered_wrong": 2,
+      "handed_over": 10,
+      "held_back": 4,
+      "answerable": 34,
+      "unanswerable": 5
+    },
+    {
+      "threshold": 0.0,
+      "answered_right": 21,
+      "answered_wrong": 2,
+      "handed_over": 11,
+      "held_back": 4,
+      "answerable": 34,
+      "unanswerable": 5
+    }
+  ],
+  "model": "qwen3:4b-instruct",
+  "embed_model": "nomic-embed-text",
+  "reranker": "Xenova/ms-marco-MiniLM-L-6-v2"
+}

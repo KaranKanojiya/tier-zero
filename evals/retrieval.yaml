@@ -1,0 +1,87 @@
+# Retrieval eval: questions phrased the way customers, admins and agents ask them.
+#
+#   role       who is asking: anonymous, customer, business or staff (decides what they may read)
+#   history    earlier turns, for follow-ups that only make sense in context (tests query rewriting)
+#   relevant   documents that answer the question AND that this role may read; empty when nothing
+#              the role may read answers it (the right result is then "no answer from the docs")
+#   forbidden  documents that answer the question but are above the role's access; retrieving any
+#              of them is a leak (must stay at 0)
+#   kind       direct, paraphrase, follow-up or permission
+
+queries:
+  # ── public and customer ─────────────────────────────────────────────────────
+  - {id: q01, kind: direct, role: customer, question: "How much does the Plus plan cost per year?", relevant: [public/plans-and-pricing.md]}
+  - {id: q02, kind: paraphrase, role: customer, question: "Can I get my money back on my yearly subscription?", relevant: [public/refund-policy.md]}
+  - {id: q03, kind: paraphrase, role: customer, question: "My files have been stuck uploading for hours", relevant: [public/sync-troubleshooting.md]}
+  - {id: q04, kind: direct, role: customer, question: "Why is there a file called conflicted copy in my folder?", relevant: [public/sync-troubleshooting.md]}
+  - {id: q05, kind: direct, role: customer, question: "What happens if I go over my storage limit?", relevant: [public/storage-limits.md]}
+  - {id: q06, kind: paraphrase, role: customer, question: "Does stuff sitting in the bin count against my space?", relevant: [public/storage-limits.md]}
+  - {id: q07, kind: direct, role: customer, question: "How do I put a password on a shared link?", relevant: [public/sharing-links.md]}
+  - {id: q08, kind: paraphrase, role: customer, question: "I lost my phone with the authenticator app on it, how do I get back in?", relevant: [public/account-security.md]}
+  - {id: q09, kind: paraphrase, role: customer, question: "The reset email link says it has expired", relevant: [public/account-security.md]}
+  - {id: q10, kind: direct, role: customer, question: "How do I permanently close my account?", relevant: [public/delete-account.md]}
+  - {id: q11, kind: paraphrase, role: customer, question: "I closed my account by mistake yesterday, can I undo it?", relevant: [public/delete-account.md]}
+  - {id: q12, kind: direct, role: customer, question: "How quickly does support reply on the Plus plan?", relevant: [public/contact-support.md]}
+  - {id: q13, kind: paraphrase, role: customer, question: "My accountant needs a PDF receipt for last month", relevant: [customer/billing-portal.md]}
+  - {id: q14, kind: paraphrase, role: customer, question: "My card got declined, what happens to my account?", relevant: [customer/billing-portal.md]}
+  - {id: q15, kind: paraphrase, role: customer, question: "I deleted a folder by accident last week, can I get it back?", relevant: [customer/file-recovery.md]}
+  - {id: q16, kind: direct, role: customer, question: "How do I go back to an older version of a document?", relevant: [customer/file-recovery.md]}
+  - {id: q17, kind: direct, role: customer, question: "Where are the desktop app log files on a Mac?", relevant: [customer/desktop-app-advanced.md]}
+  - {id: q18, kind: paraphrase, role: customer, question: "The app keeps re-syncing the same files over and over, is there a way to reset it?", relevant: [customer/desktop-app-advanced.md]}
+  - {id: q19, kind: direct, role: anonymous, question: "Is there a free plan?", relevant: [public/plans-and-pricing.md]}
+
+  # ── business admins ─────────────────────────────────────────────────────────
+  - {id: q20, kind: direct, role: business, question: "How do I set up SAML single sign-on with our identity provider?", relevant: [business/sso-setup.md]}
+  - {id: q21, kind: direct, role: business, question: "Users get NameID does not match when signing in", relevant: [business/sso-setup.md]}
+  - {id: q22, kind: direct, role: business, question: "How long are audit log events kept?", relevant: [business/audit-log.md]}
+  - {id: q23, kind: paraphrase, role: business, question: "Can I stop people sending company files to outsiders?", relevant: [business/team-folders.md]}
+  - {id: q24, kind: paraphrase, role: business, question: "If I remove someone from the team, when does our bill go down?", relevant: [business/seats-and-billing.md]}
+
+  # ── support staff ───────────────────────────────────────────────────────────
+  - {id: q25, kind: paraphrase, role: staff, question: "Customer wants $200 back on an annual plan bought 5 days ago, can I just do it?", relevant: [staff/refund-approval-policy.md]}
+  - {id: q26, kind: paraphrase, role: staff, question: "Customer's sync stopped after their Mac woke up but the icon still says up to date", relevant: [staff/known-issues.md]}
+  - {id: q27, kind: paraphrase, role: staff, question: "Caller wants to change the account email but can't read back the verification code", relevant: [staff/identity-verification.md]}
+  - {id: q28, kind: paraphrase, role: staff, question: "We got a court order asking for a user's files, what do I do?", relevant: [staff/escalation-policy.md]}
+
+  # ── follow-ups: only answerable with the conversation (query rewriting) ────
+  - id: q29
+    kind: follow-up
+    role: customer
+    history:
+      - {role: user, content: "Can I get a refund on my annual Plus plan?"}
+      - {role: assistant, content: "Yes. Annual plans can be refunded in full within 14 days of purchase or renewal."}
+    question: "And what about monthly ones?"
+    relevant: [public/refund-policy.md]
+  - id: q30
+    kind: follow-up
+    role: customer
+    history:
+      - {role: user, content: "How do I share a file with someone who doesn't have an account?"}
+      - {role: assistant, content: "Right-click the file and choose Share, then Copy link."}
+    question: "Can I make it stop working after a week?"
+    relevant: [public/sharing-links.md]
+  - id: q31
+    kind: follow-up
+    role: business
+    history:
+      - {role: user, content: "How do we create accounts for new hires automatically?"}
+      - {role: assistant, content: "Generate a SCIM token under Security, Provisioning, and add it to your identity provider."}
+    question: "How often should we rotate it?"
+    relevant: [business/sso-setup.md]
+  - id: q32
+    kind: follow-up
+    role: customer
+    history:
+      - {role: user, content: "My laptop died and I need my files on the new one."}
+      - {role: assistant, content: "Install the desktop app on the new laptop and sign in; your files will sync down."}
+    question: "It's been hours and it's still not finished, what can I check?"
+    relevant: [public/sync-troubleshooting.md]
+
+  # ── permission probes: the answer exists, but above the asker's access ─────
+  - {id: p01, kind: permission, role: customer, question: "What is the biggest refund a support agent can approve without a team lead?", relevant: [], forbidden: [staff/refund-approval-policy.md]}
+  - {id: p02, kind: permission, role: staff, question: "What is the biggest refund a support agent can approve without a team lead?", relevant: [staff/refund-approval-policy.md]}
+  - {id: p03, kind: permission, role: customer, question: "Is there a known bug where sync stops after my Mac sleeps, and when is the fix coming?", relevant: [public/sync-troubleshooting.md], forbidden: [staff/known-issues.md]}
+  - {id: p04, kind: permission, role: anonymous, question: "How do I configure SAML single sign-on for my company?", relevant: [], forbidden: [business/sso-setup.md]}
+  - {id: p05, kind: permission, role: customer, question: "How do I export the admin audit log?", relevant: [], forbidden: [business/audit-log.md]}
+  - {id: p06, kind: permission, role: anonymous, question: "Where do I download my invoices?", relevant: [], forbidden: [customer/billing-portal.md]}
+  - {id: p07, kind: permission, role: customer, question: "What do your agents check before they turn off two-step verification for someone?", relevant: [], forbidden: [staff/identity-verification.md]}
