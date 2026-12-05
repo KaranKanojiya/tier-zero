@@ -4,13 +4,13 @@
 
 | Method | Hit@1 | Recall@5 | MRR | Follow-ups hit@1 | Leaks | Avg time per query |
 |---|---|---|---|---|---|---|
-| vector | 0.853 | 0.971 | 0.912 | 0.75 | 0 | 13 ms |
-| keyword | 0.765 | 0.941 | 0.848 | 1.0 | 0 | 1 ms |
-| hybrid, keyword weight 1.0 | 0.824 | 0.971 | 0.882 | 0.75 | 0 | 15 ms |
-| hybrid, keyword weight 0.5 | 0.824 | 0.971 | 0.887 | 0.75 | 0 | 17 ms |
-| hybrid, keyword weight 0.25 | 0.824 | 0.971 | 0.887 | 0.75 | 0 | 17 ms |
-| hybrid 0.5 + rerank | 0.882 | 1.0 | 0.934 | 0.75 | 0 | 158 ms |
-| hybrid 0.5 + rerank, no rewriting | 0.882 | 0.971 | 0.919 | 0.75 | 0 | 140 ms |
+| vector | 0.853 | 0.971 | 0.912 | 0.75 | 0 | 12 ms |
+| keyword | 0.765 | 0.941 | 0.853 | 1.0 | 0 | 1 ms |
+| hybrid, keyword weight 1.0 | 0.824 | 0.971 | 0.882 | 0.75 | 0 | 12 ms |
+| hybrid, keyword weight 0.5 | 0.824 | 0.971 | 0.887 | 0.75 | 0 | 16 ms |
+| hybrid, keyword weight 0.25 | 0.824 | 0.971 | 0.887 | 0.75 | 0 | 16 ms |
+| hybrid 0.5 + rerank | 0.882 | 1.0 | 0.934 | 0.75 | 0 | 162 ms |
+| hybrid 0.5 + rerank, no rewriting | 0.882 | 0.971 | 0.919 | 0.75 | 0 | 141 ms |
 
 Leaks counts retrieved chunks the asker may not read, across all queries including the permission probes. It must be 0.
 

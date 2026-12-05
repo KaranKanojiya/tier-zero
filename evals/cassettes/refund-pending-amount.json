@@ -1,6 +1,6 @@
 {
  "llm": {
-  "edb918adda874322239d1c9042340cc098c2264dbf473bc889598a976237de4e": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{ \\\"intent\\\": \\\"refund\\\", \\\"reason\\\": \\\"The user explicitly requests a refund for a Business plan invoice, indicating they want their money back immediately.\\\" }\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:02.977355Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 834733583, \"load_duration\": 855917, \"prompt_eval_count\": 190, \"prompt_eval_duration\": 88211000, \"eval_count\": 34, \"eval_duration\": 738948000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{ \\\"intent\\\": \\\"refund\\\", \\\"reason\\\": \\\"The user explicitly requests a refund for a Business plan invoice, indicating they want their money back immediately.\\\" }\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:02.977355Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 834733583, \"load_duration\": 855917, \"prompt_eval_count\": 190, \"prompt_eval_duration\": 88211000, \"eval_count\": 34, \"eval_duration\": 738948000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-933d-7194-bfa1-9c1f156764ef-0\", \"usage_metadata\": {\"input_tokens\": 190, \"output_tokens\": 34, \"total_tokens\": 224}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]"
+  "edb918adda874322239d1c9042340cc098c2264dbf473bc889598a976237de4e": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{ \\\"intent\\\": \\\"refund\\\", \\\"reason\\\": \\\"The user explicitly requests a refund for a Business plan invoice, indicating they want their money back immediately.\\\" }\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-05T07:25:16.846693Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 844862250, \"load_duration\": 896167, \"prompt_eval_count\": 190, \"prompt_eval_duration\": 86175000, \"eval_count\": 34, \"eval_duration\": 751663000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{ \\\"intent\\\": \\\"refund\\\", \\\"reason\\\": \\\"The user explicitly requests a refund for a Business plan invoice, indicating they want their money back immediately.\\\" }\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-05T07:25:16.846693Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 844862250, \"load_duration\": 896167, \"prompt_eval_count\": 190, \"prompt_eval_duration\": 86175000, \"eval_count\": 34, \"eval_duration\": 751663000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a24517-c760-72a0-8451-058d3ee23535-0\", \"usage_metadata\": {\"input_tokens\": 190, \"output_tokens\": 34, \"total_tokens\": 224}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]"
  },
  "standalone": {
   "[\"We bought too many seats. Please refund our Business plan invoice.\", []]": [
@@ -29,9 +29,9 @@
      "heading": "Removing seats",
      "audience": "business",
      "text": "Business seats and billing: Removing seats\n\nRemoving a member frees their seat, but the seat count on the bill only goes down at the next renewal. Teams must keep at least **3 seats**.",
-     "score": 0.02446,
+     "score": 0.02459,
      "vector_rank": 1,
-     "keyword_rank": 2,
+     "keyword_rank": 1,
      "rerank_score": -1.505
     },
     {
@@ -41,9 +41,9 @@
      "heading": "Annual plans",
      "audience": "public",
      "text": "Refund policy: Annual plans\n\nAnnual Plus and Business plans can be refunded in full within **14 days** of the purchase or of an automatic renewal. After 14 days, you can cancel to stop the next renewal, but the current year is not refunded.",
-     "score": 0.02407,
+     "score": 0.02394,
      "vector_rank": 3,
-     "keyword_rank": 1,
+     "keyword_rank": 2,
      "rerank_score": -2.601
     },
     {
@@ -63,12 +63,12 @@
  },
  "tools": {
   "[\"list_my_invoices\", {}]": [
-   "[{\"id\":\"INV-1003\",\"customerId\":\"c-carol\",\"date\":\"2026-12-01\",\"amount\":1152.00,\"description\":\"Business, annual, 8 seats\",\"billingPeriod\":\"annual\",\"chargebackOpen\":false}]",
-   "[{\"id\":\"INV-1003\",\"customerId\":\"c-carol\",\"date\":\"2026-12-01\",\"amount\":1152.00,\"description\":\"Business, annual, 8 seats\",\"billingPeriod\":\"annual\",\"chargebackOpen\":false}]",
-   "[{\"id\":\"INV-1003\",\"customerId\":\"c-carol\",\"date\":\"2026-12-01\",\"amount\":1152.00,\"description\":\"Business, annual, 8 seats\",\"billingPeriod\":\"annual\",\"chargebackOpen\":false}]"
+   "[{\"id\":\"INV-1003\",\"customerId\":\"c-carol\",\"date\":\"2026-12-02\",\"amount\":1152.00,\"description\":\"Business, annual, 8 seats\",\"billingPeriod\":\"annual\",\"chargebackOpen\":false}]",
+   "[{\"id\":\"INV-1003\",\"customerId\":\"c-carol\",\"date\":\"2026-12-02\",\"amount\":1152.00,\"description\":\"Business, annual, 8 seats\",\"billingPeriod\":\"annual\",\"chargebackOpen\":false}]",
+   "[{\"id\":\"INV-1003\",\"customerId\":\"c-carol\",\"date\":\"2026-12-02\",\"amount\":1152.00,\"description\":\"Business, annual, 8 seats\",\"billingPeriod\":\"annual\",\"chargebackOpen\":false}]"
   ],
   "[\"request_refund\", {\"invoice_id\": \"INV-1003\", \"reason\": \"We bought too many seats. Please refund our Business plan invoice.\"}]": [
-   "{\"id\":\"RF-501\",\"invoiceId\":\"INV-1003\",\"amount\":1152.00,\"status\":\"pending_approval\",\"note\":\"a team lead needs to approve it because the amount is above what we can refund automatically\",\"requestedAt\":\"2026-12-04T21:33:03.146288Z\",\"decidedAt\":null}"
+   "{\"id\":\"RF-501\",\"invoiceId\":\"INV-1003\",\"amount\":1152.00,\"status\":\"pending_approval\",\"note\":\"a team lead needs to approve it because the amount is above what we can refund automatically\",\"requestedAt\":\"2026-12-05T07:25:17.127880Z\",\"decidedAt\":null}"
   ]
  },
  "tool_specs": {
@@ -204,6 +204,6 @@
   "signed_in": true
  },
  "live": {
-  "seconds": 1.2
+  "seconds": 1.3
  }
 }

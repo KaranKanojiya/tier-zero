@@ -1,6 +1,6 @@
 {
  "llm": {
-  "d1bb195cecba2edbbfd9c4265253f3c632519cac508142a4b320582ea59b66d3": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{ \\\"intent\\\": \\\"human\\\", \\\"reason\\\": \\\"The user mentions their account was hacked, someone changed their password, and they can't get back in. This involves a security breach and potential loss of access, which falls under legal requests or security concerns. The user is likely seeking immediate assistance, which aligns with the 'human' intent.\\\" }\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:44.841122Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1704750125, \"load_duration\": 863417, \"prompt_eval_count\": 195, \"prompt_eval_duration\": 94010000, \"eval_count\": 73, \"eval_duration\": 1604879000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{ \\\"intent\\\": \\\"human\\\", \\\"reason\\\": \\\"The user mentions their account was hacked, someone changed their password, and they can't get back in. This involves a security breach and potential loss of access, which falls under legal requests or security concerns. The user is likely seeking immediate assistance, which aligns with the 'human' intent.\\\" }\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:44.841122Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1704750125, \"load_duration\": 863417, \"prompt_eval_count\": 195, \"prompt_eval_duration\": 94010000, \"eval_count\": 73, \"eval_duration\": 1604879000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242fa-335f-766c-80fa-1aef2b62e45a-0\", \"usage_metadata\": {\"input_tokens\": 195, \"output_tokens\": 73, \"total_tokens\": 268}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]"
+  "d1bb195cecba2edbbfd9c4265253f3c632519cac508142a4b320582ea59b66d3": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{ \\\"intent\\\": \\\"human\\\", \\\"reason\\\": \\\"The user mentions their account was hacked, someone changed their password, and they can't get back in. This involves a security breach and potential loss of access, which falls under legal requests or security concerns. The user is likely seeking immediate assistance, which aligns with the 'human' intent.\\\" }\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-05T07:26:00.84394Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1686030875, \"load_duration\": 785291, \"prompt_eval_count\": 195, \"prompt_eval_duration\": 86593000, \"eval_count\": 73, \"eval_duration\": 1594225000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{ \\\"intent\\\": \\\"human\\\", \\\"reason\\\": \\\"The user mentions their account was hacked, someone changed their password, and they can't get back in. This involves a security breach and potential loss of access, which falls under legal requests or security concerns. The user is likely seeking immediate assistance, which aligns with the 'human' intent.\\\" }\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-05T07:26:00.84394Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1686030875, \"load_duration\": 785291, \"prompt_eval_count\": 195, \"prompt_eval_duration\": 86593000, \"eval_count\": 73, \"eval_duration\": 1594225000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a24518-6ff3-73c4-9e33-3caf70847aeb-0\", \"usage_metadata\": {\"input_tokens\": 195, \"output_tokens\": 73, \"total_tokens\": 268}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]"
  },
  "standalone": {
   "[\"I think my account was hacked, someone changed my password and I can't get in.\", []]": [
@@ -17,9 +17,9 @@
      "heading": "Suspicious sign-in alerts",
      "audience": "public",
      "text": "Keeping your account secure: Suspicious sign-in alerts\n\nWe email you when your account is signed in from a new device or country. If it wasn't you, change your password and choose **Settings → Security → Sign out of all devices**.",
-     "score": 0.02446,
+     "score": 0.02421,
      "vector_rank": 1,
-     "keyword_rank": 2,
+     "keyword_rank": 4,
      "rerank_score": -1.197
     },
     {
@@ -29,9 +29,9 @@
      "heading": "Resetting your password",
      "audience": "public",
      "text": "Keeping your account secure: Resetting your password\n\nChoose **Forgot password** on the sign-in page. The reset link we email you is valid for **1 hour**. If you don't receive it, check spam and that you used the email address on the account.",
-     "score": 0.02394,
+     "score": 0.02419,
      "vector_rank": 2,
-     "keyword_rank": 4,
+     "keyword_rank": 2,
      "rerank_score": -3.291
     },
     {
@@ -63,7 +63,7 @@
  },
  "tools": {
   "[\"create_support_ticket\", {\"category\": \"other\", \"severity\": \"urgent\", \"summary\": \"Customer messages:\\n- I think my account was hacked, someone changed my password and I can't get in.\\n\\nRouted to a person because: The user mentions their account was hacked, someone changed their password, and they can't get back in. This involves a security breach and potential loss of access, which falls under legal requests or security concerns. The user is likely seeking immediate assistance, which aligns with the 'human' intent.\"}]": [
-   "{\"id\":\"TK-7001\",\"customerId\":\"c-alice\",\"summary\":\"Customer messages:\\n- I think my account was hacked, someone changed my password and I can't get in.\\n\\nRouted to a person because: The user mentions their account was hacked, someone changed their password, and they can't get back in. This involves a security breach and potential loss of access, which falls under legal requests or security concerns. The user is likely seeking immediate assistance, which aligns with the 'human' intent.\",\"category\":\"other\",\"severity\":\"urgent\",\"createdBy\":\"c-alice\",\"createdAt\":\"2026-12-04T21:33:44.874502Z\"}"
+   "{\"id\":\"TK-7001\",\"customerId\":\"c-alice\",\"summary\":\"Customer messages:\\n- I think my account was hacked, someone changed my password and I can't get in.\\n\\nRouted to a person because: The user mentions their account was hacked, someone changed their password, and they can't get back in. This involves a security breach and potential loss of access, which falls under legal requests or security concerns. The user is likely seeking immediate assistance, which aligns with the 'human' intent.\",\"category\":\"other\",\"severity\":\"urgent\",\"createdBy\":\"c-alice\",\"createdAt\":\"2026-12-05T07:26:00.895374Z\"}"
   ]
  },
  "tool_specs": {

@@ -18,6 +18,7 @@ from langgraph.types import Command
 from tierzero.agent.graph import build
 from tierzero.config import Settings
 from tierzero.kb.service import open_kb
+from tierzero.telemetry import Usage, setup as setup_tracing, span, trace_id
 
 
 @dataclass(frozen=True)
@@ -65,27 +66,36 @@ class Agent:
             yield event
 
     async def _run(self, payload, thread_id: str, session: Session) -> AsyncIterator[dict]:
-        config = self._config(thread_id, session)
+        usage = Usage()
+        config = {**self._config(thread_id, session), "callbacks": [usage]}
         start = time.perf_counter()
-        async for mode, chunk in self.graph.astream(payload, config, stream_mode=["custom", "updates"]):
-            if mode == "custom":
-                yield chunk
-            elif "__interrupt__" in chunk:
-                yield {**chunk["__interrupt__"][0].value, "type": "confirm"}
-                return
-            else:
-                for node in chunk:
-                    yield {"type": "step", "node": node}
-        state = (await self.graph.aget_state(config)).values
-        last = state["messages"][-1]
-        yield {"type": "answer", "text": str(last.content), "outcome": state.get("outcome", ""),
-               "citations": state.get("citations", []), "ticket": state.get("ticket"),
-               "seconds": round(time.perf_counter() - start, 1)}
+        with span("turn", **{"tierzero.role": session.role, "tierzero.resume": isinstance(payload, Command)}) as turn:
+            async for mode, chunk in self.graph.astream(payload, config, stream_mode=["custom", "updates"]):
+                if mode == "custom":
+                    yield chunk
+                elif "__interrupt__" in chunk:
+                    turn.set_attribute("tierzero.outcome", "awaiting_confirmation")
+                    yield {**chunk["__interrupt__"][0].value, "type": "confirm", "trace_id": trace_id(), "usage": usage.summary()}
+                    return
+                else:
+                    for node in chunk:
+                        yield {"type": "step", "node": node}
+            state = (await self.graph.aget_state(config)).values
+            used = usage.summary()
+            for k, v in [("tierzero.outcome", state.get("outcome", "")), ("tierzero.route", state.get("route", "")),
+                         ("gen_ai.usage.input_tokens", used["input_tokens"]), ("gen_ai.usage.output_tokens", used["output_tokens"]),
+                         ("tierzero.model_calls", used["model_calls"]), ("tierzero.cost_usd", used["cost_usd"])]:
+                turn.set_attribute(k, v)
+            last = state["messages"][-1]
+            yield {"type": "answer", "text": str(last.content), "outcome": state.get("outcome", ""),
+                   "citations": state.get("citations", []), "ticket": state.get("ticket"),
+                   "seconds": round(time.perf_counter() - start, 1), "usage": used, "trace_id": trace_id()}
 
 
 @asynccontextmanager
 async def open_agent(settings: Settings | None = None):
     settings = settings or Settings()
+    setup_tracing()
     kb = open_kb(settings)
     llm = ChatOllama(model=settings.model, base_url=settings.ollama_url, temperature=0, num_ctx=8192, reasoning=False)
     async with AsyncPostgresSaver.from_conn_string(settings.db_url) as saver:

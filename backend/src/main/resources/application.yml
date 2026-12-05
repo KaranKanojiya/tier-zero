@@ -21,6 +21,28 @@ management:
     web:
       exposure:
         include: health
+  observations:
+    enable:
+      # one span per security filter is noise; keep the request and handler spans
+      spring.security: false
+  tracing:
+    # Spans continue the agent's trace (traceparent header on each MCP request). On only when asked.
+    export:
+      enabled: ${TZ_TRACING:false}
+    sampling:
+      probability: 1.0
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: ${TZ_OTLP_ENDPOINT:http://localhost:4318}/v1/traces
+  otlp:
+    logging:
+      export:
+        enabled: false
+    metrics:
+      export:
+        enabled: false
 
 tierzero:
   # HS256 signing key for access tokens, at least 32 bytes. `make backend` creates a random one in .env.

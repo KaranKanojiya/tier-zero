@@ -49,7 +49,7 @@ def test_missing_front_matter_is_refused():
 
 def test_real_knowledge_base_loads_with_valid_audiences_matching_its_folder():
     chunks = docs.load(Settings().knowledge_dir)
-    assert len({c.source for c in chunks}) == 19
+    assert len({c.source for c in chunks}) == 20
     for c in chunks:
         assert c.audience in AUDIENCES
         assert c.source.split("/")[0] == c.audience, f"{c.source} is in the wrong folder for audience {c.audience}"

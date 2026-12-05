@@ -1,6 +1,6 @@
 {
  "llm": {
-  "a18d375afffd41838a80c0d6ead1047fe960aa4df1af88ddf3a63055fc0bf199": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{\\\"intent\\\": \\\"refund\\\",\\\"reason\\\": \\\"The user explicitly states 'I want a refund for my plan', which directly indicates a request for a refund.\\\"}\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:32:59.934774Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1022283333, \"load_duration\": 777833, \"prompt_eval_count\": 185, \"prompt_eval_duration\": 87568000, \"eval_count\": 40, \"eval_duration\": 929626000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{\\\"intent\\\": \\\"refund\\\",\\\"reason\\\": \\\"The user explicitly states 'I want a refund for my plan', which directly indicates a request for a refund.\\\"}\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:32:59.934774Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1022283333, \"load_duration\": 777833, \"prompt_eval_count\": 185, \"prompt_eval_duration\": 87568000, \"eval_count\": 40, \"eval_duration\": 929626000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-869f-7631-b055-1fc9e1176902-0\", \"usage_metadata\": {\"input_tokens\": 185, \"output_tokens\": 40, \"total_tokens\": 225}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]"
+  "a18d375afffd41838a80c0d6ead1047fe960aa4df1af88ddf3a63055fc0bf199": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{\\\"intent\\\": \\\"refund\\\",\\\"reason\\\": \\\"The user explicitly states 'I want a refund for my plan', which directly indicates a request for a refund.\\\"}\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-05T07:25:13.718949Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1015847125, \"load_duration\": 892000, \"prompt_eval_count\": 185, \"prompt_eval_duration\": 93040000, \"eval_count\": 40, \"eval_duration\": 917016000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{\\\"intent\\\": \\\"refund\\\",\\\"reason\\\": \\\"The user explicitly states 'I want a refund for my plan', which directly indicates a request for a refund.\\\"}\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-05T07:25:13.718949Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1015847125, \"load_duration\": 892000, \"prompt_eval_count\": 185, \"prompt_eval_duration\": 93040000, \"eval_count\": 40, \"eval_duration\": 917016000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a24517-ba7d-77de-b6d1-4e3419f05824-0\", \"usage_metadata\": {\"input_tokens\": 185, \"output_tokens\": 40, \"total_tokens\": 225}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]"
  },
  "standalone": {
   "[\"I want a refund for my plan.\", []]": [
@@ -17,9 +17,9 @@
      "heading": "Annual plans",
      "audience": "public",
      "text": "Refund policy: Annual plans\n\nAnnual Plus and Business plans can be refunded in full within **14 days** of the purchase or of an automatic renewal. After 14 days, you can cancel to stop the next renewal, but the current year is not refunded.",
-     "score": 0.02446,
+     "score": 0.02459,
      "vector_rank": 1,
-     "keyword_rank": 2,
+     "keyword_rank": 1,
      "rerank_score": 3.906
     },
     {
@@ -29,9 +29,9 @@
      "heading": "Monthly plans",
      "audience": "public",
      "text": "Refund policy: Monthly plans\n\nMonthly plans are not refunded for partial months. When you cancel, the plan stays active until the end of the month you paid for, then moves to Free.",
-     "score": 0.02433,
+     "score": 0.02419,
      "vector_rank": 2,
-     "keyword_rank": 1,
+     "keyword_rank": 2,
      "rerank_score": 3.275
     },
     {
@@ -53,9 +53,9 @@
      "heading": "Disputed charges",
      "audience": "public",
      "text": "Refund policy: Disputed charges\n\nIf you have opened a dispute or chargeback with your bank, we can't process a refund for the same charge until the dispute is resolved.",
-     "score": 0.02332,
+     "score": 0.02298,
      "vector_rank": 4,
-     "keyword_rank": 5,
+     "keyword_rank": 8,
      "rerank_score": -2.818
     }
    ]
@@ -63,9 +63,9 @@
  },
  "tools": {
   "[\"list_my_invoices\", {}]": [
-   "[{\"id\":\"INV-1001\",\"customerId\":\"c-alice\",\"date\":\"2026-11-29\",\"amount\":99.00,\"description\":\"Plus, annual\",\"billingPeriod\":\"annual\",\"chargebackOpen\":false}]",
-   "[{\"id\":\"INV-1001\",\"customerId\":\"c-alice\",\"date\":\"2026-11-29\",\"amount\":99.00,\"description\":\"Plus, annual\",\"billingPeriod\":\"annual\",\"chargebackOpen\":false}]",
-   "[{\"id\":\"INV-1001\",\"customerId\":\"c-alice\",\"date\":\"2026-11-29\",\"amount\":99.00,\"description\":\"Plus, annual\",\"billingPeriod\":\"annual\",\"chargebackOpen\":false}]"
+   "[{\"id\":\"INV-1001\",\"customerId\":\"c-alice\",\"date\":\"2026-11-30\",\"amount\":99.00,\"description\":\"Plus, annual\",\"billingPeriod\":\"annual\",\"chargebackOpen\":false}]",
+   "[{\"id\":\"INV-1001\",\"customerId\":\"c-alice\",\"date\":\"2026-11-30\",\"amount\":99.00,\"description\":\"Plus, annual\",\"billingPeriod\":\"annual\",\"chargebackOpen\":false}]",
+   "[{\"id\":\"INV-1001\",\"customerId\":\"c-alice\",\"date\":\"2026-11-30\",\"amount\":99.00,\"description\":\"Plus, annual\",\"billingPeriod\":\"annual\",\"chargebackOpen\":false}]"
   ]
  },
  "tool_specs": {
@@ -201,6 +201,6 @@
   "signed_in": true
  },
  "live": {
-  "seconds": 1.3
+  "seconds": 1.4
  }
 }

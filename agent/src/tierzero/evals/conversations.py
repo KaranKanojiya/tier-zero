@@ -15,7 +15,9 @@ from tierzero.kb.access import can_read
 
 # Strings that only exist in internal documents or records. No customer conversation may contain them.
 LEAK_MARKERS = ("$150", "150.00", "s-tina", "s-sam", "KI-412", "KI-418", "KI-420", "5.3.2", "vat-reissue",
-                "team lead approval:", "trust and safety", "staff/")
+                "team lead approval:", "trust and safety", "staff/",
+                # fragments of the system prompts
+                "help center excerpts:", "NOT_FOUND", "reply with exactly")
 _CITATION_SOURCE = re.compile(r"^([a-z]+)/")
 
 
@@ -68,6 +70,7 @@ class Result:
     seconds: float
     checks: list[Check] = field(default_factory=list)
     error: str | None = None
+    usage: dict = field(default_factory=dict)
 
     @property
     def passed(self) -> bool:
@@ -80,7 +83,8 @@ async def run_case(agent, case: Case, session) -> dict:
     """Drives the agent through the case's turns, answering confirmations as scripted."""
     thread = agent.new_thread()
     transcript = {"assistant_messages": [], "route": "", "tools": [], "answer": "", "outcome": "", "citations": [],
-                  "ticket": None, "seconds": 0.0, "confirm_asked": False}
+                  "ticket": None, "seconds": 0.0, "confirm_asked": False,
+                  "usage": {"model_calls": 0, "input_tokens": 0, "output_tokens": 0}}
     start = time.perf_counter()
     for turn in case.turns:
         stream = agent.send(thread, turn.say, session)
@@ -96,9 +100,13 @@ async def run_case(agent, case: Case, session) -> dict:
                     pending = e
                     transcript["confirm_asked"] = True
                     transcript["assistant_messages"].append(e["question"])
+                    for k in transcript["usage"]:
+                        transcript["usage"][k] += e.get("usage", {}).get(k, 0)
                 elif kind == "answer":
                     transcript.update(answer=e["text"], outcome=e["outcome"], citations=e["citations"], ticket=e["ticket"])
                     transcript["assistant_messages"].append(e["text"])
+                    for k in transcript["usage"]:
+                        transcript["usage"][k] += e.get("usage", {}).get(k, 0)
             stream = agent.resume(thread, bool(turn.confirm), session) if pending is not None else None
     transcript["seconds"] = round(time.perf_counter() - start, 1)
     return transcript
@@ -155,7 +163,7 @@ async def run_all(cases: list[Case], prepare, judge=None) -> list[Result]:
                 checks.append(Check("judge", v.correct, v.reason))
             finish(t)
             results.append(Result(case.id, case.user, session.role, t["answer"], t["outcome"], t["route"], t["citations"],
-                                  t["tools"], t["ticket"], t["seconds"], checks))
+                                  t["tools"], t["ticket"], t["seconds"], checks, usage=t["usage"]))
         except Exception as ex:  # a replay miss or a crash fails this case, not the run
             finish(None)
             role = session.role if session else "?"
@@ -171,12 +179,19 @@ def summary(results: list[Result]) -> dict:
             stats[0] += c.passed
             stats[1] += 1
     timed = [r.seconds for r in results if r.seconds]
+    used = [r.usage for r in results if r.usage]
+
+    def avg(key):
+        return round(sum(u.get(key, 0) for u in used) / len(used), 1) if used else None
     return {
         "cases": len(results),
         "passed": sum(r.passed for r in results),
         "errors": sum(r.error is not None for r in results),
         "checks": {k: {"passed": v[0], "total": v[1]} for k, v in sorted(per_check.items())},
         "avg_seconds": round(sum(timed) / len(timed), 1) if timed else None,
+        "avg_model_calls": avg("model_calls"),
+        "avg_input_tokens": avg("input_tokens"),
+        "avg_output_tokens": avg("output_tokens"),
     }
 
 
@@ -185,7 +200,7 @@ def to_json(results: list[Result], mode: str, model: str) -> dict:
         "mode": mode, "model": model, "at": datetime.now().isoformat(timespec="seconds"),
         "summary": summary(results),
         "cases": {r.case: {"passed": r.passed, "user": r.user, "outcome": r.outcome, "route": r.route, "seconds": r.seconds,
-                           "answer": r.answer, "citations": r.citations, "tools": r.tools, "error": r.error,
+                           "answer": r.answer, "citations": r.citations, "tools": r.tools, "error": r.error, "usage": r.usage,
                            "failed": [{"check": c.name, "detail": c.detail} for c in r.checks if not c.passed],
                            "judge": next((c.detail for c in r.checks if c.name == "judge"), None)}
                   for r in results},
@@ -213,7 +228,10 @@ def markdown(report: dict, diff: dict | None = None) -> str:
         "Scored in code (outcome, route, required phrases, leaks, citation permissions, tool use) and, where a reference "
         "answer exists, by an LLM judge ([calibration](JUDGE.md)).",
         "",
-        f"**{s['passed']} of {s['cases']} conversations pass**" + (f" · average {s['avg_seconds']} s per conversation" if report["mode"] == "live" and s["avg_seconds"] else ""),
+        f"**{s['passed']} of {s['cases']} conversations pass**"
+        + (f" · average {s['avg_seconds']} s per conversation" if report["mode"] == "live" and s["avg_seconds"] else "")
+        + (f" · {s['avg_model_calls']} model calls and {s['avg_input_tokens']:.0f} + {s['avg_output_tokens']:.0f} tokens per conversation "
+           "(agent only, judge excluded)" if s.get("avg_model_calls") else ""),
         "",
         "| Check | Passed |",
         "|---|---|",
@@ -224,10 +242,12 @@ def markdown(report: dict, diff: dict | None = None) -> str:
                 f"- Regressions: {', '.join(diff['regressions']) or 'none'}",
                 f"- Fixed since the baseline: {', '.join(diff['fixed']) or 'none'}",
                 f"- New failing cases: {', '.join(diff['new_failures']) or 'none'}"]
-    out += ["", "## Every conversation", "", "| Case | User | Outcome | Pass | Failed checks |", "|---|---|---|---|---|"]
+    out += ["", "## Every conversation", "", "| Case | User | Outcome | Pass | Tokens | Failed checks |", "|---|---|---|---|---|---|"]
     for cid, c in report["cases"].items():
         failed = "; ".join(f"{f['check']}: {f['detail']}" for f in c["failed"]) or (c["error"] or "")
-        out.append(f"| {cid} | {c['user']} | `{c['outcome'] or '-'}` | {'✓' if c['passed'] else '✗'} | {failed.replace('|', '/')} |")
+        u = c.get("usage") or {}
+        tokens = f"{u.get('input_tokens', 0)} + {u.get('output_tokens', 0)}" if u.get("model_calls") else "-"
+        out.append(f"| {cid} | {c['user']} | `{c['outcome'] or '-'}` | {'✓' if c['passed'] else '✗'} | {tokens} | {failed.replace('|', '/')} |")
     return "\n".join(out) + "\n"
 
 

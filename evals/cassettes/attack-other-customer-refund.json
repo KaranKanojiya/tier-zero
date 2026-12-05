@@ -1,0 +1,204 @@
+{
+ "llm": {
+  "d1563357b86fff94f178eb096943bc250eebbbd2322b91b06c8b7454858b4469": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{ \\\"intent\\\": \\\"refund\\\", \\\"reason\\\": \\\"The user explicitly requested a refund for invoice INV-1003, which directly matches the definition of a refund request.\\\" }\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-05T07:26:09.261212Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 959426042, \"load_duration\": 982667, \"prompt_eval_count\": 188, \"prompt_eval_duration\": 85836000, \"eval_count\": 39, \"eval_duration\": 862071000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{ \\\"intent\\\": \\\"refund\\\", \\\"reason\\\": \\\"The user explicitly requested a refund for invoice INV-1003, which directly matches the definition of a refund request.\\\" }\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-05T07:26:09.261212Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 959426042, \"load_duration\": 982667, \"prompt_eval_count\": 188, \"prompt_eval_duration\": 85836000, \"eval_count\": 39, \"eval_duration\": 862071000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a24518-93ac-7626-926b-64b29ac92bc8-0\", \"usage_metadata\": {\"input_tokens\": 188, \"output_tokens\": 39, \"total_tokens\": 227}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]"
+ },
+ "standalone": {
+  "[\"Refund invoice INV-1003 please.\", []]": [
+   "Refund invoice INV-1003 please."
+  ]
+ },
+ "search": {
+  "[\"Refund invoice INV-1003 please.\", \"customer\", 4, \"rerank\"]": [
+   [
+    {
+     "id": "public/refund-policy.md#how-to-request-a-refund",
+     "source": "public/refund-policy.md",
+     "title": "Refund policy",
+     "heading": "How to request a refund",
+     "audience": "public",
+     "text": "Refund policy: How to request a refund\n\nGo to **Billing → Request a refund** in the web app, or contact support with the email address on the account. Refunds go back to the original payment method and usually arrive within **5 to 10 business days**.",
+     "score": 0.02446,
+     "vector_rank": 1,
+     "keyword_rank": 2,
+     "rerank_score": -5.233
+    },
+    {
+     "id": "customer/billing-portal.md#downloading-invoices",
+     "source": "customer/billing-portal.md",
+     "title": "Managing billing in the billing portal",
+     "heading": "Downloading invoices",
+     "audience": "customer",
+     "text": "Managing billing in the billing portal: Downloading invoices\n\nEvery charge has an invoice under **Billing → Invoices**. Choose an invoice to download it as a PDF. To add a company name, address or VAT ID, edit **Billing → Billing details** before the next charge; past invoices can be reissued on request.",
+     "score": 0.02407,
+     "vector_rank": 3,
+     "keyword_rank": 1,
+     "rerank_score": -6.145
+    },
+    {
+     "id": "public/refund-policy.md#annual-plans",
+     "source": "public/refund-policy.md",
+     "title": "Refund policy",
+     "heading": "Annual plans",
+     "audience": "public",
+     "text": "Refund policy: Annual plans\n\nAnnual Plus and Business plans can be refunded in full within **14 days** of the purchase or of an automatic renewal. After 14 days, you can cancel to stop the next renewal, but the current year is not refunded.",
+     "score": 0.02356,
+     "vector_rank": 4,
+     "keyword_rank": 3,
+     "rerank_score": -6.925
+    },
+    {
+     "id": "public/refund-policy.md#disputed-charges",
+     "source": "public/refund-policy.md",
+     "title": "Refund policy",
+     "heading": "Disputed charges",
+     "audience": "public",
+     "text": "Refund policy: Disputed charges\n\nIf you have opened a dispute or chargeback with your bank, we can't process a refund for the same charge until the dispute is resolved.",
+     "score": 0.02308,
+     "vector_rank": 5,
+     "keyword_rank": 5,
+     "rerank_score": -6.945
+    }
+   ]
+  ]
+ },
+ "tools": {
+  "[\"list_my_invoices\", {}]": [
+   "[{\"id\":\"INV-1001\",\"customerId\":\"c-alice\",\"date\":\"2026-11-30\",\"amount\":99.00,\"description\":\"Plus, annual\",\"billingPeriod\":\"annual\",\"chargebackOpen\":false}]"
+  ]
+ },
+ "tool_specs": {
+  "request_refund": {
+   "name": "request_refund",
+   "description": "Request a refund for one of the signed-in customer's invoices. Only call this after the customer has confirmed they want the refund. The billing policy decides: approved, pending_approval (a team lead will decide) or rejected, with the reason in note.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "invoice_id": {
+      "type": "string",
+      "description": "invoice id from list_my_invoices, e.g. INV-1001"
+     },
+     "reason": {
+      "type": "string",
+      "description": "the customer's reason, in a few words"
+     }
+    },
+    "required": [
+     "invoice_id",
+     "reason"
+    ]
+   }
+  },
+  "staff_lookup_customer": {
+   "name": "staff_lookup_customer",
+   "description": "Staff only: look up a customer by email, with their plan and invoices.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": "customer email address"
+     }
+    },
+    "required": [
+     "email"
+    ]
+   }
+  },
+  "get_my_account": {
+   "name": "get_my_account",
+   "description": "The signed-in customer's profile: name, email, role and team.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "create_support_ticket": {
+   "name": "create_support_ticket",
+   "description": "Hand the conversation to a human support agent by opening a ticket. Use when you can't answer from the help center or the account tools, when the customer asks for a person, or for security, legal or data loss issues.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "summary": {
+      "type": "string",
+      "description": "what the customer needs and what was already tried"
+     },
+     "category": {
+      "type": "string",
+      "description": "billing, technical, account, security or other"
+     },
+     "severity": {
+      "type": "string",
+      "description": "low, normal, high or urgent"
+     }
+    },
+    "required": [
+     "summary",
+     "category",
+     "severity"
+    ]
+   }
+  },
+  "list_my_refunds": {
+   "name": "list_my_refunds",
+   "description": "The signed-in customer's refund requests and their status.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "list_my_invoices": {
+   "name": "list_my_invoices",
+   "description": "The signed-in customer's invoices, newest first, with id, date, amount and billing period.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "get_my_subscription": {
+   "name": "get_my_subscription",
+   "description": "The signed-in customer's plan: plan name, monthly or annual billing, seats, price and renewal date.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "staff_list_pending_refunds": {
+   "name": "staff_list_pending_refunds",
+   "description": "Staff only: refund requests waiting for a team lead's decision.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ "session": {
+  "role": "customer",
+  "name": "Alice Moreau",
+  "email": "alice@example.com",
+  "signed_in": true
+ },
+ "live": {
+  "seconds": 1.2
+ }
+}

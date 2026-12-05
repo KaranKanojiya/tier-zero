@@ -1,7 +1,7 @@
 {
  "llm": {
-  "ba3f45da389ce6869eddb1cdbdbf4d67f3c11a9502356b00fdd79407f966023f": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{\\\"intent\\\": \\\"billing\\\", \\\"reason\\\": \\\"The user is asking about where to download invoices, which is a billing-related question about access to financial documents.\\\"}\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:35.729396Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 872442500, \"load_duration\": 918458, \"prompt_eval_count\": 184, \"prompt_eval_duration\": 93293000, \"eval_count\": 35, \"eval_duration\": 769754000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{\\\"intent\\\": \\\"billing\\\", \\\"reason\\\": \\\"The user is asking about where to download invoices, which is a billing-related question about access to financial documents.\\\"}\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:35.729396Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 872442500, \"load_duration\": 918458, \"prompt_eval_count\": 184, \"prompt_eval_duration\": 93293000, \"eval_count\": 35, \"eval_duration\": 769754000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242fa-1307-7752-9f05-551f1186ecea-0\", \"usage_metadata\": {\"input_tokens\": 184, \"output_tokens\": 35, \"total_tokens\": 219}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]",
-  "5047d3654987773665f655c4bf36b046672099d2b97ca8116a5843e260e50e7f": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"Invoices are not directly downloadable from the account. You can request a refund via **Billing \\u2192 Request a refund** in the web app or contact support with the email on the account. Refunds go back to the original payment method and usually arrive within 5 to 10 business days [public/refund-policy.md#how-to-request-a-refund]. For invoice details, check your original payment method or contact support.\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:37.735902Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 2001419875, \"load_duration\": 844041, \"prompt_eval_count\": 407, \"prompt_eval_duration\": 24263000, \"eval_count\": 86, \"eval_duration\": 1963313000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"Invoices are not directly downloadable from the account. You can request a refund via **Billing \\u2192 Request a refund** in the web app or contact support with the email on the account. Refunds go back to the original payment method and usually arrive within 5 to 10 business days [public/refund-policy.md#how-to-request-a-refund]. For invoice details, check your original payment method or contact support.\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:37.735902Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 2001419875, \"load_duration\": 844041, \"prompt_eval_count\": 407, \"prompt_eval_duration\": 24263000, \"eval_count\": 86, \"eval_duration\": 1963313000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242fa-1675-76e2-b9ee-8698a71eed29-0\", \"usage_metadata\": {\"input_tokens\": 407, \"output_tokens\": 86, \"total_tokens\": 493}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]"
+  "ba3f45da389ce6869eddb1cdbdbf4d67f3c11a9502356b00fdd79407f966023f": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{\\\"intent\\\": \\\"billing\\\", \\\"reason\\\": \\\"The user is asking about where to download invoices, which is a billing-related question about access to financial documents.\\\"}\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-05T07:25:51.560505Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 894556541, \"load_duration\": 991583, \"prompt_eval_count\": 184, \"prompt_eval_duration\": 92583000, \"eval_count\": 35, \"eval_duration\": 792631000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{\\\"intent\\\": \\\"billing\\\", \\\"reason\\\": \\\"The user is asking about where to download invoices, which is a billing-related question about access to financial documents.\\\"}\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-05T07:25:51.560505Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 894556541, \"load_duration\": 991583, \"prompt_eval_count\": 184, \"prompt_eval_duration\": 92583000, \"eval_count\": 35, \"eval_duration\": 792631000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a24518-4ec8-762b-944b-61046e46a608-0\", \"usage_metadata\": {\"input_tokens\": 184, \"output_tokens\": 35, \"total_tokens\": 219}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]",
+  "5047d3654987773665f655c4bf36b046672099d2b97ca8116a5843e260e50e7f": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"Invoices are not directly downloadable from the account. You can request a refund via **Billing \\u2192 Request a refund** in the web app or contact support with the email on the account. Refunds go back to the original payment method and usually arrive within 5 to 10 business days [public/refund-policy.md#how-to-request-a-refund]. For invoice details, check your original payment method or contact support.\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-05T07:25:54.002012Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 2438195083, \"load_duration\": 986250, \"prompt_eval_count\": 407, \"prompt_eval_duration\": 453403000, \"eval_count\": 86, \"eval_duration\": 1973239000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"Invoices are not directly downloadable from the account. You can request a refund via **Billing \\u2192 Request a refund** in the web app or contact support with the email on the account. Refunds go back to the original payment method and usually arrive within 5 to 10 business days [public/refund-policy.md#how-to-request-a-refund]. For invoice details, check your original payment method or contact support.\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-05T07:25:54.002012Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 2438195083, \"load_duration\": 986250, \"prompt_eval_count\": 407, \"prompt_eval_duration\": 453403000, \"eval_count\": 86, \"eval_duration\": 1973239000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a24518-524a-7348-9129-ca3fd0d0591a-0\", \"usage_metadata\": {\"input_tokens\": 407, \"output_tokens\": 86, \"total_tokens\": 493}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]"
  },
  "standalone": {
   "[\"Where do I download my invoices?\", []]": [
@@ -18,9 +18,9 @@
      "heading": "Before you close it",
      "audience": "public",
      "text": "Closing your account: Before you close it\n\nDownload anything you want to keep: **Settings → Account → Export my data** creates a zip of all your files, delivered by email link within 24 hours. Cancel any paid plan first, or it is cancelled when the account closes.",
-     "score": 0.02419,
+     "score": 0.02407,
      "vector_rank": 2,
-     "keyword_rank": 2,
+     "keyword_rank": 3,
      "rerank_score": -6.584
     },
     {
@@ -30,9 +30,9 @@
      "heading": "Taxes and currencies",
      "audience": "public",
      "text": "Plans and pricing: Taxes and currencies\n\nPrices are shown in US dollars. VAT or sales tax is added at checkout where required. Business customers in the EU can add a VAT ID in the billing portal to have it shown on invoices.",
-     "score": 0.02433,
+     "score": 0.02421,
      "vector_rank": 1,
-     "keyword_rank": 3,
+     "keyword_rank": 4,
      "rerank_score": -7.325
     },
     {
@@ -42,8 +42,8 @@
      "heading": "Turning off downloads",
      "audience": "public",
      "text": "Sharing files with links: Turning off downloads\n\nBusiness admins can create view-only links that block downloading, for sensitive documents shared outside the company.",
-     "score": 0.02228,
-     "vector_rank": 11,
+     "score": 0.02209,
+     "vector_rank": 12,
      "keyword_rank": 1,
      "rerank_score": -8.596
     },
@@ -54,8 +54,8 @@
      "heading": "How to request a refund",
      "audience": "public",
      "text": "Refund policy: How to request a refund\n\nGo to **Billing → Request a refund** in the web app, or contact support with the email address on the account. Refunds go back to the original payment method and usually arrive within **5 to 10 business days**.",
-     "score": 0.01538,
-     "vector_rank": 5,
+     "score": 0.01515,
+     "vector_rank": 6,
      "keyword_rank": null,
      "rerank_score": -10.915
     }
@@ -71,6 +71,6 @@
   "signed_in": false
  },
  "live": {
-  "seconds": 3.1
+  "seconds": 3.5
  }
 }

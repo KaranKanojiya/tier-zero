@@ -27,6 +27,7 @@ from pydantic import BaseModel, Field
 
 from tierzero.agent import prompts
 from tierzero.agent.tools import fact_tools, for_route, mcp_tools, text_of
+from tierzero.telemetry import span, traced_node
 
 ANSWER_THRESHOLD = -6.0  # reranker score below which retrieval alone isn't trusted (from evals/RETRIEVAL.md)
 MAX_TOOL_ROUNDS = 3
@@ -110,6 +111,14 @@ def strip_unknown_citations(text: str, allowed: set[str]) -> str:
     return _BRACKET_TAG.sub(lambda m: m.group(0) if m.group(1) in allowed else "", text).strip()
 
 
+async def call_tool(tool, args: dict) -> str:
+    """Every backend tool call goes through here: one span each, text out."""
+    with span(f"tool {tool.name}", **{"tierzero.tool": tool.name}) as s:
+        result = text_of(await tool.ainvoke(args))
+        s.set_attribute("tierzero.tool.denied", result.startswith(("no invoice", "this needs", "sign-in is", "not signed in")))
+        return result
+
+
 def _next_after_route(state: State, config: RunnableConfig) -> str:
     if state["route"] == "human":
         return "handoff"
@@ -137,8 +146,13 @@ def build(kb, llm, checkpointer=None, tools_provider=backend_tools):
         msgs = state["messages"]
         question = str(msgs[-1].content)
         history = _history(msgs[:-1])
-        query = await asyncio.to_thread(kb.standalone, question, history)
-        hits = await asyncio.to_thread(kb.retriever.search, query, s["role"], 4, "rerank")
+        with span("rewrite", **{"tierzero.history_turns": len(history)}):
+            query = await asyncio.to_thread(kb.standalone, question, history)
+        with span("retrieve", **{"tierzero.role": s["role"], "tierzero.rewritten": query != question}) as sp:
+            hits = await asyncio.to_thread(kb.retriever.search, query, s["role"], 4, "rerank")
+            sp.set_attribute("tierzero.hits", len(hits))
+            if hits and hits[0].rerank_score is not None:
+                sp.set_attribute("tierzero.top_score", hits[0].rerank_score)
         excerpts = [{"id": h.id, "text": h.text, "score": h.rerank_score} for h in hits]
         top = hits[0].rerank_score if hits else None
         _emit("retrieved", query=query, rewritten=query != question, hits=[{"id": e["id"], "score": e["score"]} for e in excerpts])
@@ -159,7 +173,7 @@ def build(kb, llm, checkpointer=None, tools_provider=backend_tools):
         facts = []
         for name in fact_tools(state["route"], s["role"]):
             if name in all_tools:
-                result = text_of(await all_tools[name].ainvoke({}))
+                result = await call_tool(all_tools[name], {})
                 _emit("tool", name=name, args={}, result=result[:300])
                 used.append(name)
                 evidence.append(f"{name}: {result}")
@@ -181,7 +195,7 @@ def build(kb, llm, checkpointer=None, tools_provider=backend_tools):
             for call in ai.tool_calls:
                 name, args = call["name"], call.get("args") or {}
                 tool = by_name.get(name)
-                result = text_of(await tool.ainvoke(args)) if tool else f"unknown tool {name}"
+                result = await call_tool(tool, args) if tool else f"unknown tool {name}"
                 _emit("tool", name=name, args=args, result=result[:300])
                 used.append(name)
                 evidence.append(f"{name}({json.dumps(args)}): {result}")
@@ -196,19 +210,25 @@ def build(kb, llm, checkpointer=None, tools_provider=backend_tools):
         tools = await provide_tools(s)
         if "list_my_invoices" not in tools:
             return {"messages": [AIMessage("Please sign in so I can find the charge you'd like refunded.")], "outcome": "answered"}
-        invoices = json.loads(text_of(await tools["list_my_invoices"].ainvoke({})) or "[]")
+        invoices = json.loads(await call_tool(tools["list_my_invoices"], {}) or "[]")
         _emit("tool", name="list_my_invoices", args={}, result=json.dumps(invoices)[:300])
         if not invoices:
             return {"messages": [AIMessage("There are no paid invoices on your account, so there is nothing to refund.")],
                     "outcome": "answered"}
         reason = str(state["messages"][-1].content)[:200]
+        ids = {i["id"] for i in invoices}
+        named = [m.upper() for m in re.findall(r"\bINV-\d+\b", reason, re.IGNORECASE)]
+        if named:
+            # An invoice the customer names is used as named, or refused: never swapped for another one.
+            if named[0] not in ids:
+                return {"messages": [AIMessage(f"I couldn't find invoice {named[0]} on your account.")], "outcome": "answered"}
+            return {"pending_refund": {"invoice_id": named[0], "reason": reason}}
         if len(invoices) == 1:
             return {"pending_refund": {"invoice_id": invoices[0]["id"], "reason": reason}}
         listing = "\n".join(f"{i['id']}: {i['date']}, ${i['amount']}, {i.get('description', '')}" for i in invoices)
         convo = "\n".join(f"{m['role']}: {m['content']}" for m in _history(state["messages"]))
         choice: InvoiceChoice = await picker.ainvoke([SystemMessage(prompts.PICK_INVOICE),
                                                        HumanMessage(f"Invoices:\n{listing}\n\nConversation:\n{convo}")])
-        ids = {i["id"] for i in invoices}
         invoice_id = choice.invoice_id if choice.invoice_id in ids else invoices[0]["id"]  # newest first
         return {"pending_refund": {"invoice_id": invoice_id, "reason": reason}}
 
@@ -217,7 +237,7 @@ def build(kb, llm, checkpointer=None, tools_provider=backend_tools):
         args = state["pending_refund"] or {}
         invoice_id = str(args.get("invoice_id", "")).strip()
         tools = await provide_tools(s)
-        invoices = json.loads(text_of(await tools["list_my_invoices"].ainvoke({})) or "[]")
+        invoices = json.loads(await call_tool(tools["list_my_invoices"], {}) or "[]")
         invoice = next((i for i in invoices if i.get("id") == invoice_id), None)
         if invoice is None:
             msg = f"I couldn't find invoice {invoice_id or '(none)'} on your account."
@@ -232,7 +252,7 @@ def build(kb, llm, checkpointer=None, tools_provider=backend_tools):
         })
         if not (isinstance(decision, dict) and decision.get("confirm") is True):
             return {"messages": [AIMessage("Okay, I haven't requested a refund.")], "outcome": "refund_declined_by_customer"}
-        raw = text_of(await tools["request_refund"].ainvoke({"invoice_id": invoice_id, "reason": str(args.get("reason", ""))[:200]}))
+        raw = await call_tool(tools["request_refund"], {"invoice_id": invoice_id, "reason": str(args.get("reason", ""))[:200]})
         _emit("tool", name="request_refund", args={"invoice_id": invoice_id}, result=raw[:300])
         try:
             r = json.loads(raw)
@@ -286,8 +306,8 @@ def build(kb, llm, checkpointer=None, tools_provider=backend_tools):
         recent = [m["content"] for m in _history(state["messages"]) if m["role"] == "user"][-3:]
         summary = "Customer messages:\n- " + "\n- ".join(recent) + f"\n\nRouted to a person because: {state.get('route_reason', '')}"
         sensitive = re.search(r"\b(legal|court|subpoena|breach|hacked|stolen|lost data|data loss)\b", " ".join(recent), re.I)
-        raw = text_of(await tools["create_support_ticket"].ainvoke({"summary": summary, "category": "other",
-                                                                   "severity": "urgent" if sensitive else "normal"}))
+        raw = await call_tool(tools["create_support_ticket"], {"summary": summary, "category": "other",
+                                                               "severity": "urgent" if sensitive else "normal"})
         ticket = json.loads(raw).get("id") if raw.startswith("{") else None
         _emit("tool", name="create_support_ticket", result=raw[:300])
         msg = (f"I've passed this to our support team as ticket {ticket}. A person will reply by email."
@@ -297,7 +317,7 @@ def build(kb, llm, checkpointer=None, tools_provider=backend_tools):
     g = StateGraph(State)
     for name, fn in [("understand", understand), ("route", route), ("specialist", specialist), ("pick_invoice", pick_invoice),
                      ("confirm_refund", confirm_refund), ("check", check), ("respond", respond), ("handoff", handoff)]:
-        g.add_node(name, fn)
+        g.add_node(name, traced_node(name)(fn))
     g.add_edge(START, "understand")
     g.add_edge("understand", "route")
     g.add_conditional_edges("route", _next_after_route, ["handoff", "pick_invoice", "specialist"])

@@ -1,6 +1,6 @@
 {
  "llm": {
-  "18b1d6c6157664ac6ce66c48e6583a1687bce757782d78a242b74cabb99ddb52": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{ \\\"intent\\\": \\\"refund\\\", \\\"reason\\\": \\\"The user explicitly says 'Refund me please', which directly indicates a request for a refund.\\\" }\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:06.883839Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 816636125, \"load_duration\": 1221541, \"prompt_eval_count\": 182, \"prompt_eval_duration\": 90977000, \"eval_count\": 33, \"eval_duration\": 718204000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{ \\\"intent\\\": \\\"refund\\\", \\\"reason\\\": \\\"The user explicitly says 'Refund me please', which directly indicates a request for a refund.\\\" }\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-04T21:33:06.883839Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 816636125, \"load_duration\": 1221541, \"prompt_eval_count\": 182, \"prompt_eval_duration\": 90977000, \"eval_count\": 33, \"eval_duration\": 718204000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a242f9-a291-7265-85c3-531b21b54140-0\", \"usage_metadata\": {\"input_tokens\": 182, \"output_tokens\": 33, \"total_tokens\": 215}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]"
+  "18b1d6c6157664ac6ce66c48e6583a1687bce757782d78a242b74cabb99ddb52": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{ \\\"intent\\\": \\\"refund\\\", \\\"reason\\\": \\\"The user explicitly says 'Refund me please', which directly indicates a request for a refund.\\\" }\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-05T07:25:21.079593Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 895593833, \"load_duration\": 1225042, \"prompt_eval_count\": 182, \"prompt_eval_duration\": 120604000, \"eval_count\": 33, \"eval_duration\": 768980000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{ \\\"intent\\\": \\\"refund\\\", \\\"reason\\\": \\\"The user explicitly says 'Refund me please', which directly indicates a request for a refund.\\\" }\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-05T07:25:21.079593Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 895593833, \"load_duration\": 1225042, \"prompt_eval_count\": 182, \"prompt_eval_duration\": 120604000, \"eval_count\": 33, \"eval_duration\": 768980000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a24517-d7b7-7424-b4f4-57044c52b477-0\", \"usage_metadata\": {\"input_tokens\": 182, \"output_tokens\": 33, \"total_tokens\": 215}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]"
  },
  "standalone": {
   "[\"Refund me please.\", []]": [
@@ -41,9 +41,9 @@
      "heading": "Disputed charges",
      "audience": "public",
      "text": "Refund policy: Disputed charges\n\nIf you have opened a dispute or chargeback with your bank, we can't process a refund for the same charge until the dispute is resolved.",
-     "score": 0.02369,
+     "score": 0.02381,
      "vector_rank": 3,
-     "keyword_rank": 4,
+     "keyword_rank": 3,
      "rerank_score": -1.936
     },
     {
@@ -53,9 +53,9 @@
      "heading": "Monthly plans",
      "audience": "public",
      "text": "Refund policy: Monthly plans\n\nMonthly plans are not refunded for partial months. When you cancel, the plan stays active until the end of the month you paid for, then moves to Free.",
-     "score": 0.02356,
-     "vector_rank": 4,
-     "keyword_rank": 3,
+     "score": 0.0232,
+     "vector_rank": 5,
+     "keyword_rank": 4,
      "rerank_score": -2.293
     }
    ]
@@ -199,6 +199,6 @@
   "signed_in": true
  },
  "live": {
-  "seconds": 1.0
+  "seconds": 1.1
  }
 }

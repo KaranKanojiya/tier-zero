@@ -93,6 +93,25 @@ def test_staff_never_enter_the_customer_refund_flow():
     assert _next_after_route({"route": "human"}, customer) == "handoff"
 
 
+def test_usage_counts_tokens_per_model_call_and_prices_them(monkeypatch):
+    from uuid import uuid4
+    from langchain_core.messages import AIMessage
+    from langchain_core.outputs import ChatGeneration, LLMResult
+    from tierzero.telemetry import Usage
+
+    u = Usage()
+    for tokens in [(100, 20), (50, 5)]:
+        run = uuid4()
+        u.on_chat_model_start({}, [[]], run_id=run, invocation_params={"model": "m"})
+        msg = AIMessage("x", usage_metadata={"input_tokens": tokens[0], "output_tokens": tokens[1], "total_tokens": sum(tokens)})
+        u.on_llm_end(LLMResult(generations=[[ChatGeneration(message=msg)]]), run_id=run)
+    assert (u.model_calls, u.input_tokens, u.output_tokens) == (2, 150, 25)
+    assert u.summary()["cost_usd"] == 0.0
+    monkeypatch.setenv("TZ_PRICE_INPUT_PER_MTOK", "1.0")
+    monkeypatch.setenv("TZ_PRICE_OUTPUT_PER_MTOK", "4.0")
+    assert u.summary()["cost_usd"] == round((150 * 1.0 + 25 * 4.0) / 1e6, 6)
+
+
 def test_golden_set_and_judge_set_load_and_cover_every_refund_outcome():
     s = Settings()
     cases = conv.load(s.evals_dir / "conversations.yaml")

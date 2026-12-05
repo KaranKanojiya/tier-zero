@@ -6,6 +6,9 @@ PY       := $(VENV)/bin/python
 TZ       := $(VENV)/bin/tierzero
 COMPOSE  := docker compose -f infra/docker-compose.yml
 
+# Export traces only when the Jaeger container from `make up` is answering.
+OTLP     := $(shell curl -sf -o /dev/null --max-time 1 http://localhost:16686 && echo http://localhost:4318)
+TRACE_ENV := $(if $(OTLP),OTEL_EXPORTER_OTLP_ENDPOINT=$(OTLP),)
 MVN      ?= mvn
 MVN_FLAGS ?= -B -q
 
@@ -33,13 +36,13 @@ build-backend:  ## build backend/target/backend.jar (runs its tests)
 
 backend: .env  ## run the Java backend + MCP server (foreground, port 8091)
 	@test -f backend/target/backend.jar || $(MAKE) build-backend
-	set -a && . ./.env && set +a && java -jar backend/target/backend.jar
+	set -a && . ./.env && set +a && $(if $(OTLP),TZ_TRACING=true TZ_OTLP_ENDPOINT=$(OTLP),) java -jar backend/target/backend.jar
 
 api:  ## run the agent's HTTP API (foreground, port 8092); needs Postgres, the backend and Ollama
-	$(VENV)/bin/uvicorn tierzero.api:app --host 127.0.0.1 --port 8092
+	$(TRACE_ENV) $(VENV)/bin/uvicorn tierzero.api:app --host 127.0.0.1 --port 8092
 
 chat:  ## chat in the terminal: make chat AS=alice (customers: alice bob carol dave erin frank; staff: sam tina)
-	$(TZ) chat --as $(or $(AS),anonymous)
+	$(TRACE_ENV) $(TZ) chat --as $(or $(AS),anonymous)
 
 up:  ## start Postgres with pgvector (port 5434)
 	$(COMPOSE) up -d --wait

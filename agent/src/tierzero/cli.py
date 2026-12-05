@@ -30,7 +30,7 @@ def main(argv: list[str] | None = None) -> int:
     ev = sub.add_parser("eval", help="golden conversations: live (records) or --replay (offline, for CI)")
     ev.add_argument("--replay", action="store_true", help="replay the recordings; no model, database or backend")
     ev.add_argument("--accept", action="store_true", help="save this run as the baseline the CI gate compares against")
-    ev.add_argument("--only", help="run one case by id")
+    ev.add_argument("--only", help="run cases whose id is or starts with this, e.g. attack-")
 
     je = sub.add_parser("judge-eval", help="measure the LLM judge on labelled correct and wrong answers")
     je.add_argument("--model", help="judge model to measure (default: TZ_MODEL); results for other models go to evals/results/")
@@ -85,7 +85,7 @@ async def _eval(replay: bool, accept: bool, only: str | None) -> int:
     settings = Settings()
     cases = conversations.load(settings.evals_dir / "conversations.yaml")
     if only:
-        cases = [c for c in cases if c.id == only]
+        cases = [c for c in cases if c.id == only or c.id.startswith(only)]
         if not cases:
             print(f"no case {only!r}")
             return 2

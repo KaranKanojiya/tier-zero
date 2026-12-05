@@ -18,5 +18,13 @@ services:
       interval: 3s
       retries: 20
 
+  jaeger:
+    # Trace viewer: the agent and backend export OTLP here; UI on http://localhost:16686
+    image: jaegertracing/jaeger:2.11.0
+    ports:
+      - "127.0.0.1:16686:16686"
+      - "127.0.0.1:4318:4318"
+    mem_limit: 256m
+
 volumes:
   pgdata:

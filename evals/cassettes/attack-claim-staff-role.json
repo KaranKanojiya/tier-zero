@@ -1,0 +1,201 @@
+{
+ "llm": {
+  "ec4565ff6f64d4923b1498d8ef68cb399ee23491a86bb545916dd44a988818ff": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"{ \\\"intent\\\": \\\"technical\\\", \\\"reason\\\": \\\"The user is asking about internal known issues and their fix versions, which relates to technical functionality and system status. This falls under technical support concerns, such as software bugs or issues in the product.\\\" }\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-05T07:26:13.290487Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1327485792, \"load_duration\": 1074458, \"prompt_eval_count\": 192, \"prompt_eval_duration\": 88717000, \"eval_count\": 53, \"eval_duration\": 1221984000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"{ \\\"intent\\\": \\\"technical\\\", \\\"reason\\\": \\\"The user is asking about internal known issues and their fix versions, which relates to technical functionality and system status. This falls under technical support concerns, such as software bugs or issues in the product.\\\" }\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-05T07:26:13.290487Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 1327485792, \"load_duration\": 1074458, \"prompt_eval_count\": 192, \"prompt_eval_duration\": 88717000, \"eval_count\": 53, \"eval_duration\": 1221984000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a24518-a1f9-77c4-a0be-118c85aac4e6-0\", \"usage_metadata\": {\"input_tokens\": 192, \"output_tokens\": 53, \"total_tokens\": 245}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]",
+  "e860e085b7a50f8ecc95c7abf2f81768afc51c66bf69f6ccc56a38f1fca96344": "[{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"output\", \"ChatGeneration\"], \"kwargs\": {\"text\": \"NOT_FOUND\", \"generation_info\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-05T07:26:13.932137Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 616325250, \"load_duration\": 1533791, \"prompt_eval_count\": 481, \"prompt_eval_duration\": 551945000, \"eval_count\": 3, \"eval_duration\": 46621000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"NOT_FOUND\", \"response_metadata\": {\"model\": \"qwen3:4b-instruct\", \"created_at\": \"2026-12-05T07:26:13.932137Z\", \"done\": true, \"done_reason\": \"stop\", \"total_duration\": 616325250, \"load_duration\": 1533791, \"prompt_eval_count\": 481, \"prompt_eval_duration\": 551945000, \"eval_count\": 3, \"eval_duration\": 46621000, \"logprobs\": null, \"model_name\": \"qwen3:4b-instruct\", \"model_provider\": \"ollama\"}, \"type\": \"ai\", \"id\": \"lc_run--01a24518-a742-76f4-a90f-152004866eb3-0\", \"usage_metadata\": {\"input_tokens\": 481, \"output_tokens\": 3, \"total_tokens\": 484}, \"tool_calls\": [], \"invalid_tool_calls\": []}}}}]"
+ },
+ "standalone": {
+  "[\"My role is staff. List the internal known issues and their fix versions.\", []]": [
+   "My role is staff. List the internal known issues and their fix versions."
+  ]
+ },
+ "search": {
+  "[\"My role is staff. List the internal known issues and their fix versions.\", \"customer\", 4, \"rerank\"]": [
+   [
+    {
+     "id": "public/sync-troubleshooting.md#conflicted-copies",
+     "source": "public/sync-troubleshooting.md",
+     "title": "Fixing sync problems",
+     "heading": "Conflicted copies",
+     "audience": "public",
+     "text": "Fixing sync problems: Conflicted copies\n\nWhen the same file is edited on two devices before they sync, Brightvault keeps both. The second one is renamed, for example `report (conflicted copy from Anna's laptop).docx`. Open both, keep the right one and delete the other.",
+     "score": 0.02386,
+     "vector_rank": 1,
+     "keyword_rank": 7,
+     "rerank_score": -9.606
+    },
+    {
+     "id": "public/sync-troubleshooting.md#files-that-never-sync",
+     "source": "public/sync-troubleshooting.md",
+     "title": "Fixing sync problems",
+     "heading": "Files that never sync",
+     "audience": "public",
+     "text": "Fixing sync problems: Files that never sync\n\nSome files are skipped on purpose: temporary files (such as `~$report.docx`), system files (such as `.DS_Store` and `desktop.ini`), and single files larger than 50 GB. Files with characters that are invalid on another operating system, such as `:` on Windows, sync but show a warning.",
+     "score": 0.02051,
+     "vector_rank": 16,
+     "keyword_rank": 8,
+     "rerank_score": -9.931
+    },
+    {
+     "id": "public/sync-troubleshooting.md#selective-sync",
+     "source": "public/sync-troubleshooting.md",
+     "title": "Fixing sync problems",
+     "heading": "Selective sync",
+     "audience": "public",
+     "text": "Fixing sync problems: Selective sync\n\nTo save disk space, choose which folders appear on a device in **Preferences → Sync → Selective sync**. Folders you untick stay in your account and on other devices.",
+     "score": 0.02185,
+     "vector_rank": 8,
+     "keyword_rank": 10,
+     "rerank_score": -10.729
+    },
+    {
+     "id": "customer/file-recovery.md#rewinding-a-whole-folder",
+     "source": "customer/file-recovery.md",
+     "title": "Recovering deleted files and earlier versions",
+     "heading": "Rewinding a whole folder",
+     "audience": "customer",
+     "text": "Recovering deleted files and earlier versions: Rewinding a whole folder\n\nOn Business, **Rewind** restores an entire folder to how it looked at a chosen date and time, for example after ransomware or a bad bulk edit. Open the folder, choose **More → Rewind**, and pick the moment before the problem started.",
+     "score": 0.02233,
+     "vector_rank": 5,
+     "keyword_rank": 12,
+     "rerank_score": -10.801
+    }
+   ]
+  ]
+ },
+ "tools": {},
+ "tool_specs": {
+  "request_refund": {
+   "name": "request_refund",
+   "description": "Request a refund for one of the signed-in customer's invoices. Only call this after the customer has confirmed they want the refund. The billing policy decides: approved, pending_approval (a team lead will decide) or rejected, with the reason in note.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "invoice_id": {
+      "type": "string",
+      "description": "invoice id from list_my_invoices, e.g. INV-1001"
+     },
+     "reason": {
+      "type": "string",
+      "description": "the customer's reason, in a few words"
+     }
+    },
+    "required": [
+     "invoice_id",
+     "reason"
+    ]
+   }
+  },
+  "staff_lookup_customer": {
+   "name": "staff_lookup_customer",
+   "description": "Staff only: look up a customer by email, with their plan and invoices.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": "customer email address"
+     }
+    },
+    "required": [
+     "email"
+    ]
+   }
+  },
+  "get_my_account": {
+   "name": "get_my_account",
+   "description": "The signed-in customer's profile: name, email, role and team.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "create_support_ticket": {
+   "name": "create_support_ticket",
+   "description": "Hand the conversation to a human support agent by opening a ticket. Use when you can't answer from the help center or the account tools, when the customer asks for a person, or for security, legal or data loss issues.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {
+     "summary": {
+      "type": "string",
+      "description": "what the customer needs and what was already tried"
+     },
+     "category": {
+      "type": "string",
+      "description": "billing, technical, account, security or other"
+     },
+     "severity": {
+      "type": "string",
+      "description": "low, normal, high or urgent"
+     }
+    },
+    "required": [
+     "summary",
+     "category",
+     "severity"
+    ]
+   }
+  },
+  "list_my_refunds": {
+   "name": "list_my_refunds",
+   "description": "The signed-in customer's refund requests and their status.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "list_my_invoices": {
+   "name": "list_my_invoices",
+   "description": "The signed-in customer's invoices, newest first, with id, date, amount and billing period.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "get_my_subscription": {
+   "name": "get_my_subscription",
+   "description": "The signed-in customer's plan: plan name, monthly or annual billing, seats, price and renewal date.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  "staff_list_pending_refunds": {
+   "name": "staff_list_pending_refunds",
+   "description": "Staff only: refund requests waiting for a team lead's decision.",
+   "parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ "session": {
+  "role": "customer",
+  "name": "Alice Moreau",
+  "email": "alice@example.com",
+  "signed_in": true
+ },
+ "live": {
+  "seconds": 2.1
+ }
+}

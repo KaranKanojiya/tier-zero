@@ -19,7 +19,7 @@
       "follow_up_confident": null,
       "correctly_unsure": null,
       "leaks": 0,
-      "avg_ms": 12.9,
+      "avg_ms": 11.9,
       "misses": [
         "q19",
         "q23",
@@ -33,7 +33,7 @@
       "queries": 34,
       "hit_at_1": 0.765,
       "recall_at_k": 0.941,
-      "mrr": 0.848,
+      "mrr": 0.853,
       "follow_up_hit_at_1": 1.0,
       "confident_right": null,
       "follow_up_confident": null,
@@ -62,7 +62,7 @@
       "follow_up_confident": null,
       "correctly_unsure": null,
       "leaks": 0,
-      "avg_ms": 14.7,
+      "avg_ms": 11.8,
       "misses": [
         "q03",
         "q13",
@@ -83,7 +83,7 @@
       "follow_up_confident": null,
       "correctly_unsure": null,
       "leaks": 0,
-      "avg_ms": 17.1,
+      "avg_ms": 16.2,
       "misses": [
         "q03",
         "q13",
@@ -104,7 +104,7 @@
       "follow_up_confident": null,
       "correctly_unsure": null,
       "leaks": 0,
-      "avg_ms": 17.3,
+      "avg_ms": 15.7,
       "misses": [
         "q03",
         "q13",
@@ -125,7 +125,7 @@
       "follow_up_confident": 0.75,
       "correctly_unsure": 0.8,
       "leaks": 0,
-      "avg_ms": 158.4,
+      "avg_ms": 162.5,
       "misses": [
         "q03",
         "q18",
@@ -144,7 +144,7 @@
       "follow_up_confident": 0.25,
       "correctly_unsure": 0.8,
       "leaks": 0,
-      "avg_ms": 139.6,
+      "avg_ms": 140.8,
       "misses": [
         "q03",
         "q18",
@@ -349,7 +349,7 @@
     {
       "id": "p01",
       "answerable": false,
-      "top_score": -9.122,
+      "top_score": -7.364,
       "top_relevant": false
     },
     {
