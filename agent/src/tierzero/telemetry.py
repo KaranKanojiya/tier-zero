@@ -57,14 +57,20 @@ def trace_id() -> str | None:
 
 @contextmanager
 def span(name: str, **attributes):
-    with tracer.start_as_current_span(name) as s:
+    # Exceptions are classified here, not by the SDK's default (which marks every exception as an error).
+    with tracer.start_as_current_span(name, record_exception=False, set_status_on_exception=False) as s:
         for k, v in attributes.items():
             if v is not None:
                 s.set_attribute(k, v)
         try:
             yield s
         except Exception as e:
-            s.set_status(Status(StatusCode.ERROR, str(e)))
+            if type(e).__name__ == "GraphInterrupt":
+                # LangGraph pauses a run (e.g. for refund confirmation) by raising; that is not an error
+                s.set_attribute("tierzero.paused", True)
+            else:
+                s.record_exception(e)
+                s.set_status(Status(StatusCode.ERROR, str(e)))
             raise
 
 

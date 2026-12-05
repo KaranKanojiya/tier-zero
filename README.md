@@ -147,7 +147,7 @@ The small judge's one miss is the blind spot to know about: a plausible invented
 
 ## Observability
 
-Every turn is one OpenTelemetry trace, across both services: the agent's steps, each model call with its token counts (GenAI semantic conventions), each search with its reranker score, and each MCP tool call continuing into the **Java backend**, which picks up the `traceparent` header. `make up` starts Jaeger; open **http://localhost:16686**.
+Every turn is one OpenTelemetry trace, across both services: the agent's steps, each model call with its token counts (GenAI semantic conventions), each search with its reranker score, and each MCP tool call continuing into the **Java backend**, which picks up the `traceparent` header. `make up` starts Jaeger; open **http://localhost:16686**. How to search, read a trace and use the service map: [docs/CONSOLE.md](docs/CONSOLE.md#traces-in-jaeger).
 
 ```text
 POST /api/chat                                   agent    3599 ms

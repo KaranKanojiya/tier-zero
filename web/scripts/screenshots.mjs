@@ -84,6 +84,12 @@ try {
     await new Promise((r) => setTimeout(r, 1500));
     await shot("trace");
   }
+  await page.goto(`${JAEGER}/search?service=tier-zero-agent&operation=turn&limit=20&lookback=1h`, { waitUntil: "networkidle0" });
+  await new Promise((r) => setTimeout(r, 1500));
+  await shot("jaeger-search");
+  await page.goto(`${JAEGER}/dependencies`, { waitUntil: "networkidle0" });
+  await new Promise((r) => setTimeout(r, 1500));
+  await shot("jaeger-dependencies");
 } finally {
   await browser.close();
 }

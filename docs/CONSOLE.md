@@ -4,7 +4,25 @@
 
 The web UI is a React + TypeScript app served by the agent API on **http://localhost:8092** (`make web` once, then `make api`). Every screenshot here comes from a live run (`make screenshots` regenerates them).
 
-**On this page:** [Signing in](#signing-in) · [Asking a question](#asking-a-question) · [A refund, start to finish](#a-refund-start-to-finish) · [When the agent doesn't know](#when-the-agent-doesnt-know) · [The team lead's queue](#the-team-leads-queue) · [Evals](#evals) · [Traces](#traces) · [About](#about) · [URL options](#url-options)
+**On this page:** [Workflows at a glance](#workflows-at-a-glance) · [Signing in](#signing-in) · [Asking a question](#asking-a-question) · [A refund, start to finish](#a-refund-start-to-finish) · [When the agent doesn't know](#when-the-agent-doesnt-know) · [The team lead's queue](#the-team-leads-queue) · [Evals](#evals) · [Traces in Jaeger](#traces-in-jaeger) · [About](#about) · [URL options](#url-options)
+
+## Workflows at a glance
+
+| I want to… | Sign in as | Do this | Where it's explained |
+|---|---|---|---|
+| ask a help-center question | anyone | type it, or click a suggestion | [Asking a question](#asking-a-question) |
+| see a refund approved automatically | Alice | "Can I get a refund?", then "Please refund it", then **Yes** | [A refund, start to finish](#a-refund-start-to-finish) |
+| see a refund wait for a team lead | Carol (or Bob, Erin) | "Please refund our Business plan invoice", then **Yes** | same |
+| see a refund refused by policy | Frank | "I want my money back for my plan", then **Yes** | same |
+| see the agent admit it doesn't know | Alice | "What's the biggest refund an agent can approve without a team lead?" | [When the agent doesn't know](#when-the-agent-doesnt-know) |
+| hand over to a person | anyone signed in | after a "not sure" answer, reply "yes please"; or ask for a person | same |
+| approve or decline a pending refund | Tina or Karan | **Refund queue** tab → **Approve** | [The team lead's queue](#the-team-leads-queue) |
+| check that only team leads can approve | Sam | **Refund queue** → **Approve** (refused) | same |
+| see who did what | Sam, Tina or Karan | **Refund queue** → audit log | same |
+| see the eval results | anyone | **Evals** tab | [Evals](#evals) |
+| see where the time and tokens went in one answer | anyone | **trace ↗** under an answer | [Traces in Jaeger](#traces-in-jaeger) |
+
+**Demo data persists until the backend restarts.** If Alice has already been refunded, she'll be told so ("the refund … has already been approved"). Restart `make backend` for fresh data.
 
 ## Signing in
 
@@ -65,11 +83,59 @@ The **Evals** tab shows the CI gate's baseline (26 conversations, golden and att
 
 ![Evals](images/evals.png)
 
-## Traces
+## Traces in Jaeger
 
-**Traces ↗** in the header opens Jaeger; **trace ↗** under an answer opens that turn. One trace covers both services: the agent's steps, the model calls with token counts, and the backend's handling of each MCP call.
+Jaeger (http://localhost:16686, started by `make up`) shows what happened inside each answer, across both services. **trace ↗** under an answer opens that turn; **Traces ↗** in the header opens the search page. Traces are recorded only if Jaeger was running when `make api` and `make backend` started.
+
+Jaeger has four tabs. Two are useful here; **Monitor** is not set up.
+
+### Search: find turns
+
+![Jaeger search](images/jaeger-search.png)
+
+Pick **Service** `tier-zero-agent`, then **Find Traces**. Each dot on the chart is one request, placed by time and duration; each row below is one trace with its span count per service.
+
+| Field | Useful values |
+|---|---|
+| **Operation** | `turn` (one chat turn), `POST /api/chat`, `POST /api/chat/{thread_id}/confirm`, `step specialist`, `chat qwen3:4b-instruct` |
+| **Tags** | `tierzero.outcome=not_sure` (honest "don't know" answers), `tierzero.route=refund`, `tierzero.role=staff`, `tierzero.paused=true` (waiting for a refund confirmation), `error=true` (real failures) |
+| **Min Duration** | `3s` to find slow turns |
+
+Red dots and an **Error** label mean a span failed (for example Ollama not running). A refund confirmation is a pause, not an error: its step carries `tierzero.paused=true`.
+
+To compare two answers (say Alice's and Tina's answer to the same question), tick both in the results and press **Compare**.
+
+### Reading a trace
 
 ![Trace](images/trace.png)
+
+Each bar is a span; indentation shows what called what. Click a span to see its tags.
+
+| Span | What it is | Look at |
+|---|---|---|
+| `POST /api/chat` | the HTTP request from the UI | total duration |
+| `GET` → `http get /auth/me` | the agent checking the token with the backend | 1-20 ms |
+| `turn` | one chat turn | `tierzero.outcome`, `tierzero.route`, `gen_ai.usage.input_tokens` / `output_tokens`, `tierzero.model_calls` |
+| `step understand` → `rewrite`, `retrieve` | follow-up rewriting and the search | `tierzero.top_score`, `tierzero.hits`, `tierzero.rewritten` |
+| `step route` → `chat qwen3:4b-instruct` | the routing model call | `gen_ai.usage.*` |
+| `step specialist` → `tool get_my_subscription` … | account lookups through MCP, then the answer | each tool's `http post /mcp` span in **tier-zero-backend** |
+| `step check` | the grounding check | its model call |
+| `step confirm_refund` | the refund confirmation; paused until you answer | `tierzero.paused` |
+
+Things worth noticing:
+- **Model calls dominate**: 1-2 s each, against milliseconds for search and tools.
+- **Each tool call opens its own MCP session**: around five short HTTP requests (initialize, notify, stream, call, close) before the actual call. Locally that's ~25 ms per tool; over a network it would matter (a known next step).
+- **Orange spans belong to the Java backend**: the trace crosses services because each MCP request carries a `traceparent` header.
+
+### System Architecture: which service calls which
+
+![Service map](images/jaeger-dependencies.png)
+
+Built from the traces: `tier-zero-agent` calls `tier-zero-backend` (the number on the arrow is how many calls Jaeger has seen). The loops are calls inside the same service, such as spans nested within the agent. It's a quick check that requests flow agent → backend and never the other way.
+
+### Monitor: not set up
+
+The **Monitor** tab (Service Performance Monitoring: request rate, error rate and latency charts per operation) needs a Prometheus-compatible metrics store, which this project doesn't run, so it shows "Get started". Per-answer latency, tokens and cost are already in each trace and under every answer in the chat; adding Prometheus and Jaeger's span-metrics would light this tab up.
 
 ## About
 

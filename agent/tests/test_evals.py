@@ -112,6 +112,34 @@ def test_usage_counts_tokens_per_model_call_and_prices_them(monkeypatch):
     assert u.summary()["cost_usd"] == round((150 * 1.0 + 25 * 4.0) / 1e6, 6)
 
 
+def test_a_paused_run_is_not_traced_as_an_error():
+    from langgraph.errors import GraphInterrupt
+    from opentelemetry.sdk.trace import TracerProvider
+    from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+    from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+    from opentelemetry.trace import StatusCode
+    from tierzero import telemetry
+
+    exporter = InMemorySpanExporter()
+    provider = TracerProvider()
+    provider.add_span_processor(SimpleSpanProcessor(exporter))
+    tracer = provider.get_tracer("test")
+    original = telemetry.tracer
+    telemetry.tracer = tracer
+    try:
+        with pytest.raises(GraphInterrupt):
+            with telemetry.span("step confirm_refund"):
+                raise GraphInterrupt(())
+        with pytest.raises(ValueError):
+            with telemetry.span("step broken"):
+                raise ValueError("boom")
+    finally:
+        telemetry.tracer = original
+    paused, broken = exporter.get_finished_spans()
+    assert paused.status.status_code != StatusCode.ERROR and paused.attributes["tierzero.paused"] is True
+    assert broken.status.status_code == StatusCode.ERROR
+
+
 def test_golden_set_and_judge_set_load_and_cover_every_refund_outcome():
     s = Settings()
     cases = conv.load(s.evals_dir / "conversations.yaml")
