@@ -41,6 +41,8 @@ nav { display: flex; gap: 4px; flex: 1; }
 .who select { padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); max-width: 340px; }
 
 main { flex: 1; display: flex; }
+.foot { text-align: center; font-size: 0.75rem; color: var(--muted); padding: 8px 24px 12px; }
+.foot a { color: var(--muted); }
 .banner { margin: 12px 24px 0; padding: 10px 14px; border-radius: 8px; background: var(--brand-soft); }
 .banner.error { background: var(--bad-soft); color: var(--bad); }
 .muted { color: var(--muted); }

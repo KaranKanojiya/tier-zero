@@ -301,6 +301,10 @@ scripts/      doctor.sh (prerequisite check)
 - [x] Phase 5: React + TypeScript web UI (streaming chat with steps, refund confirmation, team lead queue, audit log, evals dashboard, trace links), full docs, `make doctor`, screenshots from a live run, CI builds the UI
 - [ ] Next ideas: one MCP session per turn (tracing showed ~5 HTTP requests per tool call), a real identity provider instead of demo login, OAuth protected-resource metadata on the MCP server, repeated eval runs to measure variance
 
+## Author
+
+Built by **Karan Kanojiya** ([GitHub](https://github.com/KaranKanojiya)). Other projects: [Skillet](https://github.com/KaranKanojiya/skillet) (MCP Skills, Python and Java) and [Blast Radius](https://github.com/KaranKanojiya/blast-radius) (AI-run chaos GameDays, Spring AI).
+
 ## License
 
 MIT

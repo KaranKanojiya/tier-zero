@@ -70,6 +70,13 @@ export default function App() {
         {session && tab === "staff" && isStaff && <Staff session={session} />}
         {tab === "evals" && <Evals />}
       </main>
+      <footer className="foot">
+        Tier Zero · built by{" "}
+        <a href="https://github.com/KaranKanojiya" target="_blank" rel="noreferrer">Karan Kanojiya</a>
+        {" · "}
+        <a href="https://github.com/KaranKanojiya/tier-zero" target="_blank" rel="noreferrer">source on GitHub</a>
+        {" · "}all data is synthetic
+      </footer>
     </div>
   );
 }
