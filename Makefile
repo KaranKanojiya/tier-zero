@@ -50,7 +50,7 @@ web:  ## build the web UI into web/dist (the API serves it on http://localhost:8
 api:  ## run the agent's HTTP API and web UI (foreground, port 8092); needs Postgres, the backend and Ollama
 	$(TRACE_ENV) $(VENV)/bin/uvicorn tierzero.api:app --host 127.0.0.1 --port 8092
 
-chat:  ## chat in the terminal: make chat AS=alice (customers: alice bob carol dave erin frank; staff: sam tina)
+chat:  ## chat in the terminal: make chat AS=alice (customers: alice bob carol dave erin frank; staff: sam tina karan)
 	$(TRACE_ENV) $(TZ) chat --as $(or $(AS),anonymous)
 
 up:  ## start Postgres with pgvector (5434) and the Jaeger trace viewer (16686)
