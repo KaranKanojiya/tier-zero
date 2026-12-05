@@ -1,3 +1,5 @@
+<img src="docs/images/logo.svg" width="64" alt="Tier Zero logo: a speech-bubble zero with a keyhole">
+
 # Tier Zero
 
 **An AI support agent that only answers from what the customer is allowed to see, and knows when to hand over to a person.**

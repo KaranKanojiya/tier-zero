@@ -30,7 +30,6 @@ a { color: var(--brand); }
   background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2;
 }
 .brand { display: flex; align-items: center; gap: 10px; }
-.logo { width: 36px; height: 36px; border-radius: 10px; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 700; }
 .title { font-weight: 700; }
 .subtitle { color: var(--muted); font-size: 0.8rem; }
 nav { display: flex; gap: 4px; flex: 1; }
@@ -49,6 +48,7 @@ main { flex: 1; display: flex; }
 .about { background: var(--card); border-radius: 14px; max-width: 620px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 20px 24px; box-shadow: 0 20px 50px rgba(16, 24, 40, 0.25); line-height: 1.5; }
 .about-head { display: flex; justify-content: space-between; align-items: center; }
 .about h2 { margin: 0; font-size: 1.2rem; }
+.about-title { display: flex; align-items: center; gap: 10px; }
 .about h3 { margin: 16px 0 4px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
 .about ul { margin: 4px 0; padding-left: 20px; }
 .about .links { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; padding: 0; }

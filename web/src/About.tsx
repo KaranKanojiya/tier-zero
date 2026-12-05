@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import Logo from "./Logo";
 
 const REPO = "https://github.com/KaranKanojiya/tier-zero";
 
@@ -15,7 +16,7 @@ export default function About({ onClose }: { onClose: () => void }) {
     <div className="backdrop" onClick={onClose}>
       <div className="about" role="dialog" aria-modal="true" aria-labelledby="about-title" onClick={(e) => e.stopPropagation()}>
         <div className="about-head">
-          <h2 id="about-title">About Tier Zero</h2>
+          <h2 id="about-title" className="about-title"><Logo size={32} /> About Tier Zero</h2>
           <button className="ghost" onClick={onClose} aria-label="Close">✕</button>
         </div>
 

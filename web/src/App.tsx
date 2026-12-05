@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { DEMO_USERS, getJson, login, type Session } from "./api";
 import About from "./About";
 import Chat from "./Chat";
+import Logo from "./Logo";
 import Evals from "./Evals";
 import Staff from "./Staff";
 
@@ -37,7 +38,7 @@ export default function App() {
     <div className="app">
       <header className="top">
         <div className="brand">
-          <span className="logo">T0</span>
+          <Logo size={36} />
           <div>
             <div className="title">Tier Zero</div>
             <div className="subtitle">Brightvault support agent</div>
