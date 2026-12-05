@@ -8,7 +8,7 @@ The web UI is a React + TypeScript app served by the agent API on **http://local
 
 ## Signing in
 
-Pick a demo user in the top-right corner. Each one is a synthetic person set up for a scenario: Alice can get an automatic refund, Bob is on monthly billing, Carol is a Business admin with an expensive invoice, Frank has an open chargeback, Sam and Tina are staff (only Tina, a team lead, can approve refunds). "Visitor" is not signed in.
+Pick a demo user in the top-right corner. Each one is set up for a scenario (all synthetic, except Karan, the author): Alice can get an automatic refund, Bob is on monthly billing, Carol is a Business admin with an expensive invoice, Frank has an open chargeback, Sam, Tina and Karan are staff (only the team leads, Tina and Karan, can approve refunds). "Visitor" is not signed in.
 
 Signing in calls the backend's demo login and keeps its access token in the page; every chat request sends it, and the agent checks it with the backend before using the role.
 

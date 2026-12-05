@@ -31,7 +31,7 @@ export default function Staff({ session }: { session: Session }) {
       const r = await postJson<Refund>(`/api/staff/refunds/${id}/${decision}`, session);
       setMessage(`${r.id} is now ${r.status}.`);
     } catch (e) {
-      setMessage(`${(e as Error).message}${session.user === "sam" ? " (only a team lead can decide refunds; sign in as Tina)" : ""}`);
+      setMessage(`${(e as Error).message}${session.user === "sam" ? " (only a team lead can decide refunds; sign in as Tina or Karan)" : ""}`);
     }
     load();
   };

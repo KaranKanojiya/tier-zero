@@ -84,6 +84,7 @@ public class Store {
 
         staff.put("s-sam", new StaffMember("s-sam", "sam@brightvault.example", "Sam Patel", false));
         staff.put("s-tina", new StaffMember("s-tina", "tina@brightvault.example", "Tina Rossi", true));
+        staff.put("s-karan", new StaffMember("s-karan", "karan@brightvault.example", "Karan Kanojiya", true));
     }
 
     private void customer(String id, String email, String name, String role, String team) {

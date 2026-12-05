@@ -12,6 +12,7 @@ export const DEMO_USERS: DemoUser[] = [
   { user: "frank", name: "Frank Diaz", role: "customer", about: "open chargeback" },
   { user: "sam", name: "Sam Patel", role: "staff", about: "support agent" },
   { user: "tina", name: "Tina Rossi", role: "staff", about: "team lead, approves refunds" },
+  { user: "karan", name: "Karan Kanojiya", role: "staff", about: "team lead, approves refunds" },
 ];
 
 export type Session = { user: string; name: string; role: string; token: string | null };

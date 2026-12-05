@@ -205,7 +205,7 @@ make api                          # terminal 2: agent API + web UI on 8092
 open http://localhost:8092        # or chat in the terminal: make chat AS=alice
 ```
 
-Demo users (all synthetic): **alice** (annual Plus, refundable), **bob** (monthly Plus), **carol** (Business admin, 8 seats), **dave** (Free), **erin** (annual, 40 days old), **frank** (open chargeback); staff **sam** (agent) and **tina** (team lead, can approve refunds). Use a different chat model with `TZ_MODEL=<name>`. The reranker (about 90 MB) downloads on first use.
+Demo users (synthetic, plus the author as a team lead): **alice** (annual Plus, refundable), **bob** (monthly Plus), **carol** (Business admin, 8 seats), **dave** (Free), **erin** (annual, 40 days old), **frank** (open chargeback); staff **sam** (agent), **tina** and **karan** (team leads, can approve refunds). Use a different chat model with `TZ_MODEL=<name>`. The reranker (about 90 MB) downloads on first use.
 
 | More commands | |
 |---|---|

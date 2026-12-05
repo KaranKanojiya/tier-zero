@@ -111,6 +111,7 @@ Scopes by role: customer `account:read billing:read refunds:request tickets:writ
 | frank | customer | open chargeback: never refunded |
 | sam | staff | support agent: sees the queue, can't approve |
 | tina | staff | team lead: approves refunds |
+| karan | staff | team lead: approves refunds (Karan Kanojiya) |
 
 ## Environment variables
 

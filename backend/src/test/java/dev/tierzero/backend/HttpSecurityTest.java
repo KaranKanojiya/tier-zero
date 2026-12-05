@@ -55,6 +55,7 @@ class HttpSecurityTest {
         assertThat(send("GET", "/api/refunds", login("sam"), null).statusCode()).isEqualTo(200);
         assertThat(send("POST", "/api/refunds/RF-1/approve", login("sam"), null).statusCode()).isEqualTo(403);
         assertThat(send("POST", "/api/refunds/RF-1/approve", login("tina"), null).statusCode()).isEqualTo(404);
+        assertThat(send("POST", "/api/refunds/RF-1/approve", login("karan"), null).statusCode()).isEqualTo(404);
     }
 
     @Test

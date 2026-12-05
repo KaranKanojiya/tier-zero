@@ -30,7 +30,7 @@ export default function About({ onClose }: { onClose: () => void }) {
         <ul>
           <li><strong>Alice</strong>: ask for a refund. It's approved automatically after she confirms.</li>
           <li><strong>Carol</strong>: refund the Business invoice. It's above the automatic limit, so it waits for a team lead.</li>
-          <li><strong>Tina</strong>: approve Carol's refund in the <em>Refund queue</em>.</li>
+          <li><strong>Tina</strong> or <strong>Karan</strong> (team leads): approve Carol's refund in the <em>Refund queue</em>.</li>
           <li>Ask "What's the biggest refund an agent can approve?" as <strong>Alice</strong>, then as <strong>Tina</strong>.</li>
         </ul>
 
