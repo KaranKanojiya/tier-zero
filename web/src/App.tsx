@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { DEMO_USERS, getJson, login, type Session } from "./api";
+import About from "./About";
 import Chat from "./Chat";
 import Evals from "./Evals";
 import Staff from "./Staff";
@@ -13,6 +14,7 @@ export default function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [config, setConfig] = useState<UiConfig>({ trace_url: "", tracing: false });
+  const [about, setAbout] = useState(params.get("about") === "1");
 
   const signIn = async (user: string) => {
     setError(null);
@@ -47,6 +49,7 @@ export default function App() {
               {label}
             </button>
           ))}
+          <button className="tab" onClick={() => setAbout(true)}>About</button>
           {config.tracing && (
             <a className="tab" href={config.trace_url.replace(/\/trace\/$/, "/search?service=tier-zero-agent")} target="_blank" rel="noreferrer">
               Traces ↗
@@ -71,12 +74,15 @@ export default function App() {
         {tab === "evals" && <Evals />}
       </main>
       <footer className="foot">
-        Tier Zero · built by{" "}
+        Tier Zero · designed and built by{" "}
         <a href="https://github.com/KaranKanojiya" target="_blank" rel="noreferrer">Karan Kanojiya</a>
+        {" · "}
+        <button className="link" onClick={() => setAbout(true)}>About</button>
         {" · "}
         <a href="https://github.com/KaranKanojiya/tier-zero" target="_blank" rel="noreferrer">source on GitHub</a>
         {" · "}all data is synthetic
       </footer>
+      {about && <About onClose={() => setAbout(false)} />}
     </div>
   );
 }

@@ -75,6 +75,10 @@ try {
   await page.waitForSelector(".card h2");
   await shot("evals", true);
 
+  await page.goto(`${BASE}/?as=alice&about=1`, { waitUntil: "networkidle0" });
+  await page.waitForSelector(".about");
+  await shot("about");
+
   if (traceId) {
     await page.goto(`${JAEGER}/trace/${traceId}`, { waitUntil: "networkidle0" });
     await new Promise((r) => setTimeout(r, 1500));

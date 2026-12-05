@@ -303,7 +303,7 @@ scripts/      doctor.sh (prerequisite check)
 
 ## Author
 
-Built by **Karan Kanojiya** ([GitHub](https://github.com/KaranKanojiya)). Other projects: [Skillet](https://github.com/KaranKanojiya/skillet) (MCP Skills, Python and Java) and [Blast Radius](https://github.com/KaranKanojiya/blast-radius) (AI-run chaos GameDays, Spring AI).
+Designed and built by **Karan Kanojiya** ([GitHub](https://github.com/KaranKanojiya)). Other projects: [Skillet](https://github.com/KaranKanojiya/skillet) (MCP Skills, Python and Java) and [Blast Radius](https://github.com/KaranKanojiya/blast-radius) (AI-run chaos GameDays, Spring AI).
 
 ## License
 

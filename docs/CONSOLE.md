@@ -4,7 +4,7 @@
 
 The web UI is a React + TypeScript app served by the agent API on **http://localhost:8092** (`make web` once, then `make api`). Every screenshot here comes from a live run (`make screenshots` regenerates them).
 
-**On this page:** [Signing in](#signing-in) · [Asking a question](#asking-a-question) · [A refund, start to finish](#a-refund-start-to-finish) · [When the agent doesn't know](#when-the-agent-doesnt-know) · [The team lead's queue](#the-team-leads-queue) · [Evals](#evals) · [Traces](#traces) · [URL options](#url-options)
+**On this page:** [Signing in](#signing-in) · [Asking a question](#asking-a-question) · [A refund, start to finish](#a-refund-start-to-finish) · [When the agent doesn't know](#when-the-agent-doesnt-know) · [The team lead's queue](#the-team-leads-queue) · [Evals](#evals) · [Traces](#traces) · [About](#about) · [URL options](#url-options)
 
 ## Signing in
 
@@ -71,9 +71,16 @@ The **Evals** tab shows the CI gate's baseline (26 conversations, golden and att
 
 ![Trace](images/trace.png)
 
+## About
+
+**About** in the header or the footer opens a short panel: what Tier Zero is, things to try, the stack, and links to the source, the docs, the eval results and the author.
+
+![About](images/about.png)
+
 ## URL options
 
 | Option | Effect |
 |---|---|
 | `?as=carol` | sign in as that demo user on load |
 | `?tab=evals` | open a tab: `chat`, `staff` (staff only) or `evals` |
+| `?about=1` | open the About panel |
