@@ -12,7 +12,7 @@ flowchart TB
     term["Terminal chat"]
     subgraph agentSvc["Agent service: Python"]
         api["FastAPI<br/>SSE, introspection, rate limit"]
-        graph["LangGraph workflow"]
+        workflow["LangGraph workflow"]
         kb["Knowledge base<br/>rewrite, hybrid search, rerank"]
         evals["Evals<br/>record and replay"]
     end
@@ -26,14 +26,14 @@ flowchart TB
     jaeger["Jaeger"]
 
     browser --> api
-    term --> graph
-    api --> graph
-    graph --> kb
+    term --> workflow
+    api --> workflow
+    workflow --> kb
     kb --> pg
     kb --> ollama
-    graph --> ollama
-    graph -->|"checkpoints"| pg
-    graph -->|"MCP, user's token"| mcp
+    workflow --> ollama
+    workflow -->|"checkpoints"| pg
+    workflow -->|"MCP, user's token"| mcp
     api -->|"/auth/me"| rest
     mcp --> policy
     rest --> policy

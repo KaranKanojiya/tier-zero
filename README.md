@@ -68,12 +68,12 @@ It is built around the problems real support agents get wrong:
 flowchart LR
     user["Customer or staff<br/>web UI or terminal chat"] -->|"Bearer token"| api["Agent API<br/>FastAPI + SSE"]
     subgraph agent["Agent: Python, LangGraph"]
-        api --> graph["understand → route →<br/>specialist / refund / hand-over<br/>→ grounding check"]
-        graph --> kb["Knowledge base<br/>hybrid search + reranker<br/>filtered by role"]
-        graph --> mem[("Conversation memory<br/>Postgres checkpointer")]
+        api --> workflow["understand → route →<br/>specialist / refund / hand-over<br/>→ grounding check"]
+        workflow --> kb["Knowledge base<br/>hybrid search + reranker<br/>filtered by role"]
+        workflow --> mem[("Conversation memory<br/>Postgres checkpointer")]
     end
-    graph -->|"chat, routing, checks"| llm["Ollama<br/>qwen3:4b-instruct"]
-    graph -->|"MCP + the user's token"| backend["Brightvault backend<br/>Java, Spring Boot, Spring AI<br/>8 tools, scopes, audit"]
+    workflow -->|"chat, routing, checks"| llm["Ollama<br/>qwen3:4b-instruct"]
+    workflow -->|"MCP + the user's token"| backend["Brightvault backend<br/>Java, Spring Boot, Spring AI<br/>8 tools, scopes, audit"]
     api -->|"who is this? (/auth/me)"| backend
     lead["Team lead"] -->|"approve or decline refunds"| backend
     kb --> pg[("Postgres + pgvector")]
