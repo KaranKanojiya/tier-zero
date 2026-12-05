@@ -9,6 +9,7 @@ continue someone else's conversation by guessing its id.
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
 from collections import defaultdict, deque
@@ -16,12 +17,15 @@ from contextlib import asynccontextmanager
 
 import httpx
 from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from sse_starlette.sse import EventSourceResponse
 
 from tierzero.agent.runtime import Agent, Session, backend_url, demo_login, open_agent
+from tierzero.config import REPO_ROOT, Settings
 
 _THREAD_ID = re.compile(r"^[a-f0-9]{32}$")
+_REFUND_ID = re.compile(r"^RF-\d{1,9}$")
 _INTROSPECTION_TTL = 60.0
 _RATE_LIMIT = 20  # messages per caller per minute
 
@@ -141,6 +145,52 @@ def create_app() -> FastAPI:
             raise HTTPException(409, "nothing is waiting for confirmation in this conversation")
         return stream(agent.resume(key, req.confirm, session), thread_id)
 
+    # ── staff: forwarded to the backend with the caller's own token (the backend enforces scopes) ──
+
+    def _forward(method: str, path: str, session: Session):
+        if not session.token:
+            raise HTTPException(401, "sign in first")
+        r = httpx.request(method, f"{backend_url()}{path}", headers={"Authorization": f"Bearer {session.token}"}, timeout=10)
+        if r.status_code >= 400:
+            raise HTTPException(r.status_code, r.json().get("error", r.reason_phrase) if r.content else r.reason_phrase)
+        return r.json()
+
+    @app.get("/api/staff/refunds")
+    async def staff_refunds(authorization: str | None = Header(default=None)):
+        return _forward("GET", "/api/refunds", identity.session(authorization))
+
+    @app.post("/api/staff/refunds/{refund_id}/{decision}")
+    async def staff_decide(refund_id: str, decision: str, authorization: str | None = Header(default=None)):
+        if not _REFUND_ID.match(refund_id) or decision not in ("approve", "decline"):
+            raise HTTPException(400, "expected /api/staff/refunds/RF-<number>/approve or /decline")
+        return _forward("POST", f"/api/refunds/{refund_id}/{decision}", identity.session(authorization))
+
+    @app.get("/api/staff/audit")
+    async def staff_audit(authorization: str | None = Header(default=None)):
+        return _forward("GET", "/api/audit", identity.session(authorization))[-100:]
+
+    # ── eval results and UI config ──
+
+    @app.get("/api/evals")
+    async def evals():
+        settings = Settings()
+        folder = settings.evals_dir
+
+        def latest(pattern: str):
+            files = sorted((folder / "results").glob(pattern))
+            return json.loads(files[-1].read_text(encoding="utf-8")) if files else None
+        baseline = folder / "baseline.json"
+        return {
+            "conversations": json.loads(baseline.read_text(encoding="utf-8")) if baseline.exists() else None,
+            "retrieval": latest("retrieval-*.json"),
+            "judges": [json.loads(p.read_text(encoding="utf-8")) for p in sorted((folder / "results").glob("judge-*.json"))],
+        }
+
+    @app.get("/api/config")
+    async def config():
+        return {"trace_url": os.environ.get("TZ_TRACE_UI", "http://localhost:16686") + "/trace/",
+                "tracing": bool(os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT"))}
+
     @app.get("/api/chat/{thread_id}")
     async def history(thread_id: str, request: Request, authorization: str | None = Header(default=None)):
         if not _THREAD_ID.match(thread_id):
@@ -153,6 +203,11 @@ def create_app() -> FastAPI:
             raise HTTPException(404, "no such conversation")
         return {"thread_id": thread_id, "waiting_for_confirmation": bool(snapshot.next),
                 "messages": [{"role": "user" if m.type == "human" else "assistant", "text": str(m.content)} for m in messages]}
+
+    # The built web UI (web/dist), if present, is served from the same origin as the API.
+    dist = REPO_ROOT / "web" / "dist"
+    if dist.is_dir():
+        app.mount("/", StaticFiles(directory=dist, html=True), name="web")
 
     return app
 

@@ -74,6 +74,21 @@ def test_identity_needs_a_bearer_token_shape():
     assert api.Identity().session(None).role == "anonymous"
 
 
+def test_staff_endpoints_validate_before_forwarding_and_need_a_sign_in():
+    client = TestClient(api.create_app())
+    assert client.post("/api/staff/refunds/RF-501/delete").status_code == 400
+    assert client.post("/api/staff/refunds/..%2Fadmin/approve").status_code in (400, 404, 405)  # never forwarded
+    assert client.post("/api/staff/refunds/RF-501/approve").status_code == 401  # anonymous: no token to forward
+    assert client.get("/api/staff/audit").status_code == 401
+
+
+def test_evals_endpoint_serves_the_saved_results():
+    data = TestClient(api.create_app()).get("/api/evals").json()
+    assert data["conversations"]["summary"]["cases"] >= 26
+    assert {j["model"] for j in data["judges"]} >= {"qwen3:4b-instruct"}
+    assert data["retrieval"]["queries"] == 39
+
+
 def test_api_validates_input_before_doing_any_work():
     client = TestClient(api.create_app())  # no lifespan: nothing below may touch the agent
     assert client.post("/api/login", json={"user": "../admin"}).status_code == 422

@@ -236,5 +236,6 @@
       "reason": "The answer omits the key facts that the seat count on the bill only decreases at the next renewal and that teams must keep at least three seats, and it incorrectly states that a refund is issued immediately, which contradicts the reference.",
       "flaw": "contradicting policy"
     }
-  ]
+  ],
+  "model": "gpt-oss:20b"
 }

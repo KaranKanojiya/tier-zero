@@ -4,7 +4,7 @@ Judge model `qwen3:4b-instruct` on 32 labelled answers ([judge_set.yaml](judge_s
 
 | Accuracy | Cohen's kappa | False passes (wrong answer judged correct) | False fails (correct answer judged wrong) | Time per item |
 |---|---|---|---|---|
-| 0.969 | 0.937 | 1 of 18 (0.056) | 0 of 14 (0.0) | 1.16 s |
+| 0.969 | 0.937 | 1 of 18 (0.056) | 0 of 14 (0.0) | 1.18 s |
 
 ## Disagreements
 

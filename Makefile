@@ -12,10 +12,13 @@ TRACE_ENV := $(if $(OTLP),OTEL_EXPORTER_OTLP_ENDPOINT=$(OTLP),)
 MVN      ?= mvn
 MVN_FLAGS ?= -B -q
 
-.PHONY: help setup test test-backend build-backend backend api chat up down ingest search rag-eval eval eval-replay eval-accept judge-eval
+.PHONY: help doctor screenshots web setup test test-backend build-backend backend api chat up down ingest search rag-eval eval eval-replay eval-accept judge-eval
 
 help:  ## show this help
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-9s %s\n", $$1, $$2}'
+
+doctor:  ## check prerequisites (Python, Java, Node, Docker, Ollama, models, ports) and print fixes
+	@scripts/doctor.sh
 
 setup:  ## create agent/.venv and install the agent with dev dependencies
 	$(PYTHON) -m venv $(VENV)
@@ -38,13 +41,19 @@ backend: .env  ## run the Java backend + MCP server (foreground, port 8091)
 	@test -f backend/target/backend.jar || $(MAKE) build-backend
 	set -a && . ./.env && set +a && $(if $(OTLP),TZ_TRACING=true TZ_OTLP_ENDPOINT=$(OTLP),) java -jar backend/target/backend.jar
 
-api:  ## run the agent's HTTP API (foreground, port 8092); needs Postgres, the backend and Ollama
+screenshots:  ## regenerate docs/images from a live run of the UI (needs everything running and Chrome)
+	cd web && npm run screenshots
+
+web:  ## build the web UI into web/dist (the API serves it on http://localhost:8092)
+	cd web && npm ci --no-fund --no-audit && npm run build
+
+api:  ## run the agent's HTTP API and web UI (foreground, port 8092); needs Postgres, the backend and Ollama
 	$(TRACE_ENV) $(VENV)/bin/uvicorn tierzero.api:app --host 127.0.0.1 --port 8092
 
 chat:  ## chat in the terminal: make chat AS=alice (customers: alice bob carol dave erin frank; staff: sam tina)
 	$(TRACE_ENV) $(TZ) chat --as $(or $(AS),anonymous)
 
-up:  ## start Postgres with pgvector (port 5434)
+up:  ## start Postgres with pgvector (5434) and the Jaeger trace viewer (16686)
 	$(COMPOSE) up -d --wait
 
 down:  ## stop and remove the containers

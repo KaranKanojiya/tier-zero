@@ -124,9 +124,9 @@ async def _judge_eval(model: str | None) -> int:
     md = judge.markdown(report, judged.model)
     if judged.model == settings.model:
         (settings.evals_dir / "JUDGE.md").write_text(md, encoding="utf-8")
-    else:
-        out = settings.evals_dir / "results" / f"judge-{judged.model.replace(':', '-').replace('/', '-')}.json"
-        out.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    report["model"] = judged.model
+    out = settings.evals_dir / "results" / f"judge-{judged.model.replace(':', '-').replace('/', '-')}.json"
+    out.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(md)
     return 0
 

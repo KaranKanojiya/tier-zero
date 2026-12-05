@@ -10,7 +10,7 @@
       <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-SSE-009688?logo=fastapi&logoColor=white">&nbsp;&nbsp;
       <img alt="Java 21" src="https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white">&nbsp;&nbsp;
       <img alt="Spring Boot 4.1" src="https://img.shields.io/badge/Spring%20Boot-4.1-6DB33F?logo=springboot&logoColor=white">&nbsp;&nbsp;
-      <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-planned-3178C6?logo=typescript&logoColor=white">&nbsp;&nbsp;
+      <img alt="React + TypeScript" src="https://img.shields.io/badge/React-TypeScript-3178C6?logo=typescript&logoColor=white">&nbsp;&nbsp;
       <img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white">
     </td>
   </tr>
@@ -28,7 +28,8 @@
     <td><b>Data</b></td>
     <td>
       <img alt="PostgreSQL pgvector" src="https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?logo=postgresql&logoColor=white">&nbsp;&nbsp;
-      <img alt="Hybrid search" src="https://img.shields.io/badge/Search-hybrid%20%2B%20permissions-555555">
+      <img alt="Hybrid search" src="https://img.shields.io/badge/Search-hybrid%20%2B%20permissions-555555">&nbsp;&nbsp;
+      <img alt="OpenTelemetry" src="https://img.shields.io/badge/OpenTelemetry-Jaeger-425CC7?logo=opentelemetry&logoColor=white">
     </td>
   </tr>
   <tr>
@@ -41,7 +42,11 @@
   </tr>
 </table>
 
-> **Status: work in progress.** Phases 1-4 are built and tested: permission-aware retrieval with measured results; the Java backend as an MCP server with OAuth scopes; the LangGraph agent with memory, confirmed refunds and hand-over; evals with a calibrated LLM judge and an attack suite that gate every pull request offline; and distributed tracing across the Python agent and the Java backend. Next: the web UI and full docs. See [Roadmap](#roadmap).
+| Overview | Try it | Proof | Deep dive |
+|---|---|---|---|
+| [What it is](#what-it-is) · [Talking to it](#talking-to-it) | [Quick start](#quick-start) · [Requirements](#requirements-and-token-usage) · [Setup guide](docs/SETUP.md) · [Web UI walkthrough](docs/CONSOLE.md) | [Evals in CI](#evals-in-ci) · [Observability](#observability) · [Retrieval](#retrieval-results) | [Concepts](docs/CONCEPTS.md) · [Architecture](docs/ARCHITECTURE.md) · [Security](docs/SECURITY.md) · [All docs](#documentation) |
+
+![Refund confirmation in the web UI](docs/images/chat-confirm.png)
 
 ## What it is
 
@@ -61,7 +66,7 @@ It is built around the problems real support agents get wrong:
 
 ```mermaid
 flowchart LR
-    user["Customer or staff<br/>terminal chat or HTTP"] -->|"Bearer token"| api["Agent API<br/>FastAPI + SSE"]
+    user["Customer or staff<br/>web UI or terminal chat"] -->|"Bearer token"| api["Agent API<br/>FastAPI + SSE"]
     subgraph agent["Agent: Python, LangGraph"]
         api --> graph["understand → route →<br/>specialist / refund / hand-over<br/>→ grounding check"]
         graph --> kb["Knowledge base<br/>hybrid search + reranker<br/>filtered by role"]
@@ -182,18 +187,20 @@ Measured on 39 labelled questions ([`evals/retrieval.yaml`](evals/retrieval.yaml
 
 ## Quick start
 
-Needs Python 3.11+, Java 21 + Maven, Docker Desktop and Ollama.
+Needs Python 3.11+, Java 21 + Maven, Node 20+, Docker Desktop and Ollama; [docs/SETUP.md](docs/SETUP.md) covers installing them, corporate networks and troubleshooting.
 
 ```bash
 ollama pull qwen3:4b-instruct     # chat, routing, query rewriting, grounding checks
 ollama pull nomic-embed-text      # embeddings
+make doctor                       # checks every prerequisite and prints fixes
 make setup                        # agent/.venv with the agent and its dependencies
+make web                          # builds the web UI
 make up                           # Postgres with pgvector on 5434, Jaeger trace viewer on 16686
 make ingest                       # 20 documents → 72 chunks, embedded in about 2 s
 
 make backend                      # terminal 1: Java backend + MCP server on 8091 (creates .env with a random signing key)
-make chat AS=alice                # terminal 2: chat in the terminal as a demo user
-make api                          # or: the HTTP API on 8092 (sign in, streamed chat, confirm, history)
+make api                          # terminal 2: agent API + web UI on 8092
+open http://localhost:8092        # or chat in the terminal: make chat AS=alice
 ```
 
 Demo users (all synthetic): **alice** (annual Plus, refundable), **bob** (monthly Plus), **carol** (Business admin, 8 seats), **dave** (Free), **erin** (annual, 40 days old), **frank** (open chargeback); staff **sam** (agent) and **tina** (team lead, can approve refunds). Use a different chat model with `TZ_MODEL=<name>`. The reranker (about 90 MB) downloads on first use.
@@ -206,19 +213,36 @@ Demo users (all synthetic): **alice** (annual Plus, refundable), **bob** (monthl
 | `make eval-replay` | the same conversations replayed offline and compared with the baseline: what CI runs, about 3 s |
 | `make eval-accept` | replay and save as the new baseline (after reviewing a live run) |
 | `make judge-eval` | judge calibration, about 40 s |
-| `make test` | 33 Python unit tests, no Docker or model needed |
+| `make test` | 36 Python unit tests, no Docker or model needed |
 | `make test-backend` | 18 Java tests, incl. HTTP-level 401/403 checks |
+| `make screenshots` | regenerate the images in `docs/images/` from a live run |
 
-HTTP API (`make api`):
+The agent API (sign-in, streamed chat, refund confirmation, history, staff queue, eval results) and the backend's MCP tools are listed in [docs/REFERENCE.md](docs/REFERENCE.md).
 
-| Endpoint | |
+## Requirements and token usage
+
+Measured on an Apple M3 Pro with everything running:
+
+| Component | Memory |
 |---|---|
-| `POST /api/login {"user": "alice"}` | demo sign-in; returns the backend's access token |
-| `POST /api/chat {"message": "…", "thread_id"?}` | streams Server-Sent Events: `thread`, `retrieved`, `routed`, `tool`, `checked`, then `answer` or `confirm` |
-| `POST /api/chat/{thread_id}/confirm {"confirm": true}` | answers a refund confirmation; streams the result |
-| `GET /api/chat/{thread_id}` | the conversation, only for the person it belongs to |
+| `qwen3:4b-instruct` in Ollama (8k context) | 3.9 GB |
+| `nomic-embed-text` in Ollama | 0.34 GB |
+| Agent API (Python, reranker loaded) | 0.31 GB |
+| Backend (Java) | 0.20 GB |
+| Postgres + Jaeger containers | 0.09 GB |
+| **Total** | **about 4.8 GB** |
+
+| | Minimum | Recommended |
+|---|---|---|
+| Machine | Mac with Apple Silicon (Intel and Linux work; the model is slower on CPU) | M2 Pro / M3 or newer |
+| RAM | **16 GB** | 18 GB or more |
+| Free disk | **8 GB** (models 2.8 GB, container images 0.8 GB, Python packages 0.3 GB, Node packages 0.1 GB, Maven cache ~0.5 GB) | 15 GB |
+
+**Tokens**, from the 26 eval conversations (agent only; judge excluded): on average **2 model calls and about 626 input + 78 output tokens per conversation**. A policy question with account facts uses ~1,200 + 120; a refund confirmation uses none after the routing call. Each answer reports its own usage in the UI and the API. With a 16 GB Mac, use the default model; smaller and larger options are in [docs/SETUP.md](docs/SETUP.md#5-choosing-the-model).
 
 ## Security design
+
+Summary below; the full threat model, every control with its code and test, and the defects testing found are in [docs/SECURITY.md](docs/SECURITY.md).
 
 | Concern | Control | Where |
 |---|---|---|
@@ -245,14 +269,28 @@ HTTP API (`make api`):
 ## Project layout
 
 ```text
-agent/        Python package `tierzero`: knowledge base, retrieval, LangGraph agent, API, evals, CLI
+agent/        Python package `tierzero`: knowledge base, retrieval, LangGraph agent, API, tracing, evals, CLI
 backend/      Java Spring Boot backend: customers, invoices, refunds, tickets; MCP server with JWT scopes
+web/          React + TypeScript web UI (Vite); scripts/screenshots.mjs regenerates docs/images
 knowledge/    the synthetic help center: public/, customer/, business/, staff/ (one folder per audience)
-evals/        conversations.yaml + RESULTS.md (golden conversations), cassettes/ (recordings for replay),
-              baseline.json (what CI compares with), judge_set.yaml + JUDGE.md (judge calibration),
-              retrieval.yaml + RETRIEVAL.md (retrieval eval), results/ (raw runs)
-infra/        docker-compose.yml: Postgres with pgvector
+evals/        conversations.yaml + RESULTS.md (golden conversations and attacks), cassettes/ (recordings),
+              baseline.json (what CI compares with), judge_set.yaml + JUDGE.md, retrieval.yaml + RETRIEVAL.md
+infra/        docker-compose.yml: Postgres with pgvector, Jaeger
+docs/         setup, concepts, web UI walkthrough, architecture, security, reference, glossary
+scripts/      doctor.sh (prerequisite check)
 ```
+
+## Documentation
+
+| I want to… | Read |
+|---|---|
+| understand what it does, in plain words | [docs/CONCEPTS.md](docs/CONCEPTS.md) |
+| install and run it, including behind a corporate proxy | [docs/SETUP.md](docs/SETUP.md) |
+| use the web UI, with screenshots | [docs/CONSOLE.md](docs/CONSOLE.md) |
+| see the design: agent graph, retrieval, identity across services, record and replay, tracing | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| see the threat model, every control with its test, and the attack suite | [docs/SECURITY.md](docs/SECURITY.md) |
+| look up a command, endpoint, MCP tool, demo user or setting | [docs/REFERENCE.md](docs/REFERENCE.md) |
+| look up a term (RRF, cross-encoder, interrupt, kappa, traceparent…) | [docs/GLOSSARY.md](docs/GLOSSARY.md) |
 
 ## Roadmap
 
@@ -260,7 +298,8 @@ infra/        docker-compose.yml: Postgres with pgvector
 - [x] Phase 2: Java Spring Boot backend (customers, invoices, refunds, tickets) as an MCP server with JWT scopes and a customer view; LangGraph agent with routing, specialists, account facts, confirmed refunds, grounding check, hand-over and Postgres memory; FastAPI streaming API and terminal chat
 - [x] Phase 3: 18 golden conversations scored in code and by an LLM judge (calibrated: kappa 0.94), record-and-replay so CI runs offline, regression gate with a pull request comment
 - [x] Phase 4: distributed OpenTelemetry traces (Python agent → Java backend) with tokens per model call, usage and cost per answer; 8-attack suite (direct and indirect prompt injection, prompt extraction, cross-customer access, impersonation) in the CI gate
-- [ ] Phase 5: TypeScript web UI, full docs, `make doctor`, CI
+- [x] Phase 5: React + TypeScript web UI (streaming chat with steps, refund confirmation, team lead queue, audit log, evals dashboard, trace links), full docs, `make doctor`, screenshots from a live run, CI builds the UI
+- [ ] Next ideas: one MCP session per turn (tracing showed ~5 HTTP requests per tool call), a real identity provider instead of demo login, OAuth protected-resource metadata on the MCP server, repeated eval runs to measure variance
 
 ## License
 
