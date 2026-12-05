@@ -1,3 +1,5 @@
+<img src="images/logo.svg" width="48" alt="Tier Zero logo">
+
 # Web UI walkthrough
 
 [Docs index](README.md) · [Project README](../README.md) · [Glossary](GLOSSARY.md)
@@ -129,9 +131,42 @@ Things worth noticing:
 
 ### System Architecture: which service calls which
 
-![Service map](images/jaeger-dependencies.png)
+Every call in the running system, by protocol. Solid arrows carry requests; dotted arrows carry traces to Jaeger.
 
-Built from the traces: `tier-zero-agent` calls `tier-zero-backend` (the number on the arrow is how many calls Jaeger has seen). The loops are calls inside the same service, such as spans nested within the agent. It's a quick check that requests flow agent → backend and never the other way.
+```mermaid
+flowchart LR
+    browser["Browser<br/>web UI"]
+    subgraph agentSvc["tier-zero-agent :8092 (Python)"]
+        api["Agent API<br/>FastAPI"]
+        flow["LangGraph<br/>workflow"]
+        api --> flow
+    end
+    backend["tier-zero-backend :8091 (Java)<br/>Spring Boot, MCP server"]
+    ollama["Ollama :11434<br/>chat and embeddings"]
+    pg[("Postgres :5434<br/>search index, memory")]
+    jaeger["Jaeger :16686<br/>trace viewer"]
+
+    browser -->|"HTTP and SSE, user token"| api
+    api -->|"who is this token?"| backend
+    flow -->|"MCP tools, user token"| backend
+    flow -->|"model calls"| ollama
+    flow -->|"SQL"| pg
+    api -.->|"OTLP traces"| jaeger
+    backend -.->|"OTLP traces"| jaeger
+```
+
+| From | To | Protocol | Identity | Shown in Jaeger |
+|---|---|---|---|---|
+| Browser | Agent API | HTTP and Server-Sent Events, port 8092 | the user's bearer token | yes: `POST /api/chat`, `POST /api/chat/{thread_id}/confirm` |
+| Agent API | Backend | HTTP `GET /auth/me` | the user's token (introspection) | yes, on both services |
+| Agent (LangGraph) | Backend | MCP over streamable HTTP, `/mcp` | the user's token on every call | yes, on both services (the `traceparent` header links them) |
+| Agent | Ollama | HTTP, port 11434 | none (local) | as spans inside the agent (`chat qwen3:4b-instruct`, `POST`), not as a separate service |
+| Agent | Postgres | SQL, port 5434 | local database password | inside the `retrieve` span, not as a separate service |
+| Agent, Backend | Jaeger | OTLP over HTTP, port 4318 | none | — |
+
+**What Jaeger's own map shows:** the **System Architecture** tab draws only services that send traces, so it has two nodes: `tier-zero-agent` → `tier-zero-backend`. The number on the arrow is how many calls Jaeger has seen; the loops are spans nested inside the same service. Ollama and Postgres don't appear because they don't send traces; their calls are visible inside the agent's spans instead. The map is a quick check that requests only flow agent → backend, never the other way.
+
+![Jaeger's service map](images/jaeger-dependencies.png)
 
 ### Monitor: not set up
 
