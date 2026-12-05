@@ -1,5 +1,3 @@
-<img src="images/logo.svg" width="48" alt="Tier Zero logo">
-
 # Web UI walkthrough
 
 [Docs index](README.md) · [Project README](../README.md) · [Glossary](GLOSSARY.md)

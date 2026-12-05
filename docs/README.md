@@ -1,5 +1,3 @@
-<img src="images/logo.svg" width="48" alt="Tier Zero logo">
-
 # Tier Zero documentation
 
 | Doc | Read it when | Time |
